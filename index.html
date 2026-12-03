@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="en" id="html-root">
+<html lang="en" id="html-root" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Portfolio Hedge Designs ($2M / $20M / $50M) &amp; Mark-to-Swap Factor Lab</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Portfolio Hedge Designs ($2M / $20M / $50M &amp; Custom AUM) &amp; Mark-to-Swap Factor Lab</title>
     <style>
       :root {
         --bg: #05080d;
         --panel: #0b1018;
         --panel-2: #111926;
+        --surface-inset: #070c14;
         --fg: #f1f5f9;
         --muted: #94a3b8;
         --line: #243247;
@@ -26,6 +29,53 @@
         --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         --ui-scale: 1;
         color-scheme: dark;
+      }
+      html[data-theme="light"] {
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --panel-2: #f1f5f9;
+        --surface-inset: #f8fafc;
+        --fg: #0f172a;
+        --muted: #334155;
+        --line: #cbd5e1;
+        --line-strong: #94a3b8;
+        --amber: #9a3412;
+        --amber-dim: rgba(154, 52, 18, 0.12);
+        --ok: #047857;
+        --warn: #a16207;
+        --bad: #b91c1c;
+        --cyan: #0369a1;
+        color-scheme: light;
+      }
+      html[data-theme="light"] .topbar,
+      html[data-theme="light"] .mobile-bottom-nav {
+        background: rgba(255, 255, 255, 0.97);
+      }
+      html[data-theme="light"] .toolbar-group,
+      html[data-theme="light"] .kpi-box,
+      html[data-theme="light"] .v87-ctrl-grid,
+      html[data-theme="light"] .v87-factor-box,
+      html[data-theme="light"] .controls-drawer,
+      html[data-theme="light"] .v87-source-card,
+      html[data-theme="light"] .tbl-wrap {
+        background: #ffffff;
+      }
+      html[data-theme="light"] .tbl th {
+        background: #e2e8f0;
+        color: #0f172a;
+      }
+      html[data-theme="light"] .sample-line {
+        background: #fefce8;
+        border-color: #eab308;
+        color: #713f12;
+      }
+      html[data-theme="light"] .badge.amber {
+        color: #9a3412;
+      }
+      html[data-theme="light"] .amber-btn {
+        background: #9a3412;
+        border-color: #7c2d12;
+        color: #ffffff;
       }
       * {
         box-sizing: border-box;
@@ -758,6 +808,12 @@
               <button type="button" id="btn-scale-112" aria-pressed="false">112%</button>
               <button type="button" id="btn-scale-125" aria-pressed="false">125%</button>
             </div>
+            <button type="button" id="btn-theme-toggle" aria-pressed="false" title="Toggle Dark Desk vs Daylight Paper high-contrast theme">
+              Daylight Theme
+            </button>
+            <button type="button" id="btn-print-brief" title="Print or Save Executive Hedge Brief as PDF">
+              Print / PDF
+            </button>
             <button type="button" class="cyan-btn" id="btn-copy-share-url" title="Encode active scenario and factor dials into a shareable URL">
               Copy Shareable Link
             </button>
@@ -818,12 +874,28 @@
                   </div>
 
                   <div class="v87-ctrl-grid">
+                    <label class="v87-field" for="v87-inp-custom-aum">
+                      <span id="v87-lbl-custom-aum">Custom Portfolio AUM ($ USD &middot; Optional Override)</span>
+                      <input id="v87-inp-custom-aum" type="number" min="250000" max="250000000" step="250000" placeholder="e.g. 7500000 (blank = tier preset)" data-v87-focus="custom-aum" />
+                    </label>
                     <label class="v87-field" for="v87-snapshot-select">
                       <span>Market Reference Snapshot</span>
                       <select id="v87-snapshot-select" data-v87-focus="snapshot">
                         <option value="2026-11-27" selected>Nov 27, 2026 Close (SPX 7,297.49 &middot; VIX 23.81 Calm Entry)</option>
                         <option value="2026-11-20">Nov 20, 2026 Close (SPX 6,910.39 &middot; VIX 35.89 Trough)</option>
                       </select>
+                    </label>
+                    <label class="v87-field" for="v87-inp-spx-ref">
+                      <span id="v87-lbl-spx-ref">Live / Custom SPX Spot Override (blank = snapshot)</span>
+                      <input id="v87-inp-spx-ref" type="number" min="1000" max="25000" step="10" placeholder="7297.49" data-v87-focus="spx-ref" />
+                    </label>
+                    <label class="v87-field" for="v87-inp-vix-ref">
+                      <span id="v87-lbl-vix-ref">Live / Custom VIX Spot Override (blank = snapshot)</span>
+                      <input id="v87-inp-vix-ref" type="number" min="8" max="120" step="0.5" placeholder="23.81" data-v87-focus="vix-ref" />
+                    </label>
+                    <label class="v87-field" for="v87-inp-ig-cds">
+                      <span id="v87-lbl-ig-cds">Live / Custom CDX.NA.IG (bps &middot; blank = snapshot)</span>
+                      <input id="v87-inp-ig-cds" type="number" min="20" max="500" step="1" placeholder="54" data-v87-focus="ig-cds" />
                     </label>
                     <label class="v87-field" for="v87-rubric-select">
                       <span>1&ndash;10 Scoring Rubric Preset</span>
@@ -1965,11 +2037,38 @@
           return HEDGE_SCENARIOS[0];
         }
 
+        function resolveEffectiveTier(params) {
+          var p = params || {};
+          var rawCustom = p.customPortfolioUsd !== undefined && p.customPortfolioUsd !== null && p.customPortfolioUsd !== "" ? Number(p.customPortfolioUsd) : 0;
+          if (Number.isFinite(rawCustom) && rawCustom > 0) {
+            var customUsd = Math.round(hedgeClamp(rawCustom, 250000, 250000000, 20000000));
+            var baseKey = customUsd < 5000000 ? "2m" : customUsd < 35000000 ? "20m" : "50m";
+            var tpl = HEDGE_TIERS[baseKey];
+            var isQp = customUsd >= 5000000;
+            var isEcp = customUsd >= 10000000;
+            var fmtM = customUsd >= 1000000 ? "$" + hedgeRound(customUsd / 1000000, 2) + "M Custom Portfolio" : "$" + Math.round(customUsd / 1000) + "K Custom Portfolio";
+            return Object.assign({}, tpl, {
+              id: baseKey,
+              label: fmtM,
+              portfolioUsd: customUsd,
+              qpEligible: isQp,
+              ecpSwapEligible: isEcp,
+              optionIndexDivisor: isQp ? 1 : 10,
+              futuresMultiplierSpx: isQp ? 50 : 5,
+              futuresMultiplierNdx: isQp ? 20 : 2,
+              creditRail: isEcp ? tpl.creditRail : HEDGE_TIERS["2m"].creditRail,
+              tranches: customUsd < 5000000 ? 1 : customUsd < 35000000 ? 2 : 3,
+            });
+          }
+          var tierId = hedgeHasOwn(HEDGE_TIERS, p.tierId) ? p.tierId : "20m";
+          return HEDGE_TIERS[tierId];
+        }
+
         function rankPortfolioHedgeOptions(params) {
           var p = params || {};
-          var tierId = hedgeHasOwn(HEDGE_TIERS, p.tierId) ? p.tierId : "20m";
-          var tier = HEDGE_TIERS[tierId];
-          var scenario = findHedgeScenario(p.scenarioId || "mark-to-swap-contagion");
+          var tier = resolveEffectiveTier(p);
+          var tierId = tier.id;
+          var scenario = p.customScenario && typeof p.customScenario === "object" ? p.customScenario : findHedgeScenario(p.scenarioId || "mark-to-swap-contagion");
           var presetWeights = hedgeHasOwn(HEDGE_RUBRIC_PRESETS, p.rubricPreset) ? HEDGE_RUBRIC_PRESETS[p.rubricPreset] : null;
           var w = p.rubricWeights
             ? normalizeHedgeRubricWeights(p.rubricWeights)
@@ -2108,11 +2207,11 @@
 
         function runCoreHedgeSimulation(params, skipCounterfactual) {
           var p = params || {};
-          var tierId = hedgeHasOwn(HEDGE_TIERS, p.tierId) ? p.tierId : "20m";
-          var tier = HEDGE_TIERS[tierId];
+          var tier = resolveEffectiveTier(p);
+          var tierId = tier.id;
           var snapKey = hedgeHasOwn(HEDGE_SNAPSHOTS, p.snapshotId) ? p.snapshotId : "2026-11-27";
           var snap = HEDGE_SNAPSHOTS[snapKey];
-          var scenario = findHedgeScenario(p.scenarioId || "mark-to-swap-contagion");
+          var scenario = p.customScenario && typeof p.customScenario === "object" ? p.customScenario : findHedgeScenario(p.scenarioId || "mark-to-swap-contagion");
 
           var equityPct = hedgeClamp(p.equityPct, 10, 100, tier.defaultEquityPct);
           var techPct = hedgeClamp(p.techPct, 0, 85, tier.defaultTechPct);
@@ -2484,8 +2583,8 @@
 
         function computeSingleStockTaxDefense(params) {
           var p = params || {};
-          var tierId = hedgeHasOwn(HEDGE_TIERS, p.tierId) ? p.tierId : "20m";
-          var tier = HEDGE_TIERS[tierId];
+          var tier = resolveEffectiveTier(p);
+          var tierId = tier.id;
           var weightPct = hedgeRound(hedgeClamp(p.stockWeightPct, 5, 60, 20), 1);
           var basisPct = hedgeRound(hedgeClamp(p.costBasisPct, 2, 95, 25), 1);
           var cohortRow = findCohortIssuer(p.issuerId || "ORCL");
@@ -2637,8 +2736,44 @@
           return lines.join("\n");
         }
 
+        function computeHedgePayoffCurve(params) {
+          var p = params || {};
+          var shocks = [-30, -25, -20, -15, -10, -5, 0, 5, 10, 15, 20];
+          return shocks.map(function (spxShock) {
+            var isDrop = spxShock < 0;
+            var absDrop = Math.abs(Math.min(0, spxShock));
+            var customScen = {
+              id: "curve-" + spxShock,
+              label: "SPX " + (spxShock >= 0 ? "+" : "") + spxShock + "% Shock",
+              shortLabel: (spxShock >= 0 ? "+" : "") + spxShock + "%",
+              spxShockPct: spxShock,
+              ndxShockPct: hedgeRound(spxShock * (isDrop ? 1.42 : 1.25), 1),
+              vixJumpPts: isDrop ? hedgeRound(absDrop * 1.55, 1) : -2,
+              us10yMoveBps: isDrop ? -Math.round(absDrop * 2.2) : 10,
+              goldShockPct: isDrop ? hedgeRound(absDrop * 0.22, 1) : 0.5,
+              hySpreadBps: isDrop ? Math.round(absDrop * 18.5) : -15,
+              igSpreadBps: isDrop ? Math.round(absDrop * 6.2) : -5,
+              ctaReturnPct: absDrop >= 10 ? hedgeRound(absDrop * 0.55, 1) : spxShock > 0 ? hedgeRound(spxShock * 0.15, 1) : 0,
+              defensiveAlphaPct: isDrop ? hedgeRound(absDrop * 0.34, 1) : -hedgeRound(spxShock * 0.08, 1),
+              summary: "Payoff curve point",
+              boosts: {},
+            };
+            var simMts = runCoreHedgeSimulation(Object.assign({}, p, { customScenario: customScen }), true);
+            var simAgency = runCoreHedgeSimulation(Object.assign({}, p, { customScenario: customScen, mtsFactorWeightPct: 0 }), true);
+            return {
+              spxShockPct: spxShock,
+              unhedgedPnlUsd: simMts.stress.unhedgedPnlUsd,
+              unhedgedDrawdownPct: simMts.stress.unhedgedDrawdownPct,
+              agencyHedgedPnlUsd: simAgency.stress.hedgedPnlUsd,
+              agencyHedgedDrawdownPct: simAgency.stress.hedgedDrawdownPct,
+              mtsHedgedPnlUsd: simMts.stress.hedgedPnlUsd,
+              mtsHedgedDrawdownPct: simMts.stress.hedgedDrawdownPct,
+            };
+          });
+        }
+
         var engineApi = {
-          version: "88.0.0-standalone",
+          version: "88.2.0-standalone",
           HEDGE_SNAPSHOTS: HEDGE_SNAPSHOTS,
           HEDGE_TIERS: HEDGE_TIERS,
           MARK_TO_SWAP_COHORT: MARK_TO_SWAP_COHORT,
@@ -2651,6 +2786,7 @@
           fmtHedgeSignedUsd: fmtHedgeSignedUsd,
           buildHedgeCsv: buildHedgeCsv,
           formatHedgeCommitteeBrief: formatHedgeCommitteeBrief,
+          resolveEffectiveTier: resolveEffectiveTier,
           computeCdsImpliedDefault: computeCdsImpliedDefault,
           computeMarkToSwapCollateral: computeMarkToSwapCollateral,
           computeMarkToSwapFactor: computeMarkToSwapFactor,
@@ -2659,6 +2795,7 @@
           rankPortfolioHedgeOptions: rankPortfolioHedgeOptions,
           computeMwcbCircuitBreakers: computeMwcbCircuitBreakers,
           simulateTierHedgePortfolio: simulateTierHedgePortfolio,
+          computeHedgePayoffCurve: computeHedgePayoffCurve,
           computeStaggeredRollSchedule: computeStaggeredRollSchedule,
           computeHedgeMarginCushion: computeHedgeMarginCushion,
           computeSingleStockTaxDefense: computeSingleStockTaxDefense,
@@ -3088,7 +3225,56 @@
         var ALLOWED_TABS = ["tab-ranked", "tab-tiers", "tab-mark-to-swap", "tab-breakers-tax", "tab-sources"];
         var ALLOWED_VIEWS = ["auto", "pc", "mobile"];
         var ALLOWED_SCALES = ["1", "1.12", "1.25"];
+        var ALLOWED_THEMES = ["dark", "light"];
         var STORAGE_KEY = "hedge_standalone_responsive_v1";
+
+        function renderPayoffCurveSvg(host, curvePts) {
+          if (!host || !Array.isArray(curvePts) || !curvePts.length) return;
+          clear(host);
+          var W = 540, H = 185, padL = 48, padR = 20, padT = 18, padB = 28;
+          var svg = svgEl("svg", {
+            viewBox: "0 0 " + W + " " + H,
+            width: "100%",
+            height: String(H),
+            role: "img",
+            "aria-label": "Three-curve portfolio stress payoff chart from minus 30 percent to plus 20 percent SPX comparing Unhedged, 0 percent Agency Hedge, and Active Mark-to-Swap Hedge",
+          });
+          var minX = -30, maxX = 20;
+          var allYs = [-25, 18];
+          curvePts.forEach(function (pt) {
+            allYs.push(pt.unhedgedDrawdownPct, pt.agencyHedgedDrawdownPct, pt.mtsHedgedDrawdownPct);
+          });
+          var minY = Math.min.apply(null, allYs) - 2;
+          var maxY = Math.max.apply(null, allYs) + 2;
+          var mapX = function (x) { return v87Round(padL + ((x - minX) / (maxX - minX)) * (W - padL - padR), 1); };
+          var mapY = function (y) { return v87Round(padT + ((maxY - y) / Math.max(1, maxY - minY)) * (H - padT - padB), 1); };
+          var zeroY = mapY(0), zeroX = mapX(0);
+          svg.appendChild(svgEl("line", { x1: padL, y1: zeroY, x2: W - padR, y2: zeroY, stroke: "#64748b", "stroke-width": "1", "stroke-dasharray": "3,3" }));
+          svg.appendChild(svgEl("line", { x1: zeroX, y1: padT, x2: zeroX, y2: H - padB, stroke: "#64748b", "stroke-width": "1", "stroke-dasharray": "3,3" }));
+
+          var ptsUnhedged = curvePts.map(function (p) { return mapX(p.spxShockPct) + "," + mapY(p.unhedgedDrawdownPct); }).join(" ");
+          var ptsAgency = curvePts.map(function (p) { return mapX(p.spxShockPct) + "," + mapY(p.agencyHedgedDrawdownPct); }).join(" ");
+          var ptsMts = curvePts.map(function (p) { return mapX(p.spxShockPct) + "," + mapY(p.mtsHedgedDrawdownPct); }).join(" ");
+
+          svg.appendChild(svgEl("polyline", { points: ptsUnhedged, fill: "none", stroke: "#ff3d57", "stroke-width": "2", "stroke-dasharray": "4,3" }));
+          svg.appendChild(svgEl("polyline", { points: ptsAgency, fill: "none", stroke: "#38bdf8", "stroke-width": "2", "stroke-dasharray": "6,2" }));
+          svg.appendChild(svgEl("polyline", { points: ptsMts, fill: "none", stroke: "#00e676", "stroke-width": "2.6" }));
+
+          var lLeft = svgEl("text", { x: padL, y: H - 7, fill: "#94a3b8", "font-size": "9.5", "font-family": "monospace" });
+          lLeft.textContent = "-30% SPX Crash";
+          svg.appendChild(lLeft);
+          var lMid = svgEl("text", { x: zeroX - 18, y: H - 7, fill: "#94a3b8", "font-size": "9.5", "font-family": "monospace" });
+          lMid.textContent = "0% Flat";
+          svg.appendChild(lMid);
+          var lRight = svgEl("text", { x: W - padR - 86, y: H - 7, fill: "#94a3b8", "font-size": "9.5", "font-family": "monospace" });
+          lRight.textContent = "+20% SPX Rally";
+          svg.appendChild(lRight);
+          var lZero = svgEl("text", { x: 4, y: zeroY + 3, fill: "#94a3b8", "font-size": "9.5", "font-family": "monospace" });
+          lZero.textContent = "0% P&L";
+          svg.appendChild(lZero);
+
+          host.appendChild(svg);
+        }
 
         function renderFrontierSvg(host, rankedOptions) {
           if (!host || !Array.isArray(rankedOptions) || !rankedOptions.length) return;
@@ -3132,10 +3318,15 @@
         }
 
         var state = {
+          theme: "dark",
           viewMode: "auto",
           uiScale: "1",
           tierId: "20m",
+          customPortfolioUsd: "",
           snapshotId: "2026-11-27",
+          spxRef: "",
+          vixRef: "",
+          broadIgCdsBps: "",
           scenarioId: "mark-to-swap-contagion",
           rubricPreset: "mark-to-swap-credit",
           activeTab: "tab-ranked",
@@ -3162,9 +3353,28 @@
 
         function sanitizeStateObject(raw) {
           if (!raw || typeof raw !== "object" || Array.isArray(raw)) return;
+          if (ALLOWED_THEMES.indexOf(raw.theme) !== -1) state.theme = raw.theme;
           if (ALLOWED_VIEWS.indexOf(raw.viewMode) !== -1) state.viewMode = raw.viewMode;
           if (ALLOWED_SCALES.indexOf(String(raw.uiScale)) !== -1) state.uiScale = String(raw.uiScale);
           if (v87HasOwn(eng.HEDGE_TIERS, raw.tierId)) state.tierId = raw.tierId;
+          if (raw.customPortfolioUsd !== undefined) {
+            var cNum = Number(raw.customPortfolioUsd);
+            state.customPortfolioUsd = raw.customPortfolioUsd === "" || !Number.isFinite(cNum) || cNum <= 0
+              ? ""
+              : Math.round(v87Clamp(cNum, 250000, 250000000, 20000000));
+          }
+          if (raw.spxRef !== undefined) {
+            var sNum = Number(raw.spxRef);
+            state.spxRef = raw.spxRef === "" || !Number.isFinite(sNum) || sNum <= 0 ? "" : v87Round(v87Clamp(sNum, 1000, 25000, 7297.49), 2);
+          }
+          if (raw.vixRef !== undefined) {
+            var vNum = Number(raw.vixRef);
+            state.vixRef = raw.vixRef === "" || !Number.isFinite(vNum) || vNum <= 0 ? "" : v87Round(v87Clamp(vNum, 8, 120, 23.81), 2);
+          }
+          if (raw.broadIgCdsBps !== undefined) {
+            var igNum = Number(raw.broadIgCdsBps);
+            state.broadIgCdsBps = raw.broadIgCdsBps === "" || !Number.isFinite(igNum) || igNum <= 0 ? "" : Math.round(v87Clamp(igNum, 20, 500, 54));
+          }
           var tDef = eng.HEDGE_TIERS[state.tierId];
           if (v87HasOwn(eng.HEDGE_SNAPSHOTS, raw.snapshotId)) state.snapshotId = raw.snapshotId;
           if (typeof raw.scenarioId === "string" && eng.HEDGE_SCENARIOS.some(function (s) { return s.id === raw.scenarioId; })) {
@@ -3235,6 +3445,11 @@
           if (sp.has("tab")) mapped.activeTab = sp.get("tab");
           if (sp.has("view")) mapped.viewMode = ALLOWED_VIEWS.indexOf(sp.get("view")) !== -1 ? sp.get("view") : "auto";
           if (sp.has("scale")) mapped.uiScale = ALLOWED_SCALES.indexOf(sp.get("scale")) !== -1 ? sp.get("scale") : "1";
+          if (sp.has("theme")) mapped.theme = ALLOWED_THEMES.indexOf(sp.get("theme")) !== -1 ? sp.get("theme") : "dark";
+          if (sp.has("aum")) mapped.customPortfolioUsd = sp.get("aum");
+          if (sp.has("spx")) mapped.spxRef = sp.get("spx");
+          if (sp.has("vix")) mapped.vixRef = sp.get("vix");
+          if (sp.has("ig")) mapped.broadIgCdsBps = sp.get("ig");
           if (sp.has("w")) mapped.mtsFactorWeightPct = sp.get("w");
           if (sp.has("notch")) mapped.cohortNotchGap = sp.get("notch");
           if (sp.has("cds")) mapped.anchorTenantCdsBps = sp.get("cds");
@@ -3266,6 +3481,11 @@
           sp.set("bud", String(state.hedgeBudgetBps));
           sp.set("view", state.viewMode);
           sp.set("scale", state.uiScale);
+          if (state.theme !== "dark") sp.set("theme", state.theme);
+          if (state.customPortfolioUsd !== "") sp.set("aum", String(state.customPortfolioUsd));
+          if (state.spxRef !== "") sp.set("spx", String(state.spxRef));
+          if (state.vixRef !== "") sp.set("vix", String(state.vixRef));
+          if (state.broadIgCdsBps !== "") sp.set("ig", String(state.broadIgCdsBps));
           return "#" + sp.toString();
         }
 
@@ -3280,7 +3500,15 @@
         function applyDisplaySettings() {
           var shell = $("app-shell");
           if (shell) shell.setAttribute("data-view", state.viewMode);
+          document.documentElement.setAttribute("data-theme", state.theme);
           document.documentElement.style.setProperty("--ui-scale", state.uiScale);
+          var themeBtn = $("btn-theme-toggle");
+          if (themeBtn) {
+            var isLight = state.theme === "light";
+            themeBtn.setAttribute("aria-pressed", String(isLight));
+            themeBtn.className = isLight ? "amber-btn" : "";
+            themeBtn.textContent = isLight ? "Dark Desk Theme" : "Daylight Theme";
+          }
 
           var drawer = $("v87-controls-drawer");
           if (drawer) {
@@ -3315,7 +3543,11 @@
         }
 
         function syncInputsFromState() {
+          if ($("v87-inp-custom-aum")) $("v87-inp-custom-aum").value = state.customPortfolioUsd === "" ? "" : String(state.customPortfolioUsd);
           if ($("v87-snapshot-select")) $("v87-snapshot-select").value = state.snapshotId;
+          if ($("v87-inp-spx-ref")) $("v87-inp-spx-ref").value = state.spxRef === "" ? "" : String(state.spxRef);
+          if ($("v87-inp-vix-ref")) $("v87-inp-vix-ref").value = state.vixRef === "" ? "" : String(state.vixRef);
+          if ($("v87-inp-ig-cds")) $("v87-inp-ig-cds").value = state.broadIgCdsBps === "" ? "" : String(state.broadIgCdsBps);
           if ($("v87-rubric-select")) $("v87-rubric-select").value = state.rubricPreset;
           if ($("v87-inp-eq")) $("v87-inp-eq").value = String(state.equityPct);
           if ($("v87-inp-tech")) $("v87-inp-tech").value = String(state.techPct);
@@ -3332,6 +3564,7 @@
           var safeTid = v87HasOwn(eng.HEDGE_TIERS, tid) ? tid : "20m";
           var t = eng.HEDGE_TIERS[safeTid];
           state.tierId = t.id;
+          state.customPortfolioUsd = "";
           state.equityPct = t.defaultEquityPct;
           state.techPct = t.defaultTechPct;
           state.beta = t.defaultBeta;
@@ -3341,7 +3574,7 @@
         }
 
         function currentParams() {
-          return {
+          var out = {
             tierId: state.tierId,
             snapshotId: state.snapshotId,
             scenarioId: state.scenarioId,
@@ -3361,6 +3594,11 @@
             mtsUstShiftBps: state.mtsUstShiftBps,
             mtsLtvPct: state.mtsLtvPct,
           };
+          if (state.customPortfolioUsd !== "") out.customPortfolioUsd = state.customPortfolioUsd;
+          if (state.spxRef !== "") out.spxRef = state.spxRef;
+          if (state.vixRef !== "") out.vixRef = state.vixRef;
+          if (state.broadIgCdsBps !== "") out.broadIgCdsBps = state.broadIgCdsBps;
+          return out;
         }
 
         function makeLabeledTd(label, text, cls) {
@@ -3575,6 +3813,19 @@
             );
             wrap1.append(scenBanner);
 
+            var twoChartRow = el("div", null, "v87-two-col");
+
+            var curveCard = el("div", null, "v87-card");
+            curveCard.append(
+              el("h3", "Continuous Portfolio Payoff Curve (-30% Crash to +20% Rally)", "v87-subhead"),
+              el("p", "Red dashed: Unhedged · Cyan dashed: 0% Agency Hedge · Green solid: Active Mark-to-Swap Factor Hedge (" + f.mtsFactorWeightPct + "% weight).", "v87-note")
+            );
+            var curveBox = el("div");
+            curveBox.id = "v87-payoff-curve-svg-host";
+            curveBox.style.cssText = "background:#060a12;border:1px solid var(--line-strong);border-radius:6px;padding:6px";
+            renderPayoffCurveSvg(curveBox, eng.computeHedgePayoffCurve(params));
+            curveCard.append(curveBox);
+
             var frontierCard = el("div", null, "v87-card");
             var wActive = eng.HEDGE_RUBRIC_PRESETS[state.rubricPreset] || eng.HEDGE_RUBRIC_PRESETS.balanced;
             frontierCard.append(el("h3", "Pareto Hedge Efficiency Frontier & 1-10 Rubric (Convexity " + Math.round(wActive.convexity * 100) + "% · Carry " + Math.round(wActive.carry * 100) + "% · Liquidity " + Math.round(wActive.liquidity * 100) + "% · Robustness " + Math.round(wActive.robustness * 100) + "% · Tax/Reg " + Math.round(wActive.taxReg * 100) + "%)", "v87-subhead"));
@@ -3582,7 +3833,9 @@
             svgBox.style.cssText = "background:#060a12;border:1px solid var(--line-strong);border-radius:6px;padding:6px";
             renderFrontierSvg(svgBox, sim.rankedOptions);
             frontierCard.append(svgBox);
-            wrap1.append(frontierCard);
+
+            twoChartRow.append(curveCard, frontierCard);
+            wrap1.append(twoChartRow);
 
             var cols1 = [
               "Rank",
@@ -3929,6 +4182,21 @@
           });
         });
 
+        if ($("btn-theme-toggle")) {
+          $("btn-theme-toggle").addEventListener("click", function () {
+            state.theme = state.theme === "dark" ? "light" : "dark";
+            applyDisplaySettings();
+            savePersisted();
+            showToast("Switched to " + (state.theme === "light" ? "Daylight Paper" : "Dark Desk") + " theme.");
+          });
+        }
+
+        if ($("btn-print-brief")) {
+          $("btn-print-brief").addEventListener("click", function () {
+            if (typeof window.print === "function") window.print();
+          });
+        }
+
         if ($("btn-copy-share-url")) {
           $("btn-copy-share-url").addEventListener("click", async function () {
             var hash = buildShareHash();
@@ -3949,6 +4217,36 @@
             }
           });
         }
+
+        // Bind optional numeric overrides (blank = use tier/snapshot preset)
+        [
+          ["v87-inp-custom-aum", "customPortfolioUsd", 250000, 250000000, 0],
+          ["v87-inp-spx-ref", "spxRef", 1000, 25000, 2],
+          ["v87-inp-vix-ref", "vixRef", 8, 120, 2],
+          ["v87-inp-ig-cds", "broadIgCdsBps", 20, 500, 0],
+        ].forEach(function (optCfg) {
+          var optNode = $(optCfg[0]);
+          if (!optNode) return;
+          optNode.addEventListener("change", function () {
+            var rawStr = String(optNode.value || "").trim();
+            if (!rawStr) {
+              state[optCfg[1]] = "";
+              optNode.value = "";
+            } else {
+              var num = Number(rawStr);
+              if (!Number.isFinite(num) || num <= 0) {
+                state[optCfg[1]] = "";
+                optNode.value = "";
+              } else {
+                var cl = v87Round(v87Clamp(num, optCfg[2], optCfg[3], num), optCfg[4]);
+                state[optCfg[1]] = cl;
+                optNode.value = String(cl);
+              }
+            }
+            savePersisted();
+            renderV87();
+          });
+        });
 
         // Bind factor & portfolio inputs
         [
@@ -3986,6 +4284,10 @@
         if ($("btn-v87-reset-defaults")) {
           $("btn-v87-reset-defaults").addEventListener("click", function () {
             state.snapshotId = "2026-11-27";
+            state.spxRef = "";
+            state.vixRef = "";
+            state.broadIgCdsBps = "";
+            state.customPortfolioUsd = "";
             state.scenarioId = "mark-to-swap-contagion";
             state.rubricPreset = "mark-to-swap-credit";
             state.mtsFactorWeightPct = 100;
