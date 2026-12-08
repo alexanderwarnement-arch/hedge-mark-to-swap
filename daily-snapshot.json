@@ -1,0 +1,30 @@
+{
+  "asOfDate": "2026-12-08",
+  "isLiveFeed": false,
+  "snapshot": {
+    "id": "latest",
+    "asOfDate": "2026-12-08",
+    "label": "Latest Daily Close (2026-12-08 · SPX 7,257.03 · VIX 21.58 · 10Y 5.00%)",
+    "asOf": "2026-12-08 daily close (auto-refreshed weekdays via Yahoo+FRED+Cboe, not live ticks)",
+    "isLiveFeed": false,
+    "spxClose": 7257.03,
+    "ndxClose": 26691.38,
+    "vixClose": 21.58,
+    "us10yYieldPct": 5,
+    "goldSpotUsd": 3790.5,
+    "hyOasBps": 363,
+    "igOasBps": 96,
+    "cdxIgBps": 54,
+    "cdxIgSource": "Proxy (54 bps) from FRED BAMLC0A0CM IG OAS (96 bps)",
+    "seriesDates": {
+      "spxClose": "2026-12-08",
+      "ndxClose": "2026-12-08",
+      "vixClose": "2026-12-08",
+      "us10yYieldPct": "2026-12-08",
+      "goldSpotUsd": "2026-12-08",
+      "hyOasBps": "2026-12-07",
+      "igOasBps": "2026-12-07",
+      "cdxIgBps": "2026-12-07"
+    }
+  }
+}
