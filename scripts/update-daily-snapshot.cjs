@@ -503,41 +503,37 @@ async function runWriteHtml(htmlPath, jsonOutPath, opts) {
 
 async function runWriteLocal(opts) {
   const repoRoot = path.resolve(__dirname, "..", "..");
+  const canonicalPath = path.join(repoRoot, "docs", "workspace", "dashboard", "hedge-engine.js");
   const ossPath = path.join(repoRoot, "docs", "workspace", "dashboard", "oss-domain-engines.js");
   const idxPath = path.join(repoRoot, "spikes", "markets-hedge-standalone-responsive", "index.html");
   const buildPath = path.join(repoRoot, "build", "markets-hedge-standalone.html");
 
-  const idxSrc = fs.readFileSync(idxPath, "utf8");
-  const prevSnap = extractCurrentDailySnapshot(idxSrc) || DEFAULT_FALLBACK_SNAPSHOT;
+  const canonicalSrc = fs.readFileSync(canonicalPath, "utf8");
+  const prevSnap = extractCurrentDailySnapshot(canonicalSrc) || DEFAULT_FALLBACK_SNAPSHOT;
   const live = await fetchLiveMultiProviderSnapshot(prevSnap, opts);
   if (!live.ok) {
     return Object.assign({ mode: "write-local", changed: false }, live);
   }
 
-  const idxInj = injectDailySnapshotIntoSource(idxSrc, live.snapshot);
-  verifyHtmlSafety(idxInj.updatedText);
+  const canInj = injectDailySnapshotIntoSource(canonicalSrc, live.snapshot);
+  if (/https?:\/\//i.test(canInj.updatedText)) {
+    throw new Error("Safety gate failed: external URL detected in hedge-engine.js");
+  }
+  new vm.Script(canInj.updatedText, { filename: "hedge-engine.js" });
+  if (canInj.changed) {
+    fs.writeFileSync(canonicalPath, canInj.updatedText, "utf8");
+  }
 
-  const ossSrc = fs.readFileSync(ossPath, "utf8");
-  const ossInj = injectDailySnapshotIntoSource(ossSrc, live.snapshot);
-  if (/https?:\/\//i.test(ossInj.updatedText)) {
-    throw new Error("Safety gate failed: external URL detected in oss-domain-engines.js");
-  }
-  new vm.Script(ossInj.updatedText, { filename: "oss-domain-engines.js" });
+  const syncer = require("./sync-hedge-engine.cjs");
+  const syncRes = syncer.syncHedgeEngine({ checkOnly: false });
+  verifyHtmlSafety(fs.readFileSync(idxPath, "utf8"));
 
-  if (idxInj.changed) {
-    fs.writeFileSync(idxPath, idxInj.updatedText, "utf8");
-  }
-  if (ossInj.changed) {
-    fs.writeFileSync(ossPath, ossInj.updatedText, "utf8");
-  }
-  if (fs.existsSync(path.dirname(buildPath))) {
-    fs.writeFileSync(buildPath, idxInj.updatedText, "utf8");
-  }
   return Object.assign(
     {
       mode: "write-local",
-      changed: idxInj.changed || ossInj.changed,
-      updatedFiles: [ossInj.changed ? ossPath : null, idxInj.changed ? idxPath : null, buildPath].filter(Boolean),
+      changed: canInj.changed || syncRes.ossChanged || syncRes.standaloneChanged,
+      canonicalSha256: syncRes.canonicalSha256,
+      updatedFiles: [canInj.changed ? canonicalPath : null, syncRes.ossChanged ? ossPath : null, syncRes.standaloneChanged ? idxPath : null, buildPath].filter(Boolean),
     },
     live
   );
