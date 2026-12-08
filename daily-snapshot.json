@@ -4,14 +4,14 @@
   "snapshot": {
     "id": "latest",
     "asOfDate": "2026-12-08",
-    "label": "Latest Daily Close (2026-12-08 · SPX 7,257.08 · VIX 21.66 · 10Y 5.00%)",
+    "label": "Latest Daily Close (2026-12-08 · SPX 7,257.03 · VIX 21.58 · 10Y 5.00%)",
     "asOf": "2026-12-08 daily close (auto-refreshed weekdays via Yahoo+FRED+Cboe, not live ticks)",
     "isLiveFeed": false,
-    "spxClose": 7257.08,
+    "spxClose": 7257.03,
     "ndxClose": 26691.38,
-    "vixClose": 21.66,
+    "vixClose": 21.58,
     "us10yYieldPct": 5,
-    "goldSpotUsd": 3788.4,
+    "goldSpotUsd": 3790.5,
     "hyOasBps": 363,
     "igOasBps": 96,
     "cdxIgBps": 54,
@@ -26,15 +26,5 @@
       "igOasBps": "2026-12-07",
       "cdxIgBps": "2026-12-07"
     }
-  },
-  "providersUsed": {
-    "us10yYieldPct": "Yahoo:^TNX",
-    "ndxClose": "Yahoo:^NDX",
-    "spxClose": "Yahoo:^GSPC",
-    "goldSpotUsd": "Yahoo:GC=F",
-    "vixClose": "Yahoo:^VIX",
-    "igOasBps": "FRED:BAMLC0A0CM",
-    "hyOasBps": "FRED:BAMLH0A0HYM2"
-  },
-  "hashFragment": "#spx=7257.08&vix=21.66&ig=54&hy=363"
+  }
 }
