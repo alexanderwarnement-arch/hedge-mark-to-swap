@@ -897,6 +897,10 @@
                       <span id="v87-lbl-ig-cds">Live / Custom CDX.NA.IG (bps &middot; blank = snapshot)</span>
                       <input id="v87-inp-ig-cds" type="number" min="20" max="500" step="1" placeholder="54" data-v87-focus="ig-cds" />
                     </label>
+                    <label class="v87-field" for="v87-inp-hy-oas">
+                      <span id="v87-lbl-hy-oas">Live / Custom US HY OAS (bps &middot; blank = snapshot)</span>
+                      <input id="v87-inp-hy-oas" type="number" min="150" max="1500" step="5" placeholder="375" data-v87-focus="hy-oas" />
+                    </label>
                     <label class="v87-field" for="v87-rubric-select">
                       <span>1&ndash;10 Scoring Rubric Preset</span>
                       <select id="v87-rubric-select" data-v87-focus="rubric">
@@ -931,6 +935,15 @@
                       <button type="button" id="btn-v87-reset-defaults" data-v87-focus="reset">Reset Tier &amp; Factor Defaults</button>
                     </div>
                   </div>
+
+                  <details class="controls-drawer" id="v87-assumptions-drawer">
+                    <summary id="v87-assumptions-summary">
+                      Adjust 13 Hedge Realism &amp; Personal-Portfolio Assumption Sliders + My Portfolio Intake
+                    </summary>
+                    <div class="controls" id="v87-assump-preset-bar" role="group" aria-label="Personal portfolio assumption presets" style="margin-top: 8px"></div>
+                    <div class="v87-ctrl-grid" id="v87-assump-grid" style="margin-top: 8px"></div>
+                    <div class="v87-ctrl-grid" id="v87-intake-grid" style="margin-top: 8px"></div>
+                  </details>
                 </div>
               </details>
 
@@ -1157,6 +1170,7 @@
         var HEDGE_SNAPSHOTS = {
           "2026-11-27": {
             id: "2026-11-27",
+            asOfDate: "2026-11-27",
             label: "Nov 27, 2026 Close (Post-Thanksgiving Bounce · VIX 23.81 Calm Entry)",
             asOf: "2026-11-27 close (dated research snapshot, not a live feed)",
             isLiveFeed: false,
@@ -1170,6 +1184,7 @@
           },
           "2026-11-20": {
             id: "2026-11-20",
+            asOfDate: "2026-11-20",
             label: "Nov 20, 2026 Close (Mark-to-Swap Publication · AI Correction Trough)",
             asOf: "2026-11-20 close (dated research snapshot, not a live feed)",
             isLiveFeed: false,
@@ -1210,9 +1225,9 @@
             futuresRail: "CME Micro E-mini /MES ($5 x SPX) & /MNQ ($2 x NDX)",
             futuresMultiplierSpx: 5,
             futuresMultiplierNdx: 2,
-            creditRail: "Listed LQD (BBB- Fallen-Angel) + HYG 60-90 DTE Put Spreads",
-            infraRail: "Listed DLR / SMH 90 DTE Data-Center & AI-Infra Put Spreads",
-            custodyRule: "1 Primary Portfolio-Margin Broker + 1 Segregated Backup Broker holding 4-13 wk US T-Bills",
+            creditRail: "Duration-Hedged LQDH / HYG 60-90 DTE Put Spreads (avoid unhedged LQD duration)",
+            infraRail: "Optional SMH/QQQ Put Spread (skip illiquid DLR at <$2.5K/qtr ticket)",
+            custodyRule: "1 Primary Portfolio-Margin Broker (fund 15% T-Bills in-house before splitting)",
             tranches: 1,
             rapidSlippageBps: 6,
             unstagedSlippageBps: 14,
@@ -1247,8 +1262,8 @@
             futuresRail: "CME Standard E-mini /ES ($50 x SPX) & /NQ ($20 x NDX)",
             futuresMultiplierSpx: 50,
             futuresMultiplierNdx: 20,
-            creditRail: "Rolling LQD (Fallen-Angel IG) + HYG Put Spreads + QP Credit-Convexity Sleeve",
-            infraRail: "90-120 DTE Data-Center REIT (DLR/EQIX) + Levered Cloud Equity Put Spreads",
+            creditRail: "Rolling Duration-Hedged LQDH + HYG Put Spreads (or Cleared CDX only if single-entity taxable >= $10M ECP)",
+            infraRail: "90-120 DTE Data-Center REIT (DLR/EQIX) + SMH/Cloud Put Spreads (limit orders)",
             custodyRule: "2 Tier-1 Institutional Custodians with direct 4/8/13-wk US T-Bill ladder & Excess-SIPC",
             tranches: 2,
             rapidSlippageBps: 8,
@@ -1543,6 +1558,51 @@
               "futures-beta-overlay": { convexity: 1.7, liquidity: 1.3, robustness: 1.0 },
               "index-put-spread-collar": { convexity: 0.6, robustness: 0.5 },
               "treasury-gold-barbell": { convexity: 1.3, robustness: 0.8 },
+            },
+          },
+          {
+            id: "systemic-collapse-40",
+            label: "Severe Systemic Collapse (-40% SPX / -50% NDX / Below 80% Put Cliff)",
+            shortLabel: "Collapse -40%",
+            spxShockPct: -40.0,
+            ndxShockPct: -50.0,
+            vixJumpPts: 52,
+            us10yMoveBps: -115,
+            goldShockPct: 8.5,
+            hySpreadBps: 750,
+            igSpreadBps: 240,
+            ctaReturnPct: 18.0,
+            defensiveAlphaPct: 7.5,
+            summary:
+              "2008/2000-scale systemic collapse breaches the short 80% collar put floor; only uncapped deep-OTM puts, duration-neutral credit/CDX, CTAs, and T-bill cash shield below -20% SPX.",
+            boosts: {
+              "tail-put-vix-convexity": { convexity: 2.2, carry: 0.8, robustness: 1.4 },
+              "ai-credit-fallen-angel": { convexity: 1.5, robustness: 1.0 },
+              "cta-trend-crisis-alpha": { convexity: 1.5, robustness: 1.3 },
+              "tbill-custody-fortress": { robustness: 1.1, liquidity: 0.8 },
+            },
+          },
+          {
+            id: "slow-grind-bear",
+            label: "2022-Style Slow Grinding Bear (-20% SPX / Low VIX +4 / 4-Roll Bleed)",
+            shortLabel: "Slow Grind -20%",
+            horizonRolls: 4,
+            spxShockPct: -20.0,
+            ndxShockPct: -27.0,
+            vixJumpPts: 4,
+            us10yMoveBps: 45,
+            goldShockPct: -2.0,
+            hySpreadBps: 145,
+            igSpreadBps: 42,
+            ctaReturnPct: 9.5,
+            defensiveAlphaPct: 4.0,
+            summary:
+              "Orderly 12-month valuation grind (-5%/qtr across 4 rolls) resets the 95% collar deductible each quarter and bleeds full annual carry while low VIX leaves OTM puts decaying.",
+            boosts: {
+              "index-put-spread-collar": { convexity: -0.6, carry: -0.5, robustness: -0.4 },
+              "cta-trend-crisis-alpha": { convexity: 1.8, carry: 0.7, robustness: 1.5 },
+              "tbill-custody-fortress": { carry: 0.9, robustness: 1.3 },
+              "tail-put-vix-convexity": { convexity: -1.6, carry: -1.4, robustness: -1.1 },
             },
           },
         ];
@@ -2205,6 +2265,139 @@
           };
         }
 
+        var HEDGE_ASSUMP_DEFS = [
+          ["cashPct", "Actual Cash / T-Bills", 2, 35, 1, 0, "%", "cash"],
+          ["optionRollsPerYear", "Option Rolls / Year", 2, 8, 1, 0, "x/yr", "rolls"],
+          ["spreadMaxMultiple", "Spread Max Payoff Cap", 2, 8, 0.5, 1, "x", "cap"],
+          ["collarCallCapPct", "Collar Short-Call Cap", 103, 115, 1, 0, "%", "ccap"],
+          ["collarPutFloorPct", "Collar Short-Put Floor", 70, 90, 2, 0, "%", "pfloor"],
+          ["deepTailUncappedPct", "Uncapped Deep-Tail Share", 0, 100, 5, 0, "%", "dtail"],
+          ["creditDurationYrs", "Credit ETF Duration (0=LQDH/CDX, 8.3=LQD)", 0, 8.5, 0.5, 1, " yr", "cdur"],
+          ["tacticalFuturesCapturePct", "Tactical Futures Timing Capture", 0, 65, 5, 0, "%", "fcap"],
+          ["crisisMarginMult", "Crisis Margin Multiplier", 1, 2.5, 0.25, 2, "x", "cmult"],
+          ["avgCostBasisPct", "Avg Equity Cost Basis", 5, 95, 5, 0, "%", "basis"],
+          ["stateTaxPct", "State Cap-Gains Tax", 0, 14, 0.5, 1, "%", "stax"],
+          ["indexOverlapPct", "SPX Overlap (IRC 1092 Straddle)", 0, 100, 5, 0, "%", "ovlp"],
+          ["hypotheticalRebalancePct", "Hypothetical Rebalance (0%=Actual Holdings)", 0, 100, 10, 0, "%", "rebal"],
+        ];
+
+        var HEDGE_ASSUMP_PRESETS = [
+          ["Personal Mostly-Equities (85% Eq / 10% Cash)", { equityPct: 85, cashPct: 10, tacticalFuturesCapturePct: 0, deepTailUncappedPct: 50, creditDurationYrs: 0, hypotheticalRebalancePct: 0 }],
+          ["Strict Reality Check (0% Timing / 1.5x Margin / 8.3yr LQD)", { tacticalFuturesCapturePct: 0, crisisMarginMult: 1.5, creditDurationYrs: 8.3, spreadMaxMultiple: 4.0, hypotheticalRebalancePct: 0 }],
+          ["Funded Fortress (15% Cash / 0yr LQDH / 60% Uncapped Tail)", { cashPct: 15, creditDurationYrs: 0, deepTailUncappedPct: 60, crisisMarginMult: 1.5, hypotheticalRebalancePct: 0 }],
+        ];
+
+        var HEDGE_INTAKE_DEFS = [
+          ["totalAumUsd", "My Portfolio Total ($)", 20000000],
+          ["taxableUsd", "Taxable Account ($)", 16000000],
+          ["cashUsd", "Cash / T-Bills ($)", 2000000],
+          ["techEquityUsd", "AI / Tech Equities ($)", 5500000],
+        ];
+
+        function buildPortfolioIntakeParams(intake) {
+          var d = intake || {};
+          var totalAum = Math.round(hedgeClamp(d.totalAumUsd, 250000, 250000000, 20000000));
+          var taxableUsd = Math.min(totalAum, Math.max(0, Number(d.taxableUsd != null ? d.taxableUsd : totalAum * 0.8)));
+          var cashUsd = Math.min(totalAum, Math.max(0, Number(d.cashUsd != null ? d.cashUsd : totalAum * 0.1)));
+          var equityUsd = Math.min(totalAum - cashUsd, Math.max(0, Number(d.equityUsd != null ? d.equityUsd : totalAum - cashUsd)));
+          var techUsd = Math.min(equityUsd, Math.max(0, Number(d.techEquityUsd != null ? d.techEquityUsd : equityUsd * 0.3)));
+          return {
+            customPortfolioUsd: totalAum,
+            tierId: totalAum < 5000000 ? "2m" : totalAum < 35000000 ? "20m" : "50m",
+            equityPct: Math.round(hedgeClamp((equityUsd / totalAum) * 100, 20, 100, 85)),
+            cashPct: Math.round(hedgeClamp((cashUsd / totalAum) * 100, 2, 35, 10)),
+            techPct: Math.round(hedgeClamp((techUsd / Math.max(1, equityUsd)) * 100, 0, 80, 30)),
+            taxablePct: Math.round(hedgeClamp((taxableUsd / totalAum) * 100, 0, 100, 80)),
+            beta: hedgeRound(hedgeClamp(d.portfolioBeta, 0.5, 2.0, 1.1), 2),
+            avgCostBasisPct: Math.round(hedgeClamp(d.avgCostBasisPct, 5, 95, 35)),
+            stateTaxPct: hedgeRound(hedgeClamp(d.stateTaxPct, 0, 14, 5.0), 1),
+            tacticalFuturesCapturePct: 0,
+            hypotheticalRebalancePct: 0,
+            creditDurationYrs: 0.0,
+          };
+        }
+
+        function normPdfEngine(x) {
+          return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+        }
+        function normCdfEngine(x) {
+          var sign = x < 0 ? -1 : 1;
+          var z = Math.abs(x) / Math.sqrt(2);
+          var t = 1 / (1 + 0.3275911 * z);
+          var poly = (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t;
+          var erf = 1 - poly * Math.exp(-z * z);
+          return 0.5 * (1 + sign * erf);
+        }
+        function bsSingleEngine(S, K, T, r, sigma, type) {
+          var safeT = Math.max(1 / 365, Number(T));
+          var safeSig = Math.max(0.01, Number(sigma));
+          var sqrtT = Math.sqrt(safeT);
+          var d1 = (Math.log(S / K) + (r + 0.5 * safeSig * safeSig) * safeT) / (safeSig * sqrtT);
+          var d2 = d1 - safeSig * sqrtT;
+          var discK = K * Math.exp(-r * safeT);
+          var isCall = String(type || "call").toLowerCase() === "call";
+          var price = isCall ? S * normCdfEngine(d1) - discK * normCdfEngine(d2) : discK * normCdfEngine(-d2) - S * normCdfEngine(-d1);
+          var delta = isCall ? normCdfEngine(d1) : normCdfEngine(d1) - 1;
+          return { price: hedgeRound(price, 4), delta: hedgeRound(delta, 4) };
+        }
+
+        function priceSkewAdjustedCollar(params) {
+          var p = params || {};
+          var S = hedgeClamp(p.spxRef, 1000, 25000, 7297.49);
+          var vix = hedgeClamp(p.vixRef, 8, 120, 23.81);
+          var longPutPct = hedgeClamp(p.longPutPct, 85, 100, 95);
+          var shortPutPct = Math.min(longPutPct - 3, hedgeClamp(p.shortPutPct, 65, 92, 80));
+          var shortCallPct = hedgeClamp(p.shortCallPct, 101, 125, 106);
+          var rolls = Math.round(hedgeClamp(p.optionRollsPerYear, 2, 8, 4));
+          var dte = p.dte != null ? hedgeClamp(p.dte, 15, 365, 60) : Math.round(365 / rolls);
+          var T = dte / 365;
+          var r = hedgeClamp(p.ratePct, 0, 12, 4.89) / 100;
+          var q = hedgeClamp(p.divYieldPct, 0, 6, 1.35) / 100;
+          var Sq = S * Math.exp(-q * T);
+          var atmVol = vix / 100;
+          function skewVol(strikePct) {
+            var m = strikePct / 100;
+            if (m < 1) return Math.min(1.8, atmVol + (1 - m) * 0.55 + Math.pow(1 - m, 2) * 0.25);
+            return Math.max(0.06, atmVol - (m - 1) * 0.68);
+          }
+          var lpVol = skewVol(longPutPct);
+          var spVol = skewVol(shortPutPct);
+          var scVol = skewVol(shortCallPct);
+          var lp = bsSingleEngine(Sq, S * (longPutPct / 100), T, r, lpVol, "put");
+          var sp = bsSingleEngine(Sq, S * (shortPutPct / 100), T, r, spVol, "put");
+          var sc = bsSingleEngine(Sq, S * (shortCallPct / 100), T, r, scVol, "call");
+          var putSpreadDebitPts = Math.max(0, lp.price - sp.price);
+          var netDebitPts = lp.price - sp.price - sc.price;
+          var netDebitPerRollPct = hedgeRound((netDebitPts / S) * 100, 3);
+          var bsAnnualizedCollarDebitBps = Math.round(netDebitPerRollPct * 100 * rolls);
+          var lo = 100.5;
+          var hi = 130.0;
+          for (var i = 0; i < 24; i++) {
+            var mid = (lo + hi) / 2;
+            var callPx = bsSingleEngine(Sq, S * (mid / 100), T, r, skewVol(mid), "call").price;
+            if (callPx > putSpreadDebitPts) lo = mid;
+            else hi = mid;
+          }
+          return {
+            spxRef: hedgeRound(S, 2),
+            vixRef: hedgeRound(vix, 2),
+            dte: dte,
+            optionRollsPerYear: rolls,
+            longPutPct: longPutPct,
+            shortPutPct: shortPutPct,
+            shortCallPct: shortCallPct,
+            longPutIvPct: hedgeRound(lpVol * 100, 1),
+            shortPutIvPct: hedgeRound(spVol * 100, 1),
+            shortCallIvPct: hedgeRound(scVol * 100, 1),
+            putSpreadDebitPct: hedgeRound((putSpreadDebitPts / S) * 100, 3),
+            shortCallCreditPct: hedgeRound((sc.price / S) * 100, 3),
+            netDebitPerRollPct: netDebitPerRollPct,
+            bsAnnualizedCollarDebitBps: bsAnnualizedCollarDebitBps,
+            zeroCostCallStrikePct: hedgeRound((lo + hi) / 2, 2),
+            netDelta: hedgeRound(lp.delta - sp.delta - sc.delta, 3),
+          };
+        }
+
         function runCoreHedgeSimulation(params, skipCounterfactual) {
           var p = params || {};
           var tier = resolveEffectiveTier(p);
@@ -2214,27 +2407,58 @@
           var scenario = p.customScenario && typeof p.customScenario === "object" ? p.customScenario : findHedgeScenario(p.scenarioId || "mark-to-swap-contagion");
 
           var equityPct = hedgeClamp(p.equityPct, 10, 100, tier.defaultEquityPct);
+          var cashPctInput = hedgeClamp(p.cashPct, 0, 50, tier.defaultCashPct);
           var techPct = hedgeClamp(p.techPct, 0, 85, tier.defaultTechPct);
           var beta = hedgeRound(hedgeClamp(p.beta, 0.4, 2.2, tier.defaultBeta), 2);
           var hedgeBudgetBps = Math.round(hedgeClamp(p.hedgeBudgetBps, 25, 450, tier.defaultHedgeBudgetBps));
           var taxablePct = Math.round(hedgeClamp(p.taxablePct, 0, 100, tier.defaultTaxablePct));
           var iraPct = 100 - taxablePct;
 
+          var optionRollsPerYear = Math.round(hedgeClamp(p.optionRollsPerYear, 2, 8, 4));
+          var spreadMaxMultiple = hedgeRound(hedgeClamp(p.spreadMaxMultiple, 2.0, 8.0, 4.5), 2);
+          var collarCallCapPct = Math.round(hedgeClamp(p.collarCallCapPct, 103, 115, 106));
+          var collarPutFloorPct = Math.round(hedgeClamp(p.collarPutFloorPct, 70, 90, 80));
+          var deepTailUncappedPct = Math.round(hedgeClamp(p.deepTailUncappedPct, 0, 100, 35));
+          var defaultCreditDur = tierId === "50m" && tier.portfolioUsd >= 35000000 ? 0.0 : 2.5;
+          var creditDurationYrs = hedgeRound(hedgeClamp(p.creditDurationYrs, 0, 8.5, defaultCreditDur), 1);
+          var tacticalFuturesCapturePct = Math.round(hedgeClamp(p.tacticalFuturesCapturePct, 0, 65, 35));
+          var crisisMarginMult = hedgeRound(hedgeClamp(p.crisisMarginMult, 1.0, 2.5, 1.0), 2);
+          var avgCostBasisPct = Math.round(hedgeClamp(p.avgCostBasisPct, 5, 95, 35));
+          var stateTaxPct = hedgeRound(hedgeClamp(p.stateTaxPct, 0, 14, 5.0), 1);
+          var indexOverlapPct = Math.round(hedgeClamp(p.indexOverlapPct, 0, 100, 65));
+          var hypotheticalRebalancePct = Math.round(hedgeClamp(p.hypotheticalRebalancePct, 0, 100, 0));
+
           var spxRef = hedgeRound(hedgeClamp(p.spxRef, 1000, 25000, snap.spxClose), 2);
           var ndxRef = hedgeRound(hedgeClamp(p.ndxRef, 3000, 80000, snap.ndxClose), 2);
           var vixRef = hedgeRound(hedgeClamp(p.vixRef, 8, 120, snap.vixClose), 2);
+          var hyOasRef = hedgeRound(hedgeClamp(p.hyOasBps, 150, 1500, snap.hyOasBps || 375), 1);
+          var igCdsRef = hedgeRound(hedgeClamp(p.broadIgCdsBps, 20, 500, snap.cdxIgBps || 54), 1);
+          var hasLiveSpotOverride = Boolean(
+            (p.spxRef !== undefined && p.spxRef !== "" && Number(p.spxRef) > 0) ||
+              (p.vixRef !== undefined && p.vixRef !== "" && Number(p.vixRef) > 0) ||
+              (p.hyOasBps !== undefined && p.hyOasBps !== "" && Number(p.hyOasBps) > 0) ||
+              (p.broadIgCdsBps !== undefined && p.broadIgCdsBps !== "" && Number(p.broadIgCdsBps) > 0)
+          );
+          var snapMs = Date.parse((snap.asOfDate || "2026-11-27") + "T00:00:00Z");
+          var todayMs = p.asOfTodayIso ? Date.parse(String(p.asOfTodayIso) + "T00:00:00Z") : Date.now();
+          var snapshotAgeDays = Number.isFinite(snapMs) && Number.isFinite(todayMs) ? Math.max(0, Math.floor((todayMs - snapMs) / 86400000)) : 0;
+          var isSnapshotStale = !hasLiveSpotOverride && snapshotAgeDays > 5;
 
-          var mtsFactor = computeMarkToSwapFactor(Object.assign({}, p, { snapshotId: snapKey, techPct: techPct }));
+          var mtsFactor = computeMarkToSwapFactor(Object.assign({}, p, { snapshotId: snapKey, techPct: techPct, broadIgCdsBps: igCdsRef }));
           var shares = computeDynamicHedgeBudgetShares(tier, mtsFactor);
 
           var portfolioUsd = tier.portfolioUsd;
           var equityUsd = Math.round((portfolioUsd * equityPct) / 100);
           var nonEqUsd = Math.max(0, portfolioUsd - equityUsd);
-          var nonEqBase = tier.defaultBondPct + tier.defaultGoldPct + tier.defaultCtaPct + tier.defaultCashPct;
-          var bondUsd = Math.round(nonEqUsd * (tier.defaultBondPct / nonEqBase));
-          var goldUsd = Math.round(nonEqUsd * (tier.defaultGoldPct / nonEqBase));
-          var ctaUsd = Math.round(nonEqUsd * (tier.defaultCtaPct / nonEqBase));
-          var cashUsd = Math.max(0, nonEqUsd - bondUsd - goldUsd - ctaUsd);
+          var requestedCashUsd = Math.round((portfolioUsd * cashPctInput) / 100);
+          var cashUsd = Math.min(nonEqUsd, requestedCashUsd);
+          var actualCashPct = hedgeRound((cashUsd / Math.max(1, portfolioUsd)) * 100, 1);
+          var cashConstrainedByEquity = cashUsd < requestedCashUsd;
+          var remNonEqUsd = Math.max(0, nonEqUsd - cashUsd);
+          var nonCashBase = tier.defaultBondPct + tier.defaultGoldPct + tier.defaultCtaPct;
+          var bondUsd = Math.round(remNonEqUsd * (tier.defaultBondPct / nonCashBase));
+          var goldUsd = Math.round(remNonEqUsd * (tier.defaultGoldPct / nonCashBase));
+          var ctaUsd = Math.max(0, remNonEqUsd - bondUsd - goldUsd);
 
           var betaAdjustedEquityUsd = Math.round(equityUsd * beta);
           var techEquityUsd = Math.round(equityUsd * (techPct / 100));
@@ -2249,6 +2473,9 @@
           var iraFrac = iraPct / 100;
           var taxablePortfolioUsd = Math.round(portfolioUsd * taxableFrac);
           var iraPortfolioUsd = Math.max(0, portfolioUsd - taxablePortfolioUsd);
+          var entityEcpEligible = tier.ecpSwapEligible && taxablePortfolioUsd >= 10000000;
+          var useClearedCdx = entityEcpEligible && (tierId === "50m" || portfolioUsd >= 35000000);
+
           var taxableCollarCts = Math.round(collarContractsTotal * taxableFrac);
           var iraCollarCts = Math.max(0, collarContractsTotal - taxableCollarCts);
           var taxableResidualBetaUsd = Math.round(residualUncollaredBetaUsd * taxableFrac);
@@ -2258,100 +2485,139 @@
           var futNdxNotional = ndxRef * tier.futuresMultiplierNdx;
           var rawOverlayCts = Math.round((taxableResidualBetaUsd * 0.6) / futSpxNotional);
           var maxNonOverhedgeCts = Math.floor(taxableResidualBetaUsd / futSpxNotional);
-          var futuresRapidOverlayCts = taxablePct === 0 ? 0 : Math.max(0, Math.min(rawOverlayCts, maxNonOverhedgeCts));
+          var futuresRapidOverlayCts = taxablePct === 0 || tacticalFuturesCapturePct === 0 ? 0 : Math.max(0, Math.min(rawOverlayCts, maxNonOverhedgeCts));
 
           var rawIraPutCts = Math.round((iraResidualBetaUsd * 0.5) / optNotionalPerCt);
           var maxIraPutCts = Math.floor(iraResidualBetaUsd / optNotionalPerCt);
           var iraDefensivePutSpreadCts = iraPct === 0 ? 0 : Math.max(0, Math.min(rawIraPutCts, maxIraPutCts));
-          var ndxTechHedgeCts = taxablePct === 0 ? 0 : Math.max(0, Math.round((techEquityUsd * taxableFrac * 0.35) / futNdxNotional));
+          var ndxTechHedgeCts = taxablePct === 0 || tacticalFuturesCapturePct === 0 ? 0 : Math.max(0, Math.round((techEquityUsd * taxableFrac * 0.35) / futNdxNotional));
 
           var spxFrac = scenario.spxShockPct / 100;
           var ndxExcessFrac = (scenario.ndxShockPct - scenario.spxShockPct) / 100;
           var eqBroadPnl = betaAdjustedEquityUsd * spxFrac;
           var eqTechExtraPnl = techEquityUsd * ndxExcessFrac * 0.65;
-          var creditEquityContagionDrag =
-            scenario.hySpreadBps > 160 ? -equityUsd * ((scenario.hySpreadBps - 160) / 10000) * 0.32 : 0;
+          var creditEquityContagionDrag = scenario.hySpreadBps > 160 ? -equityUsd * ((scenario.hySpreadBps - 160) / 10000) * 0.32 : 0;
 
           var shockSeverity = scenario.spxShockPct < 0 ? Math.min(1.5, Math.abs(scenario.spxShockPct) / 15) : 0;
-          var rawContagionStructural =
-            -techEquityUsd *
-            (mtsFactor.collateral.combinedHaircutPct / 100) *
-            0.16 *
-            mtsFactor.pillars.notchDivergenceScore *
-            shockSeverity;
+          var rawContagionStructural = -techEquityUsd * (mtsFactor.collateral.combinedHaircutPct / 100) * 0.16 * mtsFactor.pillars.notchDivergenceScore * shockSeverity;
           var markToSwapContagionDragUsd = Math.round(rawContagionStructural) || 0;
 
           var bondPnl = bondUsd * (-11.5 * (scenario.us10yMoveBps / 10000));
           var goldPnl = goldUsd * (scenario.goldShockPct / 100);
           var baseCtaPnl = ctaUsd * (scenario.ctaReturnPct / 100);
-          var unhedgedPnlUsd =
-            Math.round(
-              eqBroadPnl +
-                eqTechExtraPnl +
-                creditEquityContagionDrag +
-                markToSwapContagionDragUsd +
-                bondPnl +
-                goldPnl +
-                baseCtaPnl
-            ) || 0;
+          var unhedgedPnlUsd = Math.round(eqBroadPnl + eqTechExtraPnl + creditEquityContagionDrag + markToSwapContagionDragUsd + bondPnl + goldPnl + baseCtaPnl) || 0;
           var unhedgedDrawdownPct = hedgeRound((unhedgedPnlUsd / portfolioUsd) * 100, 2);
 
           var annualHedgeBudgetUsd = Math.round((portfolioUsd * hedgeBudgetBps) / 10000) || 0;
-          var budgetScale = hedgeClamp(hedgeBudgetBps / tier.defaultHedgeBudgetBps, 0.5, 1.5, 1.0);
+          var collarPricing = priceSkewAdjustedCollar({
+            spxRef: spxRef,
+            vixRef: vixRef,
+            longPutPct: 95,
+            shortPutPct: collarPutFloorPct,
+            shortCallPct: collarCallCapPct,
+            optionRollsPerYear: optionRollsPerYear,
+          });
+          var baseCollarPricing = priceSkewAdjustedCollar({
+            spxRef: spxRef,
+            vixRef: vixRef,
+            longPutPct: 95,
+            shortPutPct: 80,
+            shortCallPct: 106,
+            optionRollsPerYear: optionRollsPerYear,
+          });
+          var collarExtraDebitBps = Math.max(-50, Math.round(collarPricing.bsAnnualizedCollarDebitBps - baseCollarPricing.bsAnnualizedCollarDebitBps));
+          var collarExtraDebitUsd = Math.round((collarTargetNotional * collarExtraDebitBps) / 10000);
+          var effectiveAnnualCarryUsd = Math.max(0, annualHedgeBudgetUsd + collarExtraDebitUsd);
+          var cyclePremiumCostUsd = Math.round(effectiveAnnualCarryUsd / optionRollsPerYear) || 0;
+          var activeHorizonRolls = Math.max(1, Number(scenario.horizonRolls || 1));
+          var horizonPremiumCostUsd = Math.round(cyclePremiumCostUsd * activeHorizonRolls) || 0;
+          var threeYearCarryBleedUsd = effectiveAnnualCarryUsd * 3;
           var dropPctAbs = Math.abs(Math.min(0, scenario.spxShockPct));
           var rallyPct = Math.max(0, scenario.spxShockPct);
 
-          var collarEffectiveCapturePct = Math.max(0, Math.min(15, dropPctAbs - 5.0));
-          var collarRallyCapDragPct = Math.max(0, rallyPct - 8.0);
+          var collarSpreadWidthPct = Math.max(5, 95 - collarPutFloorPct);
+          var collarFloorDropPct = 100 - collarPutFloorPct;
+          var collarCallCapGainPct = Math.max(2, collarCallCapPct - 100);
+          var perRollDropPct = dropPctAbs / activeHorizonRolls;
+          var collarEffectiveCapturePct = Math.max(0, Math.min(collarSpreadWidthPct, perRollDropPct - 5.0)) * activeHorizonRolls;
+          var collarRallyCapDragPct = Math.max(0, rallyPct - collarCallCapGainPct);
           var collarPayoffUsd =
             rallyPct > 0
               ? -Math.round(collarTargetNotional * (collarRallyCapDragPct / 100) * 0.9) || 0
               : Math.round(collarTargetNotional * (collarEffectiveCapturePct / 100) * 0.9) || 0;
+          var collapseCliffExposureUsd =
+            perRollDropPct > collarFloorDropPct ? Math.round(collarTargetNotional * ((perRollDropPct - collarFloorDropPct) / 100)) : 0;
 
           var creditSpendUsd = Math.round(annualHedgeBudgetUsd * (shares.creditBudgetSharePct / 100));
+          var infraSpendUsd = Math.round(annualHedgeBudgetUsd * (shares.infraBudgetSharePct / 100));
+          var tailSpendUsd = Math.round(annualHedgeBudgetUsd * (shares.tailBudgetSharePct / 100));
+          var activeCreditCycleUsd = Math.round(creditSpendUsd / optionRollsPerYear);
+          var activeInfraCycleUsd = Math.round(infraSpendUsd / optionRollsPerYear);
+          var activeTailCycleUsd = Math.round(tailSpendUsd / optionRollsPerYear);
+
           var hyWiden = Math.max(0, Number(scenario.hySpreadBps || 0));
           var igWiden = Math.max(0, Number(scenario.igSpreadBps || Math.round(hyWiden * 0.32)));
-          var creditMult = Math.max(0, (hyWiden / 110) * 1.15 + (igWiden / 50) * 0.75);
-          var tierCreditEfficiency = tierId === "50m" ? 1.18 : tierId === "20m" ? 1.06 : 0.95;
           var wedgeEntryBonus = 1 + 0.22 * mtsFactor.pillars.dispersionCarryWedgeScore * (mtsFactor.mtsFactorWeightPct / 100);
-          var creditBasisPayoffUsd =
-            Math.round(creditSpendUsd * creditMult * budgetScale * tierCreditEfficiency * wedgeEntryBonus) || 0;
 
-          var infraSpendUsd = Math.round(annualHedgeBudgetUsd * (shares.infraBudgetSharePct / 100));
-          var capRateConvexMult =
-            dropPctAbs > 0
-              ? Math.max(0, (mtsFactor.collateral.combinedHaircutPct / 8.5) * 1.35 + Math.max(0, dropPctAbs - 8) * 0.18)
-              : 0;
-          var datacenterInfraPayoffUsd = Math.round(infraSpendUsd * capRateConvexMult * budgetScale) || 0;
+          var cdxIgNotionalUsd = useClearedCdx ? Math.round((creditSpendUsd * 0.6) / (igCdsRef / 10000)) : 0;
+          var cdxHyNotionalUsd = useClearedCdx ? Math.round((creditSpendUsd * 0.4) / (hyOasRef / 10000)) : 0;
+          var rateDurationOffsetBps = 0;
+          var creditBasisPayoffUsd = 0;
+          if (useClearedCdx) {
+            creditBasisPayoffUsd = Math.round(cdxIgNotionalUsd * 4.2 * (igWiden / 10000) + cdxHyNotionalUsd * 3.6 * (hyWiden / 10000)) || 0;
+          } else {
+            var rateDropBps = Math.max(0, -Number(scenario.us10yMoveBps || 0));
+            rateDurationOffsetBps = hedgeRound(rateDropBps * (creditDurationYrs / 8.3), 1);
+            var effIgWiden = Math.max(0, igWiden - rateDurationOffsetBps);
+            var effHyWiden = Math.max(0, hyWiden - rateDropBps * (Math.min(3.5, creditDurationYrs) / 8.3));
+            var igLegMult = Math.min(spreadMaxMultiple, Math.max(0, (effIgWiden / 45) * 1.15 * wedgeEntryBonus));
+            var hyLegMult = Math.min(spreadMaxMultiple, Math.max(0, (effHyWiden / 120) * 1.15 * wedgeEntryBonus));
+            creditBasisPayoffUsd = Math.round(activeCreditCycleUsd * 0.55 * igLegMult + activeCreditCycleUsd * 0.45 * hyLegMult) || 0;
+          }
 
-          var lqdPutSpreadCts = Math.max(0, Math.round((creditSpendUsd * 0.55) / 185));
-          var hygPutSpreadCts = Math.max(0, Math.round((creditSpendUsd * 0.45) / 145));
-          var infraPutSpreadCts = Math.max(0, Math.round(infraSpendUsd / 260));
-          var cdxIgNotionalUsd = tier.ecpSwapEligible ? Math.round((creditSpendUsd * 0.6) / 0.0054) : 0;
-          var cdxHyNotionalUsd = tier.ecpSwapEligible ? Math.round((creditSpendUsd * 0.4) / 0.0185) : 0;
+          var rawInfraMult = dropPctAbs > 0 ? Math.max(0, (mtsFactor.collateral.combinedHaircutPct / 9.0) * 1.15 + Math.max(0, dropPctAbs - 8) * 0.14) : 0;
+          var datacenterInfraPayoffUsd = Math.round(activeInfraCycleUsd * Math.min(spreadMaxMultiple, rawInfraMult)) || 0;
 
-          var tailSpendUsd = Math.round(annualHedgeBudgetUsd * (shares.tailBudgetSharePct / 100));
-          var entryVolBonus = vixRef <= 25 ? 1.18 : vixRef >= 33 ? 0.88 : 1.0;
-          var vixConvexMult = Math.max(0, (scenario.vixJumpPts / 10) * 1.12 + Math.max(0, dropPctAbs - 7) * 0.2);
-          var tailPayoffUsd = Math.round(tailSpendUsd * vixConvexMult * budgetScale * entryVolBonus) || 0;
+          var lqdPutSpreadCts = Math.max(0, Math.round((activeCreditCycleUsd * 0.55) / 185));
+          var hygPutSpreadCts = Math.max(0, Math.round((activeCreditCycleUsd * 0.45) / 145));
+          var infraPutSpreadCts = Math.max(0, Math.round(activeInfraCycleUsd / 260));
+          var smallTicketWarnings = [];
+          if (!useClearedCdx && activeCreditCycleUsd > 0 && activeCreditCycleUsd < 2500) {
+            smallTicketWarnings.push("Credit sleeve per-roll ticket ($" + activeCreditCycleUsd + ") < $2,500; consolidate into HYG/QQQ puts");
+          }
+          if (activeInfraCycleUsd > 0 && activeInfraCycleUsd < 2500) {
+            smallTicketWarnings.push("Data-center infra per-roll ticket ($" + activeInfraCycleUsd + ") < $2,500; skip illiquid DLR spreads");
+          }
 
-          var futuresCaptureRatio = scenario.id === "overnight-geopol" ? 0.62 : 0.45;
+          var entryVolBonus = vixRef <= 25 ? 1.15 : vixRef >= 33 ? 0.85 : 1.0;
+          var rawTailMult = Math.max(0, (scenario.vixJumpPts / 12) * 0.95 + Math.max(0, dropPctAbs - 7) * 0.16) * entryVolBonus;
+          var uncappedTailFrac = deepTailUncappedPct / 100;
+          var cappedTailFrac = 1 - uncappedTailFrac;
+          var deepTailMult =
+            dropPctAbs <= 10
+              ? rawTailMult * 0.55
+              : Math.min(14, rawTailMult * 0.85 + Math.pow(Math.max(0, dropPctAbs - 15) / 8, 1.5) * 1.75);
+          var tailPayoffUsd = Math.round(activeTailCycleUsd * (cappedTailFrac * Math.min(spreadMaxMultiple, rawTailMult) + uncappedTailFrac * deepTailMult)) || 0;
+
+          var baseFutCap = tacticalFuturesCapturePct / 100;
+          var futuresCaptureRatio = scenario.id === "overnight-geopol" ? Math.min(0.65, baseFutCap * 1.35) : baseFutCap;
           var futuresPayoffUsd =
             rallyPct > 0
               ? -Math.round(futuresRapidOverlayCts * futSpxNotional * (rallyPct / 100) * futuresCaptureRatio) || 0
               : Math.round(futuresRapidOverlayCts * futSpxNotional * (dropPctAbs / 100) * futuresCaptureRatio) || 0;
           var iraPutSpreadPayoffUsd =
-            Math.round(iraDefensivePutSpreadCts * optNotionalPerCt * (dropPctAbs / 100) * 0.42) || 0;
+            Math.round(iraDefensivePutSpreadCts * optNotionalPerCt * (Math.min(collarSpreadWidthPct, dropPctAbs) / 100) * 0.42) || 0;
 
+          var rebalFrac = hypotheticalRebalancePct / 100;
+          var combinedLtcgRate = (23.8 + stateTaxPct) / 100;
           var extraCtaUsd = Math.max(0, Math.round(portfolioUsd * (tier.recommendedCtaPct / 100)) - ctaUsd);
-          var extraCtaPayoffUsd = Math.round(extraCtaUsd * (scenario.ctaReturnPct / 100)) || 0;
           var defensiveTiltUsd = Math.round(equityUsd * (tier.recommendedDefensiveTiltPct / 100));
-          var defensiveRotationPayoffUsd = Math.round(defensiveTiltUsd * (scenario.defensiveAlphaPct / 100)) || 0;
+          var extraCtaPayoffUsd = Math.round(extraCtaUsd * rebalFrac * (scenario.ctaReturnPct / 100)) || 0;
+          var defensiveRotationPayoffUsd = Math.round(defensiveTiltUsd * rebalFrac * (scenario.defensiveAlphaPct / 100)) || 0;
+          var estimatedFullRotationTaxUsd = Math.round((defensiveTiltUsd + extraCtaUsd) * taxableFrac * (1 - avgCostBasisPct / 100) * combinedLtcgRate);
+          var rotationCapGainsTaxUsd = Math.round(estimatedFullRotationTaxUsd * rebalFrac) || 0;
 
-          var activeOverlayNotional =
-            collarTargetNotional +
-            futuresRapidOverlayCts * futSpxNotional +
-            iraDefensivePutSpreadCts * optNotionalPerCt;
+          var activeOverlayNotional = collarTargetNotional + futuresRapidOverlayCts * futSpxNotional + iraDefensivePutSpreadCts * optNotionalPerCt;
           var rapidSlippageUsd = Math.round(activeOverlayNotional * (tier.rapidSlippageBps / 10000)) || 0;
           var unstagedSlippageUsd = Math.round(activeOverlayNotional * (tier.unstagedSlippageBps / 10000)) || 0;
 
@@ -2364,25 +2630,17 @@
             iraPutSpreadPayoffUsd +
             extraCtaPayoffUsd +
             defensiveRotationPayoffUsd;
-          var netHedgePayoffUsd =
-            rallyPct > 0
-              ? grossHedgePayoffUsd - rapidSlippageUsd || 0
-              : Math.max(0, grossHedgePayoffUsd - rapidSlippageUsd);
-          var hedgedPnlUsd =
-            rallyPct > 0
-              ? unhedgedPnlUsd + netHedgePayoffUsd || 0
-              : Math.min(Math.round(portfolioUsd * 0.025), unhedgedPnlUsd + netHedgePayoffUsd) || 0;
+          var netHedgePayoffUsd = Math.round(grossHedgePayoffUsd - horizonPremiumCostUsd - rapidSlippageUsd - rotationCapGainsTaxUsd) || 0;
+          var hedgedPnlUsd = Math.round(unhedgedPnlUsd + netHedgePayoffUsd) || 0;
           var hedgedDrawdownPct = hedgeRound((hedgedPnlUsd / portfolioUsd) * 100, 2);
           var capitalPreservedUsd = Math.max(0, hedgedPnlUsd - unhedgedPnlUsd);
-          var drawdownCutPct =
-            unhedgedPnlUsd < 0 ? Math.min(94, Math.round((capitalPreservedUsd / Math.abs(unhedgedPnlUsd)) * 100)) : 0;
-          var hedgeEfficiencyX = hedgeRound(capitalPreservedUsd / Math.max(1, annualHedgeBudgetUsd), 2);
+          var drawdownCutPct = unhedgedPnlUsd < 0 ? Math.min(94, Math.round((capitalPreservedUsd / Math.abs(unhedgedPnlUsd)) * 100)) : 0;
+          var hedgeEfficiencyX = hedgeRound(capitalPreservedUsd / Math.max(1, effectiveAnnualCarryUsd), 2);
 
-          var taxable1256GainsUsd = Math.max(
-            0,
-            (collarPayoffUsd + tailPayoffUsd) * taxableFrac + futuresPayoffUsd - rapidSlippageUsd * taxableFrac
-          );
-          var section1256TaxSavedUsd = taxablePct === 0 ? 0 : Math.round(taxable1256GainsUsd * 0.102) || 0;
+          var taxable1256GainsUsd = Math.max(0, (collarPayoffUsd + tailPayoffUsd) * taxableFrac + futuresPayoffUsd - (horizonPremiumCostUsd + rapidSlippageUsd) * taxableFrac);
+          var straddleRiskFlag = taxablePct > 0 && indexOverlapPct >= 50;
+          var straddleHaircut = straddleRiskFlag ? Math.max(0.25, 1 - (indexOverlapPct - 40) / 100) : 1.0;
+          var section1256TaxSavedUsd = taxablePct === 0 ? 0 : Math.round(taxable1256GainsUsd * 0.102 * straddleHaircut) || 0;
 
           var rankedOptions = rankPortfolioHedgeOptions(
             Object.assign({}, p, {
@@ -2422,7 +2680,7 @@
           return {
             isLiveFeed: false,
             snapshot: snap,
-            tier: tier,
+            tier: Object.assign({}, tier, { ecpSwapEligible: entityEcpEligible, useClearedCdx: useClearedCdx }),
             scenario: scenario,
             markToSwapFactor: mtsFactor,
             mtsAttribution: mtsAttribution,
@@ -2431,6 +2689,9 @@
               snapshotId: snapKey,
               scenarioId: scenario.id,
               equityPct: equityPct,
+              cashPct: actualCashPct,
+              requestedCashPct: cashPctInput,
+              cashConstrainedByEquity: cashConstrainedByEquity,
               techPct: techPct,
               beta: beta,
               hedgeBudgetBps: hedgeBudgetBps,
@@ -2439,7 +2700,24 @@
               spxRef: spxRef,
               ndxRef: ndxRef,
               vixRef: vixRef,
+              hyOasRef: hyOasRef,
+              igCdsRef: igCdsRef,
+              hasLiveSpotOverride: hasLiveSpotOverride,
+              snapshotAgeDays: snapshotAgeDays,
+              isSnapshotStale: isSnapshotStale,
               mtsFactorWeightPct: mtsFactor.mtsFactorWeightPct,
+              optionRollsPerYear: optionRollsPerYear,
+              spreadMaxMultiple: spreadMaxMultiple,
+              collarCallCapPct: collarCallCapPct,
+              collarPutFloorPct: collarPutFloorPct,
+              deepTailUncappedPct: deepTailUncappedPct,
+              creditDurationYrs: creditDurationYrs,
+              tacticalFuturesCapturePct: tacticalFuturesCapturePct,
+              crisisMarginMult: crisisMarginMult,
+              avgCostBasisPct: avgCostBasisPct,
+              stateTaxPct: stateTaxPct,
+              indexOverlapPct: indexOverlapPct,
+              hypotheticalRebalancePct: hypotheticalRebalancePct,
             },
             exposure: {
               portfolioUsd: portfolioUsd,
@@ -2456,7 +2734,7 @@
             },
             sizing: {
               optionRail: tier.optionRail,
-              creditRail: tier.creditRail,
+              creditRail: useClearedCdx ? tier.creditRail : HEDGE_TIERS["2m"].creditRail,
               infraRail: tier.infraRail,
               futuresRail: tier.futuresRail,
               budgetShares: shares,
@@ -2472,13 +2750,31 @@
               creditProtection: {
                 creditSpendUsd: creditSpendUsd,
                 infraSpendUsd: infraSpendUsd,
+                activeCreditCycleUsd: activeCreditCycleUsd,
+                activeInfraCycleUsd: activeInfraCycleUsd,
+                activeTailCycleUsd: activeTailCycleUsd,
                 lqdPutSpreadCts: lqdPutSpreadCts,
                 hygPutSpreadCts: hygPutSpreadCts,
                 infraPutSpreadCts: infraPutSpreadCts,
                 cdxIgNotionalUsd: cdxIgNotionalUsd,
                 cdxHyNotionalUsd: cdxHyNotionalUsd,
+                rateDurationOffsetBps: rateDurationOffsetBps,
+                useClearedCdx: useClearedCdx,
               },
               annualHedgeBudgetUsd: annualHedgeBudgetUsd,
+              collarPricing: collarPricing,
+              collarExtraDebitBps: collarExtraDebitBps,
+              collarExtraDebitUsd: collarExtraDebitUsd,
+              effectiveAnnualCarryUsd: effectiveAnnualCarryUsd,
+              cyclePremiumCostUsd: cyclePremiumCostUsd,
+              horizonRollsApplied: activeHorizonRolls,
+              horizonPremiumCostUsd: horizonPremiumCostUsd,
+              threeYearCarryBleedUsd: threeYearCarryBleedUsd,
+              collapseCliffExposureUsd: collapseCliffExposureUsd,
+              estimatedFullRotationTaxUsd: estimatedFullRotationTaxUsd,
+              rotationCapGainsTaxUsd: rotationCapGainsTaxUsd,
+              straddleRiskFlag: straddleRiskFlag,
+              smallTicketWarnings: smallTicketWarnings,
               rapidSlippageUsd: rapidSlippageUsd,
               unstagedSlippageUsd: unstagedSlippageUsd,
               section1256TaxSavedUsd: section1256TaxSavedUsd,
@@ -2501,6 +2797,8 @@
                 iraPutSpreadPayoffUsd: iraPutSpreadPayoffUsd,
                 extraCtaPayoffUsd: extraCtaPayoffUsd,
                 defensiveRotationPayoffUsd: defensiveRotationPayoffUsd,
+                cyclePremiumCostUsd: -horizonPremiumCostUsd,
+                rotationCapGainsTaxUsd: -rotationCapGainsTaxUsd,
                 rapidSlippageUsd: rapidSlippageUsd,
                 netHedgePayoffUsd: netHedgePayoffUsd,
               },
@@ -2540,34 +2838,44 @@
         function computeHedgeMarginCushion(params) {
           var sim = runCoreHedgeSimulation(params, true);
           var isMicro = sim.tier.id === "2m";
-          var initPerFutCt = isMicro ? 2200 : 15500;
+          var crisisMult = sim.config.crisisMarginMult || 1.0;
+          var initPerSpxFutCt = isMicro ? 2200 : 15500;
+          var initPerNdxFutCt = isMicro ? 2400 : 21000;
           var futCts = sim.sizing.futuresRapidOverlayCts;
-          var futNotionalUsd = futCts * sim.sizing.futuresNotionalPerCt;
-          var futuresInitUsd = futCts * initPerFutCt;
-          var collarRegTUsd = Math.round(sim.sizing.collarContractsTotal * sim.sizing.optionNotionalPerCt * 0.035);
+          var ndxCts = sim.sizing.ndxTechHedgeCts;
+          var futSpxNotionalUsd = futCts * sim.sizing.futuresNotionalPerCt;
+          var futNdxNotionalUsd = ndxCts * sim.config.ndxRef * sim.tier.futuresMultiplierNdx;
+          var futuresInitUsd = Math.round((futCts * initPerSpxFutCt + ndxCts * initPerNdxFutCt) * crisisMult);
+          var collarRegTUsd = Math.round(sim.sizing.collarContractsTotal * sim.sizing.optionNotionalPerCt * 0.035 * crisisMult);
           var collarPmUsd = Math.round(collarRegTUsd * 0.55);
-          var cdxMarginUsd = sim.tier.ecpSwapEligible
-            ? Math.round(sim.sizing.creditProtection.cdxIgNotionalUsd * 0.012 + sim.sizing.creditProtection.cdxHyNotionalUsd * 0.035)
+          var cdxMarginUsd = sim.sizing.creditProtection.useClearedCdx
+            ? Math.round((sim.sizing.creditProtection.cdxIgNotionalUsd * 0.012 + sim.sizing.creditProtection.cdxHyNotionalUsd * 0.035) * crisisMult)
             : 0;
           var totalPmUsd = futuresInitUsd + collarPmUsd + cdxMarginUsd;
-          var whipsaw6PctUsd = Math.round(futNotionalUsd * 0.06);
+          var whipsaw6PctUsd = Math.round((futSpxNotionalUsd + futNdxNotionalUsd) * 0.06);
           var peakCashDemandUsd = totalPmUsd + whipsaw6PctUsd;
-          var collateralTbillUsd = sim.exposure.recommendedCashUsd;
-          var freeHeadroomUsd = collateralTbillUsd - peakCashDemandUsd;
-          var utilPct = hedgeRound(Math.min(999, (peakCashDemandUsd / Math.max(1, collateralTbillUsd)) * 100), 1);
+          var actualCashUsd = sim.exposure.cashUsd;
+          var recommendedCashUsd = sim.exposure.recommendedCashUsd;
+          var freeHeadroomUsd = actualCashUsd - peakCashDemandUsd;
+          var utilPct = hedgeRound(Math.min(999, (peakCashDemandUsd / Math.max(1, actualCashUsd)) * 100), 1);
+          var recommendedUtilPct = hedgeRound(Math.min(999, (peakCashDemandUsd / Math.max(1, recommendedCashUsd)) * 100), 1);
           var status = freeHeadroomUsd <= 0 || utilPct > 65 ? "TIGHT" : utilPct > 35 ? "WATCH" : "SAFE";
           return {
             tierId: sim.tier.id,
-            futuresContract: isMicro ? "/MES" : "/ES",
+            futuresContract: isMicro ? "/MES + /MNQ" : "/ES + /NQ",
             futuresOverlayCts: futCts,
+            ndxTechHedgeCts: ndxCts,
+            crisisMarginMult: crisisMult,
             cdxInitialMarginUsd: cdxMarginUsd,
             totalInitialMarginRegTUsd: futuresInitUsd + collarRegTUsd + cdxMarginUsd,
             totalInitialMarginPmUsd: totalPmUsd,
             whipsawSnapback6PctUsd: whipsaw6PctUsd,
             peakCashDemandUsd: peakCashDemandUsd,
-            collateralTbillUsd: collateralTbillUsd,
+            collateralTbillUsd: actualCashUsd,
+            recommendedCashUsd: recommendedCashUsd,
             freeTbillHeadroomUsd: freeHeadroomUsd,
             marginUtilizationPct: utilPct,
+            recommendedCashUtilizationPct: recommendedUtilPct,
             status: status,
           };
         }
@@ -2587,6 +2895,10 @@
           var tierId = tier.id;
           var weightPct = hedgeRound(hedgeClamp(p.stockWeightPct, 5, 60, 20), 1);
           var basisPct = hedgeRound(hedgeClamp(p.costBasisPct, 2, 95, 25), 1);
+          var stateTaxPct = hedgeRound(hedgeClamp(p.stateTaxPct, 0, 14, 5.0), 1);
+          var taxablePct = Math.round(hedgeClamp(p.taxablePct, 0, 100, tier.defaultTaxablePct));
+          var taxablePortfolioUsd = Math.round((tier.portfolioUsd * taxablePct) / 100);
+          var entityEcpEligible = tier.ecpSwapEligible && taxablePortfolioUsd >= 10000000;
           var cohortRow = findCohortIssuer(p.issuerId || "ORCL");
           var issuerCdsBps = hedgeRound(hedgeClamp(p.issuerCdsBps, 20, 2500, cohortRow.nov20CdsBps), 1);
           var issuerNotchGap = hedgeRound(hedgeClamp(p.issuerNotchGap, 0, 9, cohortRow.notchGapNum), 1);
@@ -2599,11 +2911,16 @@
           var positionUsd = Math.round((tier.portfolioUsd * weightPct) / 100);
           var costBasisUsd = Math.round((positionUsd * basisPct) / 100);
           var embeddedGainUsd = Math.max(0, positionUsd - costBasisUsd);
-          var outrightTaxHitUsd = Math.round(embeddedGainUsd * 0.238);
+          var combinedLtcgRatePct = hedgeRound(23.8 + stateTaxPct, 1);
+          var outrightTaxHitUsd = Math.round(embeddedGainUsd * (combinedLtcgRatePct / 100));
           var qpEligible = tier.qpEligible;
-          var vpfEligible = tierId === "50m" || (tier.ecpSwapEligible && positionUsd >= 5000000);
+          var vpfEligible = entityEcpEligible && (tierId === "50m" || positionUsd >= 5000000);
           return {
             tierId: tierId,
+            portfolioUsd: tier.portfolioUsd,
+            taxablePct: taxablePct,
+            taxablePortfolioUsd: taxablePortfolioUsd,
+            entityEcpEligible: entityEcpEligible,
             issuerId: cohortRow.id,
             issuerLabel: cohortRow.issuer,
             issuerCdsBps: issuerCdsBps,
@@ -2615,6 +2932,8 @@
             positionUsd: positionUsd,
             costBasisUsd: costBasisUsd,
             embeddedGainUsd: embeddedGainUsd,
+            stateTaxPct: stateTaxPct,
+            combinedLtcgRatePct: combinedLtcgRatePct,
             outrightTaxHitUsd: outrightTaxHitUsd,
             qpExchangeFundEligible: qpEligible,
             isdaVpfEligible: vpfEligible,
@@ -2645,7 +2964,7 @@
         function comparePortfolioHedgeTiers(params) {
           var p = params || {};
           return ["2m", "20m", "50m"].map(function (tid) {
-            var merged = Object.assign({}, p, { tierId: tid });
+            var merged = Object.assign({}, p, { tierId: tid, customPortfolioUsd: "" });
             var sim = simulateTierHedgePortfolio(merged);
             var margin = computeHedgeMarginCushion(merged);
             var roll = computeStaggeredRollSchedule(merged);
@@ -2692,6 +3011,9 @@
             ["MarkToSwapAttribution", "Extra_Capital_Preserved_vs_Agency_USD", attr.extraCapitalPreservedByMtsUsd || 0, "Credit+Infra Budget Share " + (attr.agencyCreditInfraBudgetSharePct || 0) + "% -> " + (attr.activeCreditInfraBudgetSharePct || 0) + "%"],
             ["StressResult", "Unhedged_vs_Hedged_PnL_USD", sim.stress.unhedgedPnlUsd + " vs " + sim.stress.hedgedPnlUsd, "Drawdown Cut " + sim.stress.drawdownCutPct + "% / Preserved $" + sim.stress.capitalPreservedUsd],
             ["MarkToSwapCollateral", "25_Campus_Haircut_Credit_vs_Combined_Pct", colRes.creditHaircutPct + "% vs " + colRes.combinedHaircutPct + "%", "Equity Wiped (Combined): " + colRes.equityWipedCombinedPct + "% (" + colRes.covenantStatus + ")"],
+            ["SnapshotFreshness", "Age_Days_And_Stale_Flag", sim.config.snapshotAgeDays + "d / isSnapshotStale=" + Boolean(sim.config.isSnapshotStale), sim.config.hasLiveSpotOverride ? "Live user override active" : "Static research snapshot"],
+            ["CarryAndCliff", "Effective_Annual_Carry_And_3Y_Bleed_USD", sim.sizing.effectiveAnnualCarryUsd + " / 3Y " + sim.sizing.threeYearCarryBleedUsd, "Collapse Cliff Exposure (<" + sim.config.collarPutFloorPct + "%): $" + sim.sizing.collapseCliffExposureUsd],
+            ["CollarBsPricing", "BS_Skew_Debit_Bps_And_ZeroCost_Call_Pct", (sim.sizing.collarPricing ? sim.sizing.collarPricing.bsAnnualizedCollarDebitBps : 0) + " bps/yr / Zero-Cost Call " + (sim.sizing.collarPricing ? sim.sizing.collarPricing.zeroCostCallStrikePct : 106) + "%", "Per-roll debit " + (sim.sizing.collarPricing ? sim.sizing.collarPricing.netDebitPerRollPct : 0) + "%"],
           ];
           (allTiers || []).forEach(function (t) {
             rows.push(["TierMatrix", t.label, "Unhedged " + t.unhedgedDrawdownPct + "% -> Hedged " + t.hedgedDrawdownPct + "%", "Saved $" + t.capitalPreservedUsd + " | #1 " + t.topOption]);
@@ -2712,7 +3034,7 @@
           var lines = [
             "=== PORTFOLIO HEDGE ($2M / $20M / $50M) & MARK-TO-SWAP FACTOR BRIEF ===",
             "DISCLAIMER: DATED RESEARCH SNAPSHOT & CALCULATOR EXAMPLES FOR LEARNING — NOT LIVE QUOTES — NOT INVESTMENT, LEGAL, OR TAX ADVICE.",
-            "Reference Snapshot: " + sanitizeHedgeText(sim.snapshot.label, 140),
+            "Reference Snapshot: " + sanitizeHedgeText(sim.snapshot.label, 140) + (sim.config.isSnapshotStale ? " [STALE SNAPSHOT: " + sim.config.snapshotAgeDays + "d old — enter today's SPX/VIX/CDS overrides]" : sim.config.hasLiveSpotOverride ? " [Live spot overrides active]" : ""),
             "Active Tier: " + sanitizeHedgeText(sim.tier.label, 80) + " (" + sanitizeHedgeText(sim.tier.persona, 100) + ")",
             "Active Shock: " + sanitizeHedgeText(sim.scenario.label, 140),
             "Mark-to-Swap Factor (F_MTS): " + f.factorIntensity.toFixed(2) + " (" + f.zScoreSigma.toFixed(2) + "σ · " + f.regime + ") | Weight " + f.mtsFactorWeightPct + "% | Cohort Gap -" + f.cohortNotchGap + " notches | Anchor CDS " + f.anchorTenantCdsBps + " bps (" + f.anchorImplied5YrPdPct + "% 5Y PD)",
@@ -2721,7 +3043,8 @@
             "   Unhedged Shock P&L: " + fmtHedgeUsd(sim.stress.unhedgedPnlUsd) + " (" + sim.stress.unhedgedDrawdownPct + "%)",
             "   Optimal Hedged Net P&L: " + fmtHedgeUsd(sim.stress.hedgedPnlUsd) + " (" + sim.stress.hedgedDrawdownPct + "%)",
             "   Capital Preserved: " + fmtHedgeSignedUsd(sim.stress.capitalPreservedUsd) + " (" + sim.stress.drawdownCutPct + "% cut · MTS extra " + fmtHedgeSignedUsd(attr.extraCapitalPreservedByMtsUsd || 0) + " vs 0% view)",
-            "   Margin Cushion (" + marginRes.futuresContract + " + Collar): " + marginRes.status + " (" + marginRes.marginUtilizationPct + "% T-bill utilization)",
+            "   Margin Cushion (" + marginRes.futuresContract + " + Collar · Actual Cash " + fmtHedgeUsd(marginRes.collateralTbillUsd) + "): " + marginRes.status + " (" + marginRes.marginUtilizationPct + "% actual-cash utilization @ " + marginRes.crisisMarginMult + "x; 3Y no-crash bleed " + fmtHedgeUsd(sim.sizing.threeYearCarryBleedUsd) + (sim.sizing.collapseCliffExposureUsd > 0 ? "; short-put collapse cliff " + fmtHedgeUsd(sim.sizing.collapseCliffExposureUsd) : "") + ")",
+            "   BS Skew-Adjusted Collar Reality (" + sim.config.collarPutFloorPct + "%/" + sim.config.collarCallCapPct + "% @ VIX " + sim.config.vixRef + "): " + (sim.sizing.collarPricing ? sim.sizing.collarPricing.bsAnnualizedCollarDebitBps : 0) + " bps/yr | True Zero-Cost Short Call Strike: " + (sim.sizing.collarPricing ? sim.sizing.collarPricing.zeroCostCallStrikePct : 106) + "%",
             "",
             "2. SIDE-BY-SIDE $2M / $20M / $50M COMPARISON",
           ];
@@ -2738,7 +3061,7 @@
 
         function computeHedgePayoffCurve(params) {
           var p = params || {};
-          var shocks = [-30, -25, -20, -15, -10, -5, 0, 5, 10, 15, 20];
+          var shocks = [-40, -35, -30, -25, -20, -15, -10, -5, 0, 10, 20];
           return shocks.map(function (spxShock) {
             var isDrop = spxShock < 0;
             var absDrop = Math.abs(Math.min(0, spxShock));
@@ -2746,15 +3069,16 @@
               id: "curve-" + spxShock,
               label: "SPX " + (spxShock >= 0 ? "+" : "") + spxShock + "% Shock",
               shortLabel: (spxShock >= 0 ? "+" : "") + spxShock + "%",
+              horizonRolls: 1,
               spxShockPct: spxShock,
-              ndxShockPct: hedgeRound(spxShock * (isDrop ? 1.42 : 1.25), 1),
-              vixJumpPts: isDrop ? hedgeRound(absDrop * 1.55, 1) : -2,
-              us10yMoveBps: isDrop ? -Math.round(absDrop * 2.2) : 10,
+              ndxShockPct: hedgeRound(spxShock * (isDrop ? 1.35 : 1.25), 1),
+              vixJumpPts: isDrop ? hedgeRound(absDrop * 1.4, 1) : -2,
+              us10yMoveBps: isDrop ? -Math.round(absDrop * 2.5) : 10,
               goldShockPct: isDrop ? hedgeRound(absDrop * 0.22, 1) : 0.5,
               hySpreadBps: isDrop ? Math.round(absDrop * 18.5) : -15,
-              igSpreadBps: isDrop ? Math.round(absDrop * 6.2) : -5,
-              ctaReturnPct: absDrop >= 10 ? hedgeRound(absDrop * 0.55, 1) : spxShock > 0 ? hedgeRound(spxShock * 0.15, 1) : 0,
-              defensiveAlphaPct: isDrop ? hedgeRound(absDrop * 0.34, 1) : -hedgeRound(spxShock * 0.08, 1),
+              igSpreadBps: isDrop ? Math.round(absDrop * 6.0) : -5,
+              ctaReturnPct: absDrop >= 10 ? hedgeRound(absDrop * 0.48, 1) : spxShock > 0 ? hedgeRound(spxShock * 0.15, 1) : 0,
+              defensiveAlphaPct: isDrop ? hedgeRound(absDrop * 0.25, 1) : -hedgeRound(spxShock * 0.08, 1),
               summary: "Payoff curve point",
               boosts: {},
             };
@@ -2772,14 +3096,151 @@
           });
         }
 
+        function simulateMultiYearHedgePath(params) {
+          var p = params || {};
+          var baseSim = runCoreHedgeSimulation(p, true);
+          var startUsd = baseSim.exposure.portfolioUsd;
+          var rolls = baseSim.config.optionRollsPerYear || 4;
+          var vixBase = baseSim.config.vixRef || 23.81;
+          var defs = [
+            { id: "delayed-collapse", label: "Delayed Collapse (+12% / +8% / -35%)", years: [{ spx: 12, ndx: 15, vixJump: -3, hy: -15, ig: -5, ust: 15, gold: 4 }, { spx: 8, ndx: 10, vixJump: -1, hy: 10, ig: 4, ust: 10, gold: 3 }, { spx: -35, ndx: -44, vixJump: 42, hy: 520, ig: 185, ust: -110, gold: 14 }] },
+            { id: "crash-then-rebound", label: "Crash-Then-Rebound (-35% / +24% / +12%)", years: [{ spx: -35, ndx: -44, vixJump: 42, hy: 520, ig: 185, ust: -110, gold: 14 }, { spx: 24, ndx: 31, vixJump: -18, hy: -180, ig: -65, ust: 45, gold: -3 }, { spx: 12, ndx: 15, vixJump: -4, hy: -30, ig: -10, ust: 15, gold: 4 }] },
+            { id: "bull-meltup", label: "3-Year Bull Melt-Up (+14% / +11% / +10%)", years: [{ spx: 14, ndx: 18, vixJump: -4, hy: -25, ig: -8, ust: 20, gold: 3 }, { spx: 11, ndx: 14, vixJump: -2, hy: -10, ig: -4, ust: 15, gold: 2 }, { spx: 10, ndx: 12, vixJump: -1, hy: 0, ig: 0, ust: 10, gold: 2 }] },
+          ];
+          return defs.map(function (def) {
+            var uUsd = startUsd, hNoUsd = startUsd, hHarvUsd = startUsd, uPeak = startUsd, hPeak = startUsd, uMaxDd = 0, hMaxDd = 0, pendingHarvestFrac = 0, yearly = [];
+            for (var i = 0; i < def.years.length; i++) {
+              var yr = def.years[i];
+              var yrScen = { id: def.id + "-y" + (i + 1), label: def.label + " Y" + (i + 1), shortLabel: "Y" + (i + 1), horizonRolls: rolls, spxShockPct: yr.spx, ndxShockPct: yr.ndx, vixJumpPts: yr.vixJump, us10yMoveBps: yr.ust, goldShockPct: yr.gold, hySpreadBps: yr.hy, igSpreadBps: yr.ig, ctaReturnPct: yr.spx < -15 ? 12 : 2, defensiveAlphaPct: yr.spx < -15 ? 4 : -1, summary: "Multi-year path step", boosts: {} };
+              var sYr = runCoreHedgeSimulation(Object.assign({}, p, { customScenario: yrScen }), true);
+              var uRet = sYr.stress.unhedgedDrawdownPct / 100;
+              var hRet = sYr.stress.hedgedDrawdownPct / 100;
+              var hHarvRet = hRet;
+              if (pendingHarvestFrac > 0 && yr.spx > 0) {
+                var sRebound = runCoreHedgeSimulation(Object.assign({}, p, { customScenario: yrScen, collarCallCapPct: 115 }), true);
+                hHarvRet = sRebound.stress.hedgedDrawdownPct / 100 + pendingHarvestFrac * (yr.spx / 100) * 0.9;
+              }
+              uUsd = Math.max(1, Math.round(uUsd * (1 + uRet)));
+              hNoUsd = Math.max(1, Math.round(hNoUsd * (1 + hRet)));
+              hHarvUsd = Math.max(1, Math.round(hHarvUsd * (1 + hHarvRet)));
+              if (vixBase + yr.vixJump >= 45 && sYr.stress.capitalPreservedUsd > 0) pendingHarvestFrac = Math.min(0.35, (sYr.stress.capitalPreservedUsd / startUsd) * 0.6);
+              else if (yr.spx > 0) pendingHarvestFrac = 0;
+              if (uUsd > uPeak) uPeak = uUsd;
+              if (hHarvUsd > hPeak) hPeak = hHarvUsd;
+              uMaxDd = Math.min(uMaxDd, ((uUsd - uPeak) / uPeak) * 100);
+              hMaxDd = Math.min(hMaxDd, ((hHarvUsd - hPeak) / hPeak) * 100);
+              yearly.push({ year: i + 1, spxPct: yr.spx, unhedgedUsd: uUsd, hedgedNoHarvestUsd: hNoUsd, hedgedWithHarvestUsd: hHarvUsd });
+            }
+            var cagr = function (endVal) { return hedgeRound((Math.pow(endVal / Math.max(1, startUsd), 1 / 3) - 1) * 100, 2); };
+            return {
+              id: def.id, label: def.label, startUsd: startUsd,
+              unhedgedEndUsd: uUsd, hedgedNoHarvestEndUsd: hNoUsd, hedgedWithHarvestEndUsd: hHarvUsd,
+              unhedgedCagrPct: cagr(uUsd), hedgedNoHarvestCagrPct: cagr(hNoUsd), hedgedWithHarvestCagrPct: cagr(hHarvUsd),
+              unhedgedMaxDdPct: hedgeRound(uMaxDd, 1), hedgedMaxDdPct: hedgeRound(hMaxDd, 1),
+              harvestAdvantageUsd: hHarvUsd - hNoUsd, hedgeVsUnhedgedUsd: hHarvUsd - uUsd, yearly: yearly,
+            };
+          });
+        }
+
+        var HEDGE_CASH_TICKERS = { CASH: 1, USD: 1, SGOV: 1, BIL: 1, SHV: 1, USFR: 1, TFLO: 1, VMFXX: 1, SPAXX: 1, SWVXX: 1, MMF: 1, TBILL: 1, TBILLS: 1 };
+        var HEDGE_TECH_TICKERS = { QQQ: 1, QQQM: 1, XLK: 1, SMH: 1, SOXX: 1, NVDA: 1, AAPL: 1, MSFT: 1, AMZN: 1, GOOG: 1, GOOGL: 1, META: 1, AVGO: 1, ORCL: 1, TSLA: 1, AMD: 1, PLTR: 1, CRM: 1, CRWV: 1, NBIS: 1, VRT: 1, ANET: 1, MRVL: 1, TSM: 1, NFLX: 1, NOW: 1, ADBE: 1, INTC: 1, MU: 1, ARM: 1, VGT: 1 };
+        var HEDGE_SPX_TICKERS = { SPY: 1, VOO: 1, IVV: 1, VTI: 1, ITOT: 1, SCHB: 1, SPLG: 1, FXAIX: 1, VFIAX: 1, SWPPX: 1, SPX: 1 };
+        var HEDGE_BOND_TICKERS = { BND: 1, AGG: 1, TLT: 1, IEF: 1, SHY: 1, LQD: 1, LQDH: 1, HYG: 1, JNK: 1, VCIT: 1, MUB: 1, TIP: 1, VGIT: 1 };
+        var HEDGE_ALT_TICKERS = { GLD: 1, IAU: 1, SGOL: 1, DBMF: 1, KMLM: 1, CTA: 1, BTAL: 1, TAIL: 1 };
+
+        function parseDollarShorthand(tok) {
+          var clean = String(tok || "").replace(/[$,\s]/g, "").toLowerCase();
+          if (!clean) return NaN;
+          var mult = 1;
+          if (clean.slice(-1) === "m") { mult = 1000000; clean = clean.slice(0, -1); }
+          else if (clean.slice(-1) === "k") { mult = 1000; clean = clean.slice(0, -1); }
+          else if (clean.slice(-1) === "b") { mult = 1000000000; clean = clean.slice(0, -1); }
+          var n = Number(clean);
+          return Number.isFinite(n) && n > 0 ? n * mult : NaN;
+        }
+
+        function parsePortfolioHoldingsText(rawText) {
+          var safe = String(rawText || "").slice(0, 16000);
+          var rawLines = safe.split(/\r?\n/);
+          var holdings = [], totalAum = 0, taxableUsd = 0, cashUsd = 0, equityUsd = 0, techEquityUsd = 0, spxOverlapUsd = 0, bondUsd = 0, altUsd = 0, basisWeightedNum = 0, betaWeightedNum = 0;
+          for (var i = 0; i < rawLines.length && holdings.length < 200; i++) {
+            var line = sanitizeHedgeText(rawLines[i], 200).trim();
+            if (!line || line.charAt(0) === "#") continue;
+            var parts = (line.indexOf(",") !== -1 ? line.split(",") : line.indexOf("\t") !== -1 ? line.split("\t") : line.split(/\s+/)).map(function (x) { return x.trim(); }).filter(Boolean);
+            if (parts.length < 2) continue;
+            var ticker = parts[0].toUpperCase().replace(/[^A-Z0-9.\-]/g, "");
+            if (!ticker || ticker === "TICKER" || ticker === "SYMBOL" || ticker === "ASSET") continue;
+            var valUsd = parseDollarShorthand(parts[1]);
+            if (!Number.isFinite(valUsd) || valUsd <= 0) continue;
+            valUsd = Math.round(Math.min(250000000, valUsd));
+            var basisPct = 40, acctType = "taxable";
+            for (var k = 2; k < parts.length; k++) {
+              var pk = parts[k].toLowerCase();
+              if (pk.indexOf("ira") !== -1 || pk.indexOf("401") !== -1 || pk.indexOf("roth") !== -1 || pk.indexOf("retir") !== -1) acctType = "ira";
+              else if (pk.indexOf("tax") !== -1 || pk.indexOf("brok") !== -1) acctType = "taxable";
+              else {
+                var bNum = Number(pk.replace(/%/g, ""));
+                if (Number.isFinite(bNum) && bNum >= 0 && bNum <= 100) basisPct = Math.round(bNum);
+              }
+            }
+            var bucket = "equity", estBeta = 1.05;
+            if (hedgeHasOwn(HEDGE_CASH_TICKERS, ticker)) { bucket = "cash"; estBeta = 0.0; cashUsd += valUsd; }
+            else if (hedgeHasOwn(HEDGE_BOND_TICKERS, ticker)) { bucket = "bond"; estBeta = 0.2; bondUsd += valUsd; }
+            else if (hedgeHasOwn(HEDGE_ALT_TICKERS, ticker)) { bucket = "alt"; estBeta = 0.1; altUsd += valUsd; }
+            else if (hedgeHasOwn(HEDGE_TECH_TICKERS, ticker)) { bucket = "tech"; estBeta = 1.32; equityUsd += valUsd; techEquityUsd += valUsd; spxOverlapUsd += valUsd * 0.55; }
+            else if (hedgeHasOwn(HEDGE_SPX_TICKERS, ticker)) { bucket = "index"; estBeta = 1.0; equityUsd += valUsd; spxOverlapUsd += valUsd; }
+            else { equityUsd += valUsd; spxOverlapUsd += valUsd * 0.45; }
+            totalAum += valUsd;
+            if (acctType === "taxable") taxableUsd += valUsd;
+            if (bucket === "equity" || bucket === "tech" || bucket === "index") { basisWeightedNum += valUsd * basisPct; betaWeightedNum += valUsd * estBeta; }
+            holdings.push({ ticker: ticker, valueUsd: valUsd, costBasisPct: basisPct, account: acctType, bucket: bucket });
+          }
+          if (holdings.length === 0 || totalAum <= 0) {
+            return { ok: false, error: "No valid rows parsed. Use format: TICKER, VALUE, BASIS%, taxable|ira (e.g. VOO, 8000000, 45, taxable)", holdingCount: 0 };
+          }
+          var topRaw = holdings.slice().sort(function (a, b) { return b.valueUsd - a.valueUsd; })[0];
+          var topHolding = { ticker: topRaw.ticker, valueUsd: topRaw.valueUsd, weightPct: hedgeRound((topRaw.valueUsd / totalAum) * 100, 1), costBasisPct: topRaw.costBasisPct, account: topRaw.account, bucket: topRaw.bucket };
+          var weightedCostBasisPct = equityUsd > 0 ? Math.round(hedgeClamp(basisWeightedNum / equityUsd, 5, 95, 35)) : 40;
+          var estimatedBeta = equityUsd > 0 ? hedgeRound(hedgeClamp(betaWeightedNum / equityUsd, 0.5, 2.0, 1.08), 2) : 1.0;
+          var estimatedIndexOverlapPct = equityUsd > 0 ? Math.round(hedgeClamp((spxOverlapUsd / equityUsd) * 100, 0, 100, 65)) : 50;
+          var intakeParams = buildPortfolioIntakeParams({ totalAumUsd: totalAum, taxableUsd: taxableUsd, cashUsd: cashUsd, equityUsd: equityUsd, techEquityUsd: techEquityUsd, portfolioBeta: estimatedBeta, avgCostBasisPct: weightedCostBasisPct, stateTaxPct: 5.0 });
+          intakeParams.indexOverlapPct = estimatedIndexOverlapPct;
+          var warnings = [];
+          if (topHolding.bucket !== "cash" && topHolding.bucket !== "index" && topHolding.weightPct >= 15) warnings.push("Single-name concentration: " + topHolding.ticker + " is " + topHolding.weightPct + "% of portfolio (" + fmtHedgeUsd(topHolding.valueUsd) + "); review Tab 4 single-stock tax defense.");
+          if ((cashUsd / totalAum) * 100 < 8) warnings.push("Low cash buffer (" + hedgeRound((cashUsd / totalAum) * 100, 1) + "%): verify margin cushion under 1.5x crisis margin.");
+          return { ok: true, holdingCount: holdings.length, totalAumUsd: totalAum, taxableUsd: taxableUsd, iraUsd: Math.max(0, totalAum - taxableUsd), cashUsd: cashUsd, equityUsd: equityUsd, techEquityUsd: techEquityUsd, bondUsd: bondUsd, altUsd: altUsd, weightedCostBasisPct: weightedCostBasisPct, estimatedBeta: estimatedBeta, estimatedIndexOverlapPct: estimatedIndexOverlapPct, topHolding: topHolding, holdings: holdings, intakeParams: intakeParams, warnings: warnings };
+        }
+
+        function buildActionableTradeTickets(sim, marginRes) {
+          var div = sim.tier.optionIndexDivisor || 1;
+          var sym = div === 10 ? "XSP" : "SPX";
+          var lpStrike = Math.round((sim.config.spxRef * 0.95) / div);
+          var spStrike = Math.round((sim.config.spxRef * (sim.config.collarPutFloorPct / 100)) / div);
+          var scStrike = Math.round((sim.config.spxRef * (sim.config.collarCallCapPct / 100)) / div);
+          var cp = sim.sizing.creditProtection;
+          var bs = sim.sizing.collarPricing || {};
+          var cashGap = Math.max(0, marginRes.peakCashDemandUsd - marginRes.collateralTbillUsd);
+          return [
+            { leg: "1. Core Equity Collar", instrument: sym + " " + lpStrike + "/" + spStrike + "P vs " + scStrike + "C", size: sim.sizing.collarContractsTotal + " cts (" + sim.sizing.taxableCollarCts + " tax / " + sim.sizing.iraCollarCts + " IRA) across " + sim.sizing.tranches + " tranche(s)", detail: "BS skew debit " + (bs.bsAnnualizedCollarDebitBps || 0) + " bps/yr (zero-cost call " + (bs.zeroCostCallStrikePct || 106) + "%) · Roll at 21 DTE" },
+            { leg: "2. Mark-to-Swap Credit Shield", instrument: cp.useClearedCdx ? "Cleared CDX.NA.IG + CDX.NA.HY" : "LQDH + HYG Listed Put Spreads", size: cp.useClearedCdx ? "IG " + fmtHedgeUsd(cp.cdxIgNotionalUsd) + " / HY " + fmtHedgeUsd(cp.cdxHyNotionalUsd) : cp.lqdPutSpreadCts + " LQDH + " + cp.hygPutSpreadCts + " HYG (" + fmtHedgeUsd(cp.activeCreditCycleUsd) + "/roll)", detail: cp.useClearedCdx ? "Entity ECP verified (taxable >= $10M) · Zero UST rate drag" : (cp.activeCreditCycleUsd < 2500 ? "Ticket <$2.5K/roll: consolidate into HYG/QQQ puts" : "Rate-hedged LQDH eliminates LQD duration offset") },
+            { leg: "3. Deep-Tail Convexity", instrument: sym + " " + Math.round((sim.config.spxRef * 0.72) / div) + "P (Uncapped) + VIX Calls", size: fmtHedgeUsd(cp.activeTailCycleUsd) + "/roll (" + sim.config.deepTailUncappedPct + "% uncapped collapse puts)", detail: "Covers short-put collapse cliff below " + sim.config.collarPutFloorPct + "% floor (" + fmtHedgeUsd(sim.sizing.collapseCliffExposureUsd) + " active cliff)" },
+            { leg: "4. Cash & Margin Cushion", instrument: "4-Wk T-Bills (SGOV / Direct Treasury)", size: "Actual " + fmtHedgeUsd(marginRes.collateralTbillUsd) + " vs Peak " + fmtHedgeUsd(marginRes.peakCashDemandUsd) + " (" + marginRes.status + ")", detail: cashGap > 0 ? "ACTION: Add +" + fmtHedgeUsd(cashGap) + " T-Bills before crisis margin (" + marginRes.crisisMarginMult + "x)" : "Headroom " + fmtHedgeUsd(marginRes.freeTbillHeadroomUsd) + " @ " + marginRes.crisisMarginMult + "x margin" },
+            { leg: "5. VIX Monetization Rules", instrument: "Mechanical Harvest Ladder", size: "VIX 35 (15%) · 45 (35%) · 55 (60%) · 70 (85%)", detail: "Pre-stage GTC limit orders to harvest crisis puts into T-bills/equities before IV crush" },
+          ];
+        }
+
         var engineApi = {
-          version: "88.2.0-standalone",
+          version: "88.4.0-standalone-quant-desk",
           HEDGE_SNAPSHOTS: HEDGE_SNAPSHOTS,
           HEDGE_TIERS: HEDGE_TIERS,
           MARK_TO_SWAP_COHORT: MARK_TO_SWAP_COHORT,
           HEDGE_SCENARIOS: HEDGE_SCENARIOS,
           HEDGE_RUBRIC_PRESETS: HEDGE_RUBRIC_PRESETS,
           HEDGE_OPTIONS_CATALOG: HEDGE_OPTIONS_CATALOG,
+          HEDGE_ASSUMP_DEFS: HEDGE_ASSUMP_DEFS,
+          HEDGE_ASSUMP_PRESETS: HEDGE_ASSUMP_PRESETS,
+          HEDGE_INTAKE_DEFS: HEDGE_INTAKE_DEFS,
+          buildPortfolioIntakeParams: buildPortfolioIntakeParams,
           sanitizeHedgeText: sanitizeHedgeText,
           sanitizeHedgeFilename: sanitizeHedgeFilename,
           fmtHedgeUsd: fmtHedgeUsd,
@@ -2795,6 +3256,10 @@
           rankPortfolioHedgeOptions: rankPortfolioHedgeOptions,
           computeMwcbCircuitBreakers: computeMwcbCircuitBreakers,
           simulateTierHedgePortfolio: simulateTierHedgePortfolio,
+          priceSkewAdjustedCollar: priceSkewAdjustedCollar,
+          simulateMultiYearHedgePath: simulateMultiYearHedgePath,
+          parsePortfolioHoldingsText: parsePortfolioHoldingsText,
+          buildActionableTradeTickets: buildActionableTradeTickets,
           computeHedgePayoffCurve: computeHedgePayoffCurve,
           computeStaggeredRollSchedule: computeStaggeredRollSchedule,
           computeHedgeMarginCushion: computeHedgeMarginCushion,
@@ -3228,7 +3693,7 @@
         var ALLOWED_THEMES = ["dark", "light"];
         var STORAGE_KEY = "hedge_standalone_responsive_v1";
 
-        function renderPayoffCurveSvg(host, curvePts) {
+        function renderPayoffCurveSvg(host, curvePts, putFloorPct) {
           if (!host || !Array.isArray(curvePts) || !curvePts.length) return;
           clear(host);
           var W = 540, H = 185, padL = 48, padR = 20, padT = 18, padB = 28;
@@ -3237,10 +3702,10 @@
             width: "100%",
             height: String(H),
             role: "img",
-            "aria-label": "Three-curve portfolio stress payoff chart from minus 30 percent to plus 20 percent SPX comparing Unhedged, 0 percent Agency Hedge, and Active Mark-to-Swap Hedge",
+            "aria-label": "Three-curve portfolio stress payoff chart from minus 40 percent collapse to plus 20 percent SPX comparing Unhedged, 0 percent Agency Hedge, and Active Mark-to-Swap Hedge",
           });
-          var minX = -30, maxX = 20;
-          var allYs = [-25, 18];
+          var minX = -40, maxX = 20;
+          var allYs = [-35, 18];
           curvePts.forEach(function (pt) {
             allYs.push(pt.unhedgedDrawdownPct, pt.agencyHedgedDrawdownPct, pt.mtsHedgedDrawdownPct);
           });
@@ -3249,8 +3714,11 @@
           var mapX = function (x) { return v87Round(padL + ((x - minX) / (maxX - minX)) * (W - padL - padR), 1); };
           var mapY = function (y) { return v87Round(padT + ((maxY - y) / Math.max(1, maxY - minY)) * (H - padT - padB), 1); };
           var zeroY = mapY(0), zeroX = mapX(0);
+          var cliffDrop = -(100 - (Number(putFloorPct) || 80));
+          var cliffX = mapX(cliffDrop);
           svg.appendChild(svgEl("line", { x1: padL, y1: zeroY, x2: W - padR, y2: zeroY, stroke: "#64748b", "stroke-width": "1", "stroke-dasharray": "3,3" }));
           svg.appendChild(svgEl("line", { x1: zeroX, y1: padT, x2: zeroX, y2: H - padB, stroke: "#64748b", "stroke-width": "1", "stroke-dasharray": "3,3" }));
+          svg.appendChild(svgEl("line", { x1: cliffX, y1: padT, x2: cliffX, y2: H - padB, stroke: "#ffd600", "stroke-width": "1.2", "stroke-dasharray": "3,3" }));
 
           var ptsUnhedged = curvePts.map(function (p) { return mapX(p.spxShockPct) + "," + mapY(p.unhedgedDrawdownPct); }).join(" ");
           var ptsAgency = curvePts.map(function (p) { return mapX(p.spxShockPct) + "," + mapY(p.agencyHedgedDrawdownPct); }).join(" ");
@@ -3261,8 +3729,11 @@
           svg.appendChild(svgEl("polyline", { points: ptsMts, fill: "none", stroke: "#00e676", "stroke-width": "2.6" }));
 
           var lLeft = svgEl("text", { x: padL, y: H - 7, fill: "#94a3b8", "font-size": "9.5", "font-family": "monospace" });
-          lLeft.textContent = "-30% SPX Crash";
+          lLeft.textContent = "-40% Collapse";
           svg.appendChild(lLeft);
+          var lCliff = svgEl("text", { x: Math.max(padL + 68, cliffX - 28), y: padT + 9, fill: "#ffd600", "font-size": "9", "font-family": "monospace" });
+          lCliff.textContent = cliffDrop + "% Put Cliff";
+          svg.appendChild(lCliff);
           var lMid = svgEl("text", { x: zeroX - 18, y: H - 7, fill: "#94a3b8", "font-size": "9.5", "font-family": "monospace" });
           lMid.textContent = "0% Flat";
           svg.appendChild(lMid);
@@ -3327,16 +3798,30 @@
           spxRef: "",
           vixRef: "",
           broadIgCdsBps: "",
+          hyOasBps: "",
           scenarioId: "mark-to-swap-contagion",
           rubricPreset: "mark-to-swap-credit",
           activeTab: "tab-ranked",
           sourceCategory: "All",
           sourceQuery: "",
           equityPct: 70,
+          cashPct: 7,
           techPct: 28,
           beta: 1.1,
           taxablePct: 80,
           hedgeBudgetBps: 165,
+          optionRollsPerYear: 4,
+          spreadMaxMultiple: 4.5,
+          collarCallCapPct: 106,
+          collarPutFloorPct: 80,
+          deepTailUncappedPct: 35,
+          creditDurationYrs: 2.5,
+          tacticalFuturesCapturePct: 35,
+          crisisMarginMult: 1.0,
+          avgCostBasisPct: 35,
+          stateTaxPct: 5.0,
+          indexOverlapPct: 65,
+          hypotheticalRebalancePct: 0,
           mtsFactorWeightPct: 100,
           cohortNotchGap: 5.3,
           anchorTenantCdsBps: 316,
@@ -3375,6 +3860,10 @@
             var igNum = Number(raw.broadIgCdsBps);
             state.broadIgCdsBps = raw.broadIgCdsBps === "" || !Number.isFinite(igNum) || igNum <= 0 ? "" : Math.round(v87Clamp(igNum, 20, 500, 54));
           }
+          if (raw.hyOasBps !== undefined) {
+            var hyNum = Number(raw.hyOasBps);
+            state.hyOasBps = raw.hyOasBps === "" || !Number.isFinite(hyNum) || hyNum <= 0 ? "" : Math.round(v87Clamp(hyNum, 150, 1500, 375));
+          }
           var tDef = eng.HEDGE_TIERS[state.tierId];
           if (v87HasOwn(eng.HEDGE_SNAPSHOTS, raw.snapshotId)) state.snapshotId = raw.snapshotId;
           if (typeof raw.scenarioId === "string" && eng.HEDGE_SCENARIOS.some(function (s) { return s.id === raw.scenarioId; })) {
@@ -3388,6 +3877,9 @@
           if (raw.beta !== undefined) state.beta = v87Round(v87Clamp(raw.beta, 0.5, 2.0, tDef.defaultBeta), 2);
           if (raw.taxablePct !== undefined) state.taxablePct = Math.round(v87Clamp(raw.taxablePct, 0, 100, tDef.defaultTaxablePct));
           if (raw.hedgeBudgetBps !== undefined) state.hedgeBudgetBps = Math.round(v87Clamp(raw.hedgeBudgetBps, 40, 350, tDef.defaultHedgeBudgetBps));
+          (eng.HEDGE_ASSUMP_DEFS || []).forEach(function (d) {
+            if (raw[d[0]] !== undefined) state[d[0]] = v87Round(v87Clamp(raw[d[0]], d[2], d[3], state[d[0]]), d[5]);
+          });
           if (raw.mtsFactorWeightPct !== undefined) state.mtsFactorWeightPct = Math.round(v87Clamp(raw.mtsFactorWeightPct, 0, 200, 100));
           if (raw.cohortNotchGap !== undefined) state.cohortNotchGap = v87Round(v87Clamp(raw.cohortNotchGap, 0, 8.5, 5.3), 1);
           if (raw.anchorTenantCdsBps !== undefined) state.anchorTenantCdsBps = Math.round(v87Clamp(raw.anchorTenantCdsBps, 40, 1350, 316));
@@ -3409,7 +3901,7 @@
           if (!st) return;
           try {
             var raw = st.getItem(STORAGE_KEY);
-            if (!raw || raw.length > 4096) return;
+            if (!raw || raw.length > 8192) return;
             sanitizeStateObject(JSON.parse(raw));
           } catch (_e) {}
         }
@@ -3433,6 +3925,8 @@
               var td = eng.HEDGE_TIERS[tid];
               mapped.tierId = tid;
               mapped.equityPct = td.defaultEquityPct;
+              mapped.cashPct = td.defaultCashPct;
+              mapped.creditDurationYrs = tid === "50m" ? 0 : 2.5;
               mapped.techPct = td.defaultTechPct;
               mapped.beta = td.defaultBeta;
               mapped.taxablePct = td.defaultTaxablePct;
@@ -3450,6 +3944,7 @@
           if (sp.has("spx")) mapped.spxRef = sp.get("spx");
           if (sp.has("vix")) mapped.vixRef = sp.get("vix");
           if (sp.has("ig")) mapped.broadIgCdsBps = sp.get("ig");
+          if (sp.has("hy")) mapped.hyOasBps = sp.get("hy");
           if (sp.has("w")) mapped.mtsFactorWeightPct = sp.get("w");
           if (sp.has("notch")) mapped.cohortNotchGap = sp.get("notch");
           if (sp.has("cds")) mapped.anchorTenantCdsBps = sp.get("cds");
@@ -3459,6 +3954,9 @@
           if (sp.has("beta")) mapped.beta = sp.get("beta");
           if (sp.has("tax")) mapped.taxablePct = sp.get("tax");
           if (sp.has("bud")) mapped.hedgeBudgetBps = sp.get("bud");
+          (eng.HEDGE_ASSUMP_DEFS || []).forEach(function (d) {
+            if (sp.has(d[7])) mapped[d[0]] = sp.get(d[7]);
+          });
           sanitizeStateObject(mapped);
           return true;
         }
@@ -3486,6 +3984,10 @@
           if (state.spxRef !== "") sp.set("spx", String(state.spxRef));
           if (state.vixRef !== "") sp.set("vix", String(state.vixRef));
           if (state.broadIgCdsBps !== "") sp.set("ig", String(state.broadIgCdsBps));
+          if (state.hyOasBps !== "") sp.set("hy", String(state.hyOasBps));
+          (eng.HEDGE_ASSUMP_DEFS || []).forEach(function (d) {
+            sp.set(d[7], String(state[d[0]]));
+          });
           return "#" + sp.toString();
         }
 
@@ -3542,12 +4044,104 @@
           });
         }
 
+        function initAssumpSliders() {
+          var grid = $("v87-assump-grid");
+          if (!grid || grid.children.length) return;
+          (eng.HEDGE_ASSUMP_DEFS || []).forEach(function (d) {
+            var lbl = el("label", null, "v87-field");
+            lbl.setAttribute("for", "v87-assump-" + d[0]);
+            var sp = el("span", d[1] + ": " + state[d[0]] + d[6]);
+            sp.id = "v87-lbl-assump-" + d[0];
+            var inp = el("input");
+            inp.id = "v87-assump-" + d[0];
+            inp.type = "range";
+            inp.min = String(d[2]);
+            inp.max = String(d[3]);
+            inp.step = String(d[4]);
+            inp.value = String(state[d[0]]);
+            inp.setAttribute("data-v87-focus", "assump-" + d[0]);
+            var onUpd = function () {
+              state[d[0]] = v87Round(v87Clamp(inp.value, d[2], d[3], state[d[0]]), d[5]);
+              inp.value = String(state[d[0]]);
+              savePersisted();
+              renderV87();
+            };
+            inp.addEventListener("input", onUpd);
+            inp.addEventListener("change", onUpd);
+            lbl.append(sp, inp);
+            grid.append(lbl);
+          });
+          var iGrid = $("v87-intake-grid");
+          if (iGrid && !iGrid.children.length) {
+            (eng.HEDGE_INTAKE_DEFS || []).forEach(function (f) {
+              var lbl = el("label", null, "v87-field"), inp = el("input");
+              lbl.setAttribute("for", "v87-intake-" + f[0]);
+              inp.id = "v87-intake-" + f[0];
+              inp.type = "number";
+              inp.min = "0";
+              inp.step = "100000";
+              inp.value = String(f[2]);
+              lbl.append(el("span", f[1]), inp);
+              iGrid.append(lbl);
+            });
+            var applyBox = el("div", null, "v87-field"), applyBtn = el("button", "Apply My Portfolio", "ok-btn");
+            applyBox.style.justifyContent = "end";
+            applyBtn.id = "btn-v87-apply-intake";
+            applyBtn.type = "button";
+            applyBtn.addEventListener("click", function () {
+              var mapped = eng.buildPortfolioIntakeParams({
+                totalAumUsd: Number($("v87-intake-totalAumUsd").value),
+                taxableUsd: Number($("v87-intake-taxableUsd").value),
+                cashUsd: Number($("v87-intake-cashUsd").value),
+                techEquityUsd: Number($("v87-intake-techEquityUsd").value),
+                portfolioBeta: state.beta,
+                avgCostBasisPct: state.avgCostBasisPct,
+                stateTaxPct: state.stateTaxPct,
+              });
+              Object.keys(mapped).forEach(function (k) { state[k] = mapped[k]; });
+              syncInputsFromState();
+              savePersisted();
+              renderV87();
+              showToast("Applied custom personal portfolio holdings.");
+            });
+            applyBox.append(applyBtn);
+            iGrid.append(applyBox);
+            var pasteLbl = el("label", null, "v87-field");
+            pasteLbl.style.gridColumn = "1 / -1";
+            pasteLbl.setAttribute("for", "v87-holdings-paste");
+            var ta = el("textarea");
+            ta.id = "v87-holdings-paste";
+            ta.rows = 2;
+            ta.placeholder = "Paste holdings (e.g. VOO, 8000000, 45, taxable | NVDA $3.5M 15% taxable | SGOV 2M 100 taxable)";
+            var pBtn = el("button", "Parse Holdings", "amber-btn"), pStat = el("span", "", "v87-note");
+            pBtn.id = "btn-v87-parse-holdings";
+            pBtn.type = "button";
+            pBtn.addEventListener("click", function () {
+              var res = eng.parsePortfolioHoldingsText(ta.value);
+              if (!res.ok) { pStat.textContent = res.error; showToast(res.error); return; }
+              Object.keys(res.intakeParams).forEach(function (k) { state[k] = res.intakeParams[k]; });
+              if (res.topHolding && res.topHolding.weightPct >= 5) {
+                state.singleWeightPct = Math.min(60, Math.round(res.topHolding.weightPct));
+                state.singleBasisPct = Math.max(5, Math.min(90, res.topHolding.costBasisPct));
+              }
+              pStat.textContent = "Loaded " + res.holdingCount + " lots (" + fmtV87Usd(res.totalAumUsd) + ", β " + res.estimatedBeta + ", top " + res.topHolding.ticker + " " + res.topHolding.weightPct + "%). " + (res.warnings[0] || "");
+              syncInputsFromState();
+              savePersisted();
+              renderV87();
+              showToast("Parsed " + res.holdingCount + " holdings (" + fmtV87Usd(res.totalAumUsd) + ").");
+            });
+            pasteLbl.append(el("span", "Or Paste Brokerage Holdings (CSV / Ticker Value Basis% Account)"), ta, pBtn, pStat);
+            iGrid.append(pasteLbl);
+          }
+        }
+
         function syncInputsFromState() {
           if ($("v87-inp-custom-aum")) $("v87-inp-custom-aum").value = state.customPortfolioUsd === "" ? "" : String(state.customPortfolioUsd);
           if ($("v87-snapshot-select")) $("v87-snapshot-select").value = state.snapshotId;
           if ($("v87-inp-spx-ref")) $("v87-inp-spx-ref").value = state.spxRef === "" ? "" : String(state.spxRef);
           if ($("v87-inp-vix-ref")) $("v87-inp-vix-ref").value = state.vixRef === "" ? "" : String(state.vixRef);
           if ($("v87-inp-ig-cds")) $("v87-inp-ig-cds").value = state.broadIgCdsBps === "" ? "" : String(state.broadIgCdsBps);
+          if ($("v87-inp-hy-oas")) $("v87-inp-hy-oas").value = state.hyOasBps === "" ? "" : String(state.hyOasBps);
           if ($("v87-rubric-select")) $("v87-rubric-select").value = state.rubricPreset;
           if ($("v87-inp-eq")) $("v87-inp-eq").value = String(state.equityPct);
           if ($("v87-inp-tech")) $("v87-inp-tech").value = String(state.techPct);
@@ -3558,6 +4152,10 @@
           if ($("v87-inp-mts-notch")) $("v87-inp-mts-notch").value = String(state.cohortNotchGap);
           if ($("v87-inp-mts-cds")) $("v87-inp-mts-cds").value = String(state.anchorTenantCdsBps);
           if ($("v87-inp-mts-ltv")) $("v87-inp-mts-ltv").value = String(state.mtsLtvPct);
+          (eng.HEDGE_ASSUMP_DEFS || []).forEach(function (d) {
+            var n = $("v87-assump-" + d[0]);
+            if (n) n.value = String(state[d[0]]);
+          });
         }
 
         function syncTierDefaults(tid) {
@@ -3566,6 +4164,8 @@
           state.tierId = t.id;
           state.customPortfolioUsd = "";
           state.equityPct = t.defaultEquityPct;
+          state.cashPct = t.defaultCashPct;
+          state.creditDurationYrs = t.id === "50m" ? 0 : 2.5;
           state.techPct = t.defaultTechPct;
           state.beta = t.defaultBeta;
           state.taxablePct = t.defaultTaxablePct;
@@ -3580,10 +4180,23 @@
             scenarioId: state.scenarioId,
             rubricPreset: state.rubricPreset,
             equityPct: state.equityPct,
+            cashPct: state.cashPct,
             techPct: state.techPct,
             beta: state.beta,
             taxablePct: state.taxablePct,
             hedgeBudgetBps: state.hedgeBudgetBps,
+            optionRollsPerYear: state.optionRollsPerYear,
+            spreadMaxMultiple: state.spreadMaxMultiple,
+            collarCallCapPct: state.collarCallCapPct,
+            collarPutFloorPct: state.collarPutFloorPct,
+            deepTailUncappedPct: state.deepTailUncappedPct,
+            creditDurationYrs: state.creditDurationYrs,
+            tacticalFuturesCapturePct: state.tacticalFuturesCapturePct,
+            crisisMarginMult: state.crisisMarginMult,
+            avgCostBasisPct: state.avgCostBasisPct,
+            stateTaxPct: state.stateTaxPct,
+            indexOverlapPct: state.indexOverlapPct,
+            hypotheticalRebalancePct: state.hypotheticalRebalancePct,
             mtsFactorWeightPct: state.mtsFactorWeightPct,
             cohortNotchGap: state.cohortNotchGap,
             anchorTenantCdsBps: state.anchorTenantCdsBps,
@@ -3598,6 +4211,7 @@
           if (state.spxRef !== "") out.spxRef = state.spxRef;
           if (state.vixRef !== "") out.vixRef = state.vixRef;
           if (state.broadIgCdsBps !== "") out.broadIgCdsBps = state.broadIgCdsBps;
+          if (state.hyOasBps !== "") out.hyOasBps = state.hyOasBps;
           return out;
         }
 
@@ -3682,6 +4296,7 @@
 
           if ($("v87-factor-live-summary")) {
             $("v87-factor-live-summary").textContent =
+              (sim.config.isSnapshotStale ? "[STALE SNAPSHOT: " + sim.config.snapshotAgeDays + "d old — enter today's SPX/VIX/IG/HY overrides below] " : "") +
               "Live Factor F_MTS = " + f.factorIntensity.toFixed(2) + " (" + f.zScoreSigma.toFixed(2) + "σ · " + f.regime +
               ") | Dispersion Wedge +" + f.spreadWedgeBps + " bps vs CDX.NA.IG (" + f.broadIgCdsBps +
               " bps) | Dynamic Budget Split: Collar " + sh.collarBudgetSharePct + "% · Credit Shield " + sh.creditBudgetSharePct +
@@ -3693,7 +4308,32 @@
           if ($("v87-lbl-tech")) $("v87-lbl-tech").textContent = "AI / Mega-Cap Tech Share: " + sim.config.techPct + "% (" + fmtV87Usd(sim.exposure.techEquityUsd) + ")";
           if ($("v87-lbl-beta")) $("v87-lbl-beta").textContent = "Portfolio Equity Beta: " + sim.config.beta.toFixed(2);
           if ($("v87-lbl-taxable")) $("v87-lbl-taxable").textContent = "Taxable Sleeve: " + sim.config.taxablePct + "% (IRA " + sim.config.iraPct + "%)";
-          if ($("v87-lbl-budget")) $("v87-lbl-budget").textContent = "Annual Hedge Budget: " + sim.config.hedgeBudgetBps + " bps (" + fmtV87Usd(sim.sizing.annualHedgeBudgetUsd) + "/yr)";
+          if ($("v87-lbl-budget")) $("v87-lbl-budget").textContent = "Annual Hedge Budget: " + sim.config.hedgeBudgetBps + " bps (Eff. " + fmtV87Usd(sim.sizing.effectiveAnnualCarryUsd) + "/yr · 3Y " + fmtV87Usd(sim.sizing.threeYearCarryBleedUsd) + ")";
+          (eng.HEDGE_ASSUMP_DEFS || []).forEach(function (d) {
+            var lb = $("v87-lbl-assump-" + d[0]);
+            if (!lb) return;
+            if (d[0] === "cashPct" && sim.config.cashConstrainedByEquity) {
+              lb.textContent = d[1] + ": " + sim.config.cashPct + "% (capped by " + sim.config.equityPct + "% Eq)";
+            } else {
+              lb.textContent = d[1] + ": " + state[d[0]] + d[6];
+            }
+          });
+          var aBar = clear($("v87-assump-preset-bar"));
+          if (aBar) {
+            aBar.append(el("strong", "Presets:", "kpi-lbl"));
+            (eng.HEDGE_ASSUMP_PRESETS || []).forEach(function (pr, idx) {
+              var b = el("button", pr[0]);
+              b.type = "button";
+              b.setAttribute("data-v87-focus", "apreset-" + idx);
+              b.addEventListener("click", function () {
+                Object.keys(pr[1]).forEach(function (k) { state[k] = pr[1][k]; });
+                syncInputsFromState();
+                savePersisted();
+                renderV87();
+              });
+              aBar.append(b);
+            });
+          }
 
           var fBar = clear($("v87-factor-preset-bar"));
           if (fBar) {
@@ -3763,11 +4403,11 @@
           if (kpiHost) {
             [
               ["Unhedged Shock P&L", fmtV87Usd(sim.stress.unhedgedPnlUsd) + " (" + sim.stress.unhedgedDrawdownPct.toFixed(2) + "%)", "Incl. " + fmtV87Usd(sim.stress.markToSwapContagionDragUsd) + " AI-credit drag", "var(--bad)"],
-              ["Optimal Hedged Net P&L", fmtV87Usd(sim.stress.hedgedPnlUsd) + " (" + sim.stress.hedgedDrawdownPct.toFixed(2) + "%)", "Net of " + fmtV87Usd(sim.sizing.rapidSlippageUsd) + " pre-staged friction", "var(--ok)"],
+              ["Optimal Hedged Net P&L", fmtV87Usd(sim.stress.hedgedPnlUsd) + " (" + sim.stress.hedgedDrawdownPct.toFixed(2) + "%)", "Net of " + fmtV87Usd(sim.sizing.horizonPremiumCostUsd) + " carry (" + sim.sizing.horizonRollsApplied + "r) + " + fmtV87Usd(sim.sizing.rapidSlippageUsd) + " slip" + (sim.sizing.collapseCliffExposureUsd > 0 ? " · Cliff -" + fmtV87Usd(sim.sizing.collapseCliffExposureUsd) : ""), "var(--ok)"],
               ["Capital Preserved", fmtV87SignedUsd(sim.stress.capitalPreservedUsd) + " (" + sim.stress.drawdownCutPct + "% cut)", "MTS Attribution: " + fmtV87SignedUsd(attr.extraCapitalPreservedByMtsUsd || 0) + " vs 0% view", "var(--amber)"],
               ["Mark-to-Swap Factor (F_MTS)", f.factorIntensity.toFixed(2) + " (" + f.zScoreSigma.toFixed(2) + "σ)", f.regime + " · Credit+Infra " + (sh.creditBudgetSharePct + sh.infraBudgetSharePct) + "%", f.factorIntensity >= 0.85 ? "var(--amber)" : "var(--cyan)"],
               ["#1 Ranked Hedge (1-10)", topOpt.shortName + " · " + topOpt.weightedScore.toFixed(2) + "/10", "MTS Δ " + (topOpt.mtsFactorDelta >= 0 ? "+" : "") + topOpt.mtsFactorDelta.toFixed(2) + " · BT " + topOpt.btWinProbPct.toFixed(1) + "%", "var(--cyan)"],
-              ["Margin & Statutory Gates", marginRes.status + " (" + marginRes.marginUtilizationPct + "% T-Bill Util)", (sim.tier.qpEligible ? "QP $5M: Yes" : "QP $5M: No") + " · " + (sim.tier.ecpSwapEligible ? "ECP Swap: Yes" : "ECP Swap: Listed Only"), marginRes.status === "SAFE" ? "var(--ok)" : marginRes.status === "WATCH" ? "var(--warn)" : "var(--bad)"],
+              ["Margin & Statutory Gates", marginRes.status + " (" + marginRes.marginUtilizationPct + "% Actual Cash)", "Cash " + fmtV87Usd(marginRes.collateralTbillUsd) + " @ " + marginRes.crisisMarginMult + "x · " + (sim.tier.ecpSwapEligible ? "Entity ECP: Yes" : "ECP: Listed Only") + (sim.sizing.straddleRiskFlag ? " · §1092 Flag" : ""), marginRes.status === "SAFE" ? "var(--ok)" : marginRes.status === "WATCH" ? "var(--warn)" : "var(--bad)"],
             ].forEach(function (item) {
               var box = el("div", null, "kpi-box");
               var valNode = el("div", item[1], "kpi-val");
@@ -3817,13 +4457,13 @@
 
             var curveCard = el("div", null, "v87-card");
             curveCard.append(
-              el("h3", "Continuous Portfolio Payoff Curve (-30% Crash to +20% Rally)", "v87-subhead"),
-              el("p", "Red dashed: Unhedged · Cyan dashed: 0% Agency Hedge · Green solid: Active Mark-to-Swap Factor Hedge (" + f.mtsFactorWeightPct + "% weight).", "v87-note")
+              el("h3", "Continuous Portfolio Payoff Curve (-40% Collapse to +20% Rally)", "v87-subhead"),
+              el("p", "Red dashed: Unhedged · Cyan dashed: 0% Agency Hedge · Green solid: Active Mark-to-Swap Hedge · Yellow dashed: Collar short-put cliff.", "v87-note")
             );
             var curveBox = el("div");
             curveBox.id = "v87-payoff-curve-svg-host";
             curveBox.style.cssText = "background:#060a12;border:1px solid var(--line-strong);border-radius:6px;padding:6px";
-            renderPayoffCurveSvg(curveBox, eng.computeHedgePayoffCurve(params));
+            renderPayoffCurveSvg(curveBox, eng.computeHedgePayoffCurve(params), sim.config.collarPutFloorPct);
             curveCard.append(curveBox);
 
             var frontierCard = el("div", null, "v87-card");
@@ -3948,25 +4588,55 @@
             var layerCard = el("div", null, "v87-card");
             layerCard.append(el("h3", sim.tier.label + " Dynamic Factor-Sized Sleeves & Payoffs", "v87-subhead"));
             [
-              "1. Core Section 1256 Collar (" + sh.collarBudgetSharePct + "% budget · " + sh.effectiveCollarCoveragePct + "% beta cov · " + sim.sizing.collarContractsTotal + " cts): " + fmtV87SignedUsd(sim.stress.layers.collarPayoffUsd),
-              "2A. Mark-to-Swap Credit-Basis Shield (" + sh.creditBudgetSharePct + "% budget = " + fmtV87Usd(cp.creditSpendUsd) + "): " + fmtV87SignedUsd(sim.stress.layers.creditBasisPayoffUsd),
-              "2B. Data-Center REIT & AI-Infra Puts (" + sh.infraBudgetSharePct + "% budget = " + fmtV87Usd(cp.infraSpendUsd) + "): " + fmtV87SignedUsd(sim.stress.layers.datacenterInfraPayoffUsd),
-              "3. Tail Put + VIX Call Convexity (" + sh.tailBudgetSharePct + "% budget): " + fmtV87SignedUsd(sim.stress.layers.tailPayoffUsd),
-              "4. Rapid 23-Hr Taxable Futures (" + sim.sizing.futuresRapidOverlayCts + " cts) + IRA Put Spreads (" + sim.sizing.iraDefensivePutSpreadCts + " cts): " + fmtV87SignedUsd(sim.stress.layers.futuresPayoffUsd + sim.stress.layers.iraPutSpreadPayoffUsd),
-              "5. Crisis-Alpha CTA + Equal-Weight Rotation: " + fmtV87SignedUsd(sim.stress.layers.extraCtaPayoffUsd + sim.stress.layers.defensiveRotationPayoffUsd),
-            ].forEach(function (line) { layerCard.append(el("div", line, "v87-note")); });
+              "1. Core Section 1256 Collar (" + sh.collarBudgetSharePct + "% budget · " + sh.effectiveCollarCoveragePct + "% beta cov · " + sim.sizing.collarContractsTotal + " cts · " + sim.config.collarPutFloorPct + "%/" + sim.config.collarCallCapPct + "%): " + fmtV87SignedUsd(sim.stress.layers.collarPayoffUsd) + (sim.sizing.collarExtraDebitUsd !== 0 ? " [Width/Cap carry adj " + fmtV87SignedUsd(sim.sizing.collarExtraDebitUsd) + "/yr]" : "") + (sim.sizing.collapseCliffExposureUsd > 0 ? " [Cliff exposure below floor: -" + fmtV87Usd(sim.sizing.collapseCliffExposureUsd) + "]" : ""),
+              "2A. Mark-to-Swap Credit-Basis Shield (" + sh.creditBudgetSharePct + "% budget = " + (cp.useClearedCdx ? "Cleared CDX IG " + fmtV87Usd(cp.cdxIgNotionalUsd) + " / HY " + fmtV87Usd(cp.cdxHyNotionalUsd) : fmtV87Usd(cp.activeCreditCycleUsd) + "/roll · dur " + sim.config.creditDurationYrs + "yr") + "): " + fmtV87SignedUsd(sim.stress.layers.creditBasisPayoffUsd) + (cp.rateDurationOffsetBps > 0 ? " [Rate rally offset -" + cp.rateDurationOffsetBps + " bps]" : ""),
+              "2B. Data-Center REIT & AI-Infra Puts (" + sh.infraBudgetSharePct + "% budget = " + fmtV87Usd(cp.activeInfraCycleUsd) + "/roll): " + fmtV87SignedUsd(sim.stress.layers.datacenterInfraPayoffUsd),
+              "3. Tail Put + VIX Call Convexity (" + sh.tailBudgetSharePct + "% budget = " + fmtV87Usd(cp.activeTailCycleUsd) + "/roll · " + sim.config.deepTailUncappedPct + "% uncapped): " + fmtV87SignedUsd(sim.stress.layers.tailPayoffUsd),
+              "4. Tactical 23-Hr Futures (" + sim.sizing.futuresRapidOverlayCts + " SPX / " + sim.sizing.ndxTechHedgeCts + " NDX cts @ " + sim.config.tacticalFuturesCapturePct + "% capture) + IRA Put Spreads (" + sim.sizing.iraDefensivePutSpreadCts + " cts): " + fmtV87SignedUsd(sim.stress.layers.futuresPayoffUsd + sim.stress.layers.iraPutSpreadPayoffUsd),
+              "5. Hypothetical Rebalance (" + sim.config.hypotheticalRebalancePct + "%): CTA+Rotation " + fmtV87SignedUsd(sim.stress.layers.extraCtaPayoffUsd + sim.stress.layers.defensiveRotationPayoffUsd) + (sim.sizing.rotationCapGainsTaxUsd > 0 ? " less LTCG tax -" + fmtV87Usd(sim.sizing.rotationCapGainsTaxUsd) : " (0% = actual holdings; full taxable rotation est. LTCG tax -" + fmtV87Usd(sim.sizing.estimatedFullRotationTaxUsd) + ")"),
+              "6. Less Horizon Carry (-" + fmtV87Usd(sim.sizing.horizonPremiumCostUsd) + " across " + sim.sizing.horizonRollsApplied + " roll(s) @ " + fmtV87Usd(sim.sizing.effectiveAnnualCarryUsd) + "/yr) & Friction (-" + fmtV87Usd(sim.sizing.rapidSlippageUsd) + ") | 3Y No-Crash Bleed: -" + fmtV87Usd(sim.sizing.threeYearCarryBleedUsd),
+              "BS Skew Collar Reality (" + (sim.sizing.collarPricing ? sim.sizing.collarPricing.dte : 91) + " DTE · " + sim.config.collarPutFloorPct + "%/" + sim.config.collarCallCapPct + "% @ VIX " + sim.config.vixRef + "): " + (sim.sizing.collarPricing ? sim.sizing.collarPricing.bsAnnualizedCollarDebitBps : 0) + " bps/yr (" + (sim.sizing.collarPricing ? sim.sizing.collarPricing.netDebitPerRollPct : 0) + "%/roll) | True Zero-Cost Short Call: " + (sim.sizing.collarPricing ? sim.sizing.collarPricing.zeroCostCallStrikePct : 106) + "%",
+            ].concat(sim.sizing.smallTicketWarnings || []).forEach(function (line) { layerCard.append(el("div", line, "v87-note")); });
 
             var rollCard = el("div", null, "v87-card");
-            rollCard.append(el("h3", "Staggered Roll Calendar & FINRA Rule 4210 Margin Reserve", "v87-subhead"));
+            rollCard.append(el("h3", "Staggered Roll Calendar & Actual-Cash FINRA Rule 4210 Margin Reserve", "v87-subhead"));
             rollRes.tranches.forEach(function (trItem) {
               rollCard.append(el("div", "Tranche #" + trItem.tranche + " (" + trItem.entryDte + " DTE -> roll @ " + trItem.rollAtDte + " DTE): " + trItem.contracts + " cts (" + fmtV87Usd(trItem.notionalUsd) + ")", "v87-note"));
             });
             rollCard.append(
-              el("div", "Portfolio Margin Initial: " + fmtV87Usd(marginRes.totalInitialMarginPmUsd) + " + +6% Squeeze Reserve " + fmtV87Usd(marginRes.whipsawSnapback6PctUsd) + " = Peak Demand " + fmtV87Usd(marginRes.peakCashDemandUsd) + " vs " + fmtV87Usd(marginRes.collateralTbillUsd) + " T-Bills (" + marginRes.status + ").", "v87-note"),
-              el("div", "Custody Standard: " + sim.tier.custodyRule, "v87-note")
+              el("div", "Portfolio Margin Initial (@ " + marginRes.crisisMarginMult + "x): " + fmtV87Usd(marginRes.totalInitialMarginPmUsd) + " + +6% Squeeze Reserve " + fmtV87Usd(marginRes.whipsawSnapback6PctUsd) + " = Peak Demand " + fmtV87Usd(marginRes.peakCashDemandUsd) + " vs Actual Cash " + fmtV87Usd(marginRes.collateralTbillUsd) + " (" + marginRes.marginUtilizationPct + "% · " + marginRes.status + "; Recommended 15-16% T-Bill util: " + marginRes.recommendedCashUtilizationPct + "%).", "v87-note"),
+              el("div", "Custody Standard: " + sim.tier.custodyRule + (sim.sizing.straddleRiskFlag ? " · IRC § 1092 Straddle Risk Flagged (" + sim.config.indexOverlapPct + "% SPX overlap)." : ""), "v87-note")
             );
             twoCol.append(layerCard, rollCard);
             wrap2.append(twoCol);
+
+            var pathCard = el("div", null, "v87-card");
+            pathCard.id = "v87-multiyear-path-card";
+            pathCard.append(
+              el("h3", "3-Year Multi-Regime Path & VIX Monetization Reality (" + sim.tier.label + ")", "v87-subhead"),
+              el("p", "Compounds 3 full years of annual carry, short-call cap drag, and mechanical VIX >= 45 put harvest + post-crash cap release.", "v87-note")
+            );
+            var pGrid = el("div", null, "v87-kpi-grid");
+            eng.simulateMultiYearHedgePath(params).forEach(function (mp) {
+              var box = el("div", null, "kpi-box");
+              var valNode = el("div", fmtV87Usd(mp.hedgedWithHarvestEndUsd) + " (" + mp.hedgedWithHarvestCagrPct + "% CAGR)", "kpi-val");
+              valNode.style.color = mp.hedgeVsUnhedgedUsd >= 0 ? "var(--ok)" : "var(--amber)";
+              box.append(
+                el("div", mp.label, "kpi-lbl"),
+                valNode,
+                el("div", "Unhedged: " + fmtV87Usd(mp.unhedgedEndUsd) + " (" + mp.unhedgedCagrPct + "% · DD " + mp.unhedgedMaxDdPct + "%) | Naive Hedge: " + fmtV87Usd(mp.hedgedNoHarvestEndUsd) + " | Hedged DD " + mp.hedgedMaxDdPct + "%" + (mp.harvestAdvantageUsd > 0 ? " · VIX Harvest +" + fmtV87Usd(mp.harvestAdvantageUsd) : ""), "kpi-sub")
+              );
+              pGrid.append(box);
+            });
+            pathCard.append(pGrid);
+            wrap2.append(pathCard);
+
+            var tktCard = el("div", null, "v87-card");
+            tktCard.append(el("h3", "Actionable Trade Tickets (" + sim.tier.label + ")", "v87-subhead"));
+            eng.buildActionableTradeTickets(sim, marginRes).forEach(function (tk) {
+              tktCard.append(el("div", tk.leg + " — " + tk.instrument + ": " + tk.size + " · " + tk.detail, "v87-note"));
+            });
+            wrap2.append(tktCard);
             host.append(wrap2);
           } else if (state.activeTab === "tab-mark-to-swap") {
             var wrap3 = el("div", null, "v87-stack");
@@ -4095,14 +4765,17 @@
             var taxCard = el("div", null, "v87-card");
             var singleRes = eng.computeSingleStockTaxDefense({
               tierId: state.tierId,
+              customPortfolioUsd: state.customPortfolioUsd,
+              taxablePct: state.taxablePct,
               issuerId: state.singleIssuerId,
               stockWeightPct: state.singleWeightPct,
               costBasisPct: state.singleBasisPct,
+              stateTaxPct: state.stateTaxPct,
             });
             taxCard.append(el("h3", "Swap-Adjusted Concentrated AI Single-Stock Tax Defense (" + sim.tier.label + ")", "v87-subhead"));
             taxCard.append(
               el("div", "Issuer Swap Signal (" + singleRes.issuerLabel + "): " + singleRes.issuerCdsBps + " bps 5Y CDS -> " + singleRes.issuer5YrPdPct + "% ISDA 5Y PD (" + singleRes.issuerImpliedRating + ")", "v87-note"),
-              el("div", "Lot Size: " + fmtV87Usd(singleRes.positionUsd) + " · Embedded Gain: " + fmtV87Usd(singleRes.embeddedGainUsd) + " · Outright Sale 23.8% Tax Hit: -" + fmtV87Usd(singleRes.outrightTaxHitUsd), "v87-note"),
+              el("div", "Lot Size: " + fmtV87Usd(singleRes.positionUsd) + " · Embedded Gain: " + fmtV87Usd(singleRes.embeddedGainUsd) + " · Outright Sale " + singleRes.combinedLtcgRatePct + "% Fed+State Tax Hit: -" + fmtV87Usd(singleRes.outrightTaxHitUsd), "v87-note"),
               el("div", "Path A — Swap-Adjusted " + singleRes.putFloorStrikePct + "%/" + singleRes.callCapStrikePct + "% Collar: $0 Day-1 tax, floors lot at " + fmtV87Usd(singleRes.collarFloorUsd) + ".", "v87-note"),
               el("div", "Path B — 3(c)(7) QP Exchange Fund: " + (singleRes.qpExchangeFundEligible ? "ELIGIBLE at " + sim.tier.label : "INELIGIBLE below $5M QP gate."), "v87-note"),
               el("div", "Path C — ISDA Variable Prepaid Forward: " + (singleRes.isdaVpfEligible ? "ELIGIBLE (~" + fmtV87Usd(singleRes.vpfAdvanceUsd) + " upfront liquidity)." : "Requires >= $5M lot & ECP status."), "v87-note")
@@ -4224,6 +4897,7 @@
           ["v87-inp-spx-ref", "spxRef", 1000, 25000, 2],
           ["v87-inp-vix-ref", "vixRef", 8, 120, 2],
           ["v87-inp-ig-cds", "broadIgCdsBps", 20, 500, 0],
+          ["v87-inp-hy-oas", "hyOasBps", 150, 1500, 0],
         ].forEach(function (optCfg) {
           var optNode = $(optCfg[0]);
           if (!optNode) return;
@@ -4287,9 +4961,21 @@
             state.spxRef = "";
             state.vixRef = "";
             state.broadIgCdsBps = "";
+            state.hyOasBps = "";
             state.customPortfolioUsd = "";
             state.scenarioId = "mark-to-swap-contagion";
             state.rubricPreset = "mark-to-swap-credit";
+            state.optionRollsPerYear = 4;
+            state.spreadMaxMultiple = 4.5;
+            state.collarCallCapPct = 106;
+            state.collarPutFloorPct = 80;
+            state.deepTailUncappedPct = 35;
+            state.tacticalFuturesCapturePct = 35;
+            state.crisisMarginMult = 1.0;
+            state.avgCostBasisPct = 35;
+            state.stateTaxPct = 5.0;
+            state.indexOverlapPct = 65;
+            state.hypotheticalRebalancePct = 0;
             state.mtsFactorWeightPct = 100;
             state.cohortNotchGap = 5.3;
             state.anchorTenantCdsBps = 316;
@@ -4422,7 +5108,8 @@
           });
         });
 
-        // Boot sequence: localStorage first, then URL #hash overrides (so shared links always win!)
+        // Boot sequence: build sliders, localStorage first, then URL #hash overrides (so shared links always win!)
+        initAssumpSliders();
         loadPersisted();
         if (window.location && window.location.hash) {
           applyHashState(window.location.hash);
