@@ -881,7 +881,8 @@
                     <label class="v87-field" for="v87-snapshot-select">
                       <span>Market Reference Snapshot</span>
                       <select id="v87-snapshot-select" data-v87-focus="snapshot">
-                        <option value="2026-11-27" selected>Nov 27, 2026 Close (SPX 7,297.49 &middot; VIX 23.81 Calm Entry)</option>
+                        <option value="latest" selected>Latest Daily Close (auto-refreshed weekdays)</option>
+                        <option value="2026-11-27">Nov 27, 2026 Close (SPX 7,297.49 &middot; VIX 23.81 Calm Entry)</option>
                         <option value="2026-11-20">Nov 20, 2026 Close (SPX 6,910.39 &middot; VIX 35.89 Trough)</option>
                       </select>
                     </label>
@@ -1168,6 +1169,34 @@
         }
 
         var HEDGE_SNAPSHOTS = {
+          /* DAILY_SNAPSHOT_START */
+          "latest": {
+            "id": "latest",
+            "asOfDate": "2026-12-08",
+            "label": "Latest Daily Close (2026-12-08 · SPX 7,257.03 · VIX 21.58 · 10Y 5.00%)",
+            "asOf": "2026-12-08 daily close (auto-refreshed weekdays via Yahoo+FRED+Cboe, not live ticks)",
+            "isLiveFeed": false,
+            "spxClose": 7257.03,
+            "ndxClose": 26691.38,
+            "vixClose": 21.58,
+            "us10yYieldPct": 5,
+            "goldSpotUsd": 3790.5,
+            "hyOasBps": 363,
+            "igOasBps": 96,
+            "cdxIgBps": 54,
+            "cdxIgSource": "Proxy (54 bps) from FRED BAMLC0A0CM IG OAS (96 bps)",
+            "seriesDates": {
+              "spxClose": "2026-12-08",
+              "ndxClose": "2026-12-08",
+              "vixClose": "2026-12-08",
+              "us10yYieldPct": "2026-12-08",
+              "goldSpotUsd": "2026-12-08",
+              "hyOasBps": "2026-12-07",
+              "igOasBps": "2026-12-07",
+              "cdxIgBps": "2026-12-07"
+            }
+          },
+          /* DAILY_SNAPSHOT_END */
           "2026-11-27": {
             id: "2026-11-27",
             asOfDate: "2026-11-27",
@@ -3794,7 +3823,7 @@
           uiScale: "1",
           tierId: "20m",
           customPortfolioUsd: "",
-          snapshotId: "2026-11-27",
+          snapshotId: "latest",
           spxRef: "",
           vixRef: "",
           broadIgCdsBps: "",
@@ -4045,6 +4074,15 @@
         }
 
         function initAssumpSliders() {
+          var snapSel = $("v87-snapshot-select");
+          if (snapSel && eng.HEDGE_SNAPSHOTS) {
+            clear(snapSel);
+            Object.keys(eng.HEDGE_SNAPSHOTS).forEach(function (k) {
+              var opt = el("option", eng.HEDGE_SNAPSHOTS[k].label);
+              opt.value = k;
+              snapSel.append(opt);
+            });
+          }
           var grid = $("v87-assump-grid");
           if (!grid || grid.children.length) return;
           (eng.HEDGE_ASSUMP_DEFS || []).forEach(function (d) {
@@ -4296,7 +4334,9 @@
 
           if ($("v87-factor-live-summary")) {
             $("v87-factor-live-summary").textContent =
-              (sim.config.isSnapshotStale ? "[STALE SNAPSHOT: " + sim.config.snapshotAgeDays + "d old — enter today's SPX/VIX/IG/HY overrides below] " : "") +
+              (sim.config.isSnapshotStale
+                ? "[STALE SNAPSHOT: " + sim.config.snapshotAgeDays + "d old — enter today's SPX/VIX/IG/HY overrides below] "
+                : "[Daily Close: " + (sim.snapshot.asOfDate || "snapshot") + " · SPX " + sim.config.spxRef + " · VIX " + sim.config.vixRef + " · HY OAS " + sim.config.hyOasRef + " bps · not live ticks] ") +
               "Live Factor F_MTS = " + f.factorIntensity.toFixed(2) + " (" + f.zScoreSigma.toFixed(2) + "σ · " + f.regime +
               ") | Dispersion Wedge +" + f.spreadWedgeBps + " bps vs CDX.NA.IG (" + f.broadIgCdsBps +
               " bps) | Dynamic Budget Split: Collar " + sh.collarBudgetSharePct + "% · Credit Shield " + sh.creditBudgetSharePct +
@@ -4957,7 +4997,7 @@
 
         if ($("btn-v87-reset-defaults")) {
           $("btn-v87-reset-defaults").addEventListener("click", function () {
-            state.snapshotId = "2026-11-27";
+            state.snapshotId = "latest";
             state.spxRef = "";
             state.vixRef = "";
             state.broadIgCdsBps = "";
