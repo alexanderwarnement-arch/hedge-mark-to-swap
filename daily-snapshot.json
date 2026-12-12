@@ -28,13 +28,13 @@
     }
   },
   "providersUsed": {
-    "spxClose": "Yahoo:^GSPC",
+    "ndxClose": "Yahoo:^NDX",
     "vixClose": "Yahoo:^VIX",
+    "spxClose": "Yahoo:^GSPC",
     "goldSpotUsd": "Yahoo:GC=F",
     "us10yYieldPct": "Yahoo:^TNX",
-    "ndxClose": "Yahoo:^NDX",
-    "hyOasBps": "FRED:BAMLH0A0HYM2",
-    "igOasBps": "FRED:BAMLC0A0CM"
+    "igOasBps": "FRED:BAMLC0A0CM",
+    "hyOasBps": "FRED:BAMLH0A0HYM2"
   },
   "hashFragment": "#spx=7066.17&vix=23.25&ig=54&hy=376"
 }
