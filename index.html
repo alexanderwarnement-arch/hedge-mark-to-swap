@@ -893,7 +893,8 @@
                     <label class="v87-field" for="v87-snapshot-select">
                       <span>Market Reference Snapshot</span>
                       <select id="v87-snapshot-select" data-v87-focus="snapshot">
-                        <option value="latest">Latest Daily Close (2026-12-16 &middot; Auto-Refreshed &middot; SPX 6,893.46 &middot; VIX 25.40)</option>
+                        <option value="latest">Latest Daily Close (2026-12-16 &middot; VIX OpEx Bounce &middot; SPX 6,974.00 &middot; VIX 25.08)</option>
+                        <option value="2026-12-16">Dec 16, 2026 Close (VIX OpEx Bounce &middot; SPX 6,974.00 &middot; VIX 25.08 &middot; BDC 5% Gates)</option>
                         <option value="2026-12-15">Dec 15, 2026 Close (Post-FOMC 4.00-4.25% &middot; SPX 6,893.46 &middot; VIX 25.40)</option>
                         <option value="2026-11-27" selected>Nov 27, 2026 Close (SPX 7,297.49 &middot; VIX 23.81 Calm Entry)</option>
                         <option value="2026-11-20">Nov 20, 2026 Close (SPX 6,910.39 &middot; VIX 35.89 Trough)</option>
@@ -1174,30 +1175,57 @@
           "latest": {
             "id": "latest",
             "asOfDate": "2026-12-16",
-            "label": "Latest Daily Close (2026-12-16 · SPX 6,974.08 · VIX 23.77 · 10Y 4.89%)",
+            "label": "Latest Daily Close (2026-12-16 · VIX OpEx Bounce · SPX 6,974.00 · VIX 25.08 · 10Y 4.84%)",
             "asOf": "2026-12-16 daily close (auto-refreshed weekdays via Yahoo+FRED+Cboe, not live ticks)",
             "isLiveFeed": false,
-            "spxClose": 6974.08,
-            "ndxClose": 26252.68,
-            "vixClose": 23.77,
-            "us10yYieldPct": 4.89,
-            "goldSpotUsd": 3678.4,
-            "hyOasBps": 391,
-            "igOasBps": 103,
-            "cdxIgBps": 58,
-            "cdxIgSource": "Proxy (58 bps) from FRED BAMLC0A0CM IG OAS (103 bps)",
+            "spxClose": 6974.0,
+            "ndxClose": 26109.0,
+            "vixClose": 25.08,
+            "us10yYieldPct": 4.84,
+            "goldSpotUsd": 3648.0,
+            "silverSpotUsd": 42.3,
+            "btcSpotUsd": 43050,
+            "fedWalclT": 6.74,
+            "fedFundsRange": "4.00%-4.25%",
+            "hyOasBps": 385,
+            "igOasBps": 101,
+            "cdxIgBps": 57,
+            "bdcRedemptionGateActive": true,
+            "sp500Down10PctShare": 80.5,
+            "sp500Down20PctShare": 55.0,
+            "cdxIgSource": "Proxy (57 bps) from FRED BAMLC0A0CM IG OAS (101 bps)",
             "seriesDates": {
               "spxClose": "2026-12-16",
               "ndxClose": "2026-12-16",
               "vixClose": "2026-12-16",
               "us10yYieldPct": "2026-12-16",
               "goldSpotUsd": "2026-12-16",
-              "hyOasBps": "2026-12-15",
-              "igOasBps": "2026-12-15",
-              "cdxIgBps": "2026-12-15"
+              "hyOasBps": "2026-12-14",
+              "igOasBps": "2026-12-14",
+              "cdxIgBps": "2026-12-14"
             }
           },
           /* DAILY_SNAPSHOT_END */
+          "2026-12-16": {
+            id: "2026-12-16",
+            label: "Dec 16, 2026 Close (VIX OpEx Bounce · SPX 6,974.00 · VIX 25.08 · BDC 5% Gates Active)",
+            asOf: "2026-12-16 close (dated research snapshot, not a live feed)",
+            isLiveFeed: false,
+            spxClose: 6974.0,
+            ndxClose: 26109.0,
+            vixClose: 25.08,
+            us10yYieldPct: 4.84,
+            goldSpotUsd: 3648.0,
+            silverSpotUsd: 42.3,
+            btcSpotUsd: 43050,
+            fedWalclT: 6.74,
+            fedFundsRange: "4.00%-4.25%",
+            hyOasBps: 385,
+            cdxIgBps: 57,
+            bdcRedemptionGateActive: true,
+            sp500Down10PctShare: 80.5,
+            sp500Down20PctShare: 55.0,
+          },
           "2026-12-15": {
             id: "2026-12-15",
             label: "Dec 15, 2026 Close (Post-FOMC +25 bps Hike 4.00-4.25% · SPX 6,893.46 < 6,920 · VIX 25.40)",
@@ -2901,15 +2929,15 @@
 
         var HEDGE_ALLOWED_FED_STATES = ["FLAT_NO_PRINT", "EARLY_LIQUIDITY", "OPEN_ENDED_QE"];
         var CORRECTION_PROBABILITY_PRIORS = [
-          { scenarioId: "manufactured-crash-fed-v", severityBand: "-15% to -30% Reset + Fed V", minDrawdownAbsPct: 20, empiricalBase12mPct: 10.0, baseline12mPct: 20.0, baselineQ1Pct: 16.5, mtsSensitivity: 0.45, cycleSensitivity: 1.0, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.65, OPEN_ENDED_QE: 0.25 }, horizonFit: "Short-Term Puts/VIX (harvest Mar low) -> Medium-Term Metals Call Spreads on WALCL turn", catalyst: "Dec 18 Quad Witching vanna/charm roll-off + negative dealer gamma + Jan 19-20 / Mar 3-16 cycle drop forces Fed H.4.1 WALCL expansion." },
-          { scenarioId: "shallow-dip-meltup-invalidation", severityBand: "No >=10% Drop (Invalidation)", minDrawdownAbsPct: 0, empiricalBase12mPct: 46.0, baseline12mPct: 18.5, baselineQ1Pct: 38.0, mtsSensitivity: -0.55, cycleSensitivity: -0.65, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 1.35, OPEN_ENDED_QE: 1.75 }, horizonFit: "Positive-carry T-Bill Fortress + Low-Carry 1256 Put-Spread Collars (avoid raw put bleed)", catalyst: "Dec 9 FOMC hike proves final; Dec 22-23 / Jan 4-7 squeeze holds and March passes with no >=10% drawdown." },
-          { scenarioId: "mark-to-swap-contagion", severityBand: "-12% to -18% Credit Contagion", minDrawdownAbsPct: 15, empiricalBase12mPct: 10.0, baseline12mPct: 16.5, baselineQ1Pct: 11.5, mtsSensitivity: 1.0, cycleSensitivity: 0.35, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.85, OPEN_ENDED_QE: 0.5 }, horizonFit: "Short/Medium-Term LQD/HYG/CDX Credit Shield + DLR/EQIX/SMH Data-Center Puts", catalyst: "Rating agencies close 5.3-notch CDS gap (ORCL BBB- cliff, CoreWeave 1,145 bps); thin 85-95% LTV campus equity wipes out." },
-          { scenarioId: "ai-tech-rout", severityBand: "-10% to -15% Routine Tech Reset", minDrawdownAbsPct: 10, empiricalBase12mPct: 12.0, baseline12mPct: 12.5, baselineQ1Pct: 9.5, mtsSensitivity: 0.35, cycleSensitivity: 0.25, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.9, OPEN_ENDED_QE: 0.7 }, horizonFit: "Medium-Term Equal-Weight (RSP) / Quality Rotation + Staggered 1256 Collars", catalyst: "Hyperscaler capex ROI scrutiny compresses NDX multiples -20% without a systemic funding freeze." },
+          { scenarioId: "manufactured-crash-fed-v", severityBand: "-15% to -30% Reset + Fed V", minDrawdownAbsPct: 20, empiricalBase12mPct: 10.0, baseline12mPct: 19.5, baselineQ1Pct: 15.5, mtsSensitivity: 0.45, cycleSensitivity: 1.0, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.65, OPEN_ENDED_QE: 0.25 }, horizonFit: "Short-Term Options-Only Puts/VIX (avoid short-squeeze futures) -> MT Metals Call Spreads on WALCL turn", catalyst: "Dec 18 Quad Witching vanna/charm roll-off + negative dealer gamma + weak breadth (>80% SPX down >=10%) & BDC 5% gates pressure Q1 into Fed WALCL turn." },
+          { scenarioId: "shallow-dip-meltup-invalidation", severityBand: "No >=10% Drop (Invalidation)", minDrawdownAbsPct: 0, empiricalBase12mPct: 46.0, baseline12mPct: 17.0, baselineQ1Pct: 37.5, mtsSensitivity: -0.55, cycleSensitivity: -0.65, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 1.35, OPEN_ENDED_QE: 1.75 }, horizonFit: "Positive-carry T-Bill Fortress + Low-Carry 1256 Put-Spread Collars + Beaten-Down Value (RSP/XLV/XLP)", catalyst: "Dec 9 hike proves final; Dec 16 VIX OpEx bounce (SPX 6,974) + ORCL/CoreWeave funding bridges sustain wide-range churn with no >=10% index break." },
+          { scenarioId: "mark-to-swap-contagion", severityBand: "-12% to -18% Credit Contagion", minDrawdownAbsPct: 15, empiricalBase12mPct: 10.0, baseline12mPct: 17.0, baselineQ1Pct: 12.0, mtsSensitivity: 1.0, cycleSensitivity: 0.35, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.85, OPEN_ENDED_QE: 0.5 }, horizonFit: "Short/Medium-Term LQD/HYG/CDX Credit Shield + DLR/EQIX/SMH Data-Center Puts (Options-Only)", catalyst: "ORCL Q2 FY27 -$24.4B FCF ($30.8B CapEx), CoreWeave ~$50B debt stack & flagship BDC 5% redemption gates widen 5.3-notch AI credit gap." },
+          { scenarioId: "ai-tech-rout", severityBand: "-10% to -15% Routine Tech Reset", minDrawdownAbsPct: 10, empiricalBase12mPct: 12.0, baseline12mPct: 12.5, baselineQ1Pct: 9.5, mtsSensitivity: 0.35, cycleSensitivity: 0.25, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.9, OPEN_ENDED_QE: 0.7 }, horizonFit: "Medium-Term Equal-Weight (RSP) / Value Rotation + Staggered 1256 Collars", catalyst: "Big-4 CY26 CapEx ($760B-$830B) depreciation wave compresses NDX multiples while beaten-down S&P 500 value stocks rotate higher." },
           { scenarioId: "stagflation-rates", severityBand: "-14% to -22% No-Print / Rate Shock", minDrawdownAbsPct: 10, empiricalBase12mPct: 6.0, baseline12mPct: 9.5, baselineQ1Pct: 6.5, mtsSensitivity: 0.4, cycleSensitivity: 0.45, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 1.25, OPEN_ENDED_QE: 1.6 }, horizonFit: "Medium/Long-Term Managed Futures CTA + 4-13 Wk T-Bills + Payer Swaptions (cap long bonds)", catalyst: "Sticky inflation after Dec 9 hike + $40T Treasury / $300B+ AI bond supply breaks stock-bond-gold correlation (Luke Para 57 'Print Fails' risk)." },
-          { scenarioId: "teaser-reset-wall", severityBand: "-18% to -26% 2027-28 Lease Wall", minDrawdownAbsPct: 15, empiricalBase12mPct: 4.0, baseline12mPct: 6.5, baselineQ1Pct: 2.5, mtsSensitivity: 0.85, cycleSensitivity: 0.2, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.9, OPEN_ENDED_QE: 0.65 }, horizonFit: "Medium/Long-Term Credit-Basis Protection + 12-24 Mo LEAPS Buffer + QP Exchange Fund", catalyst: "24-36 month unbilled AI compute teaser commitments convert into hard cash take-or-pay leases in 2027-28." },
+          { scenarioId: "teaser-reset-wall", severityBand: "-18% to -26% 2027-28 Lease & Depr. Wall", minDrawdownAbsPct: 15, empiricalBase12mPct: 4.0, baseline12mPct: 7.5, baselineQ1Pct: 3.0, mtsSensitivity: 0.85, cycleSensitivity: 0.2, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.9, OPEN_ENDED_QE: 0.65 }, horizonFit: "Medium/Long-Term Credit-Basis Protection + 12-24 Mo LEAPS Buffer + QP Exchange Fund", catalyst: "2024-26 hyperscaler GPU depreciation wave collides with 2027-28 take-or-pay AI lease maturities and ~$760B-$830B annual CapEx." },
           { scenarioId: "h2-2027-cycle-whiplash", severityBand: "-15% to -20% H2-27 Whiplash", minDrawdownAbsPct: 15, empiricalBase12mPct: 3.0, baseline12mPct: 5.0, baselineQ1Pct: 1.5, mtsSensitivity: 0.2, cycleSensitivity: 0.8, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 1.2, OPEN_ENDED_QE: 1.45 }, horizonFit: "Medium-Term Overlapping 90/180 DTE Collars + CTA Trend (trim metals before Q4-27)", catalyst: "1966-style wide-range whipsaw: post-March relief rally into May/Jul gives way to H2-27 equity drop and Q4-27 metals crash." },
-          { scenarioId: "flash-gamma", severityBand: "-7% to -12% OpEx Flash Cascade", minDrawdownAbsPct: 7, empiricalBase12mPct: 4.0, baseline12mPct: 5.0, baselineQ1Pct: 8.5, mtsSensitivity: 0.15, cycleSensitivity: 0.55, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.85, OPEN_ENDED_QE: 0.65 }, horizonFit: "Short-Term Pre-Staged OTM Put Ladder + VIX Call Spreads + Resting NBBO Limits", catalyst: "0DTE short-gamma + vol-control selling breaches NYSE Rule 7.12 L1 (-7%) during Dec 18 Quad Witching or thin holiday liquidity." },
-          { scenarioId: "credit-freeze", severityBand: "-25% to -35%+ Systemic Freeze", minDrawdownAbsPct: 20, empiricalBase12mPct: 3.0, baseline12mPct: 4.0, baselineQ1Pct: 3.0, mtsSensitivity: 0.75, cycleSensitivity: 0.35, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.75, OPEN_ENDED_QE: 0.4 }, horizonFit: "Multi-Horizon Tail Put + Cleared CDX + Multi-Custodian T-Bill Fortress + CTA", catalyst: "Systemic NBFI / private-credit deleveraging widens HY OAS +450 bps and forces cross-asset liquidation before emergency QE." },
+          { scenarioId: "flash-gamma", severityBand: "-7% to -12% OpEx Flash Cascade", minDrawdownAbsPct: 7, empiricalBase12mPct: 4.0, baseline12mPct: 4.5, baselineQ1Pct: 8.5, mtsSensitivity: 0.15, cycleSensitivity: 0.55, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.85, OPEN_ENDED_QE: 0.65 }, horizonFit: "Short-Term Pre-Staged OTM Put Ladder + VIX Call Spreads + Resting NBBO Limits", catalyst: "0DTE short-gamma + vol-control selling breaches NYSE Rule 7.12 L1 (-7%) during Dec 18 Quad Witching or thin holiday liquidity." },
+          { scenarioId: "credit-freeze", severityBand: "-25% to -35%+ Private-Credit Freeze", minDrawdownAbsPct: 20, empiricalBase12mPct: 3.0, baseline12mPct: 5.0, baselineQ1Pct: 3.5, mtsSensitivity: 0.75, cycleSensitivity: 0.35, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 0.75, OPEN_ENDED_QE: 0.4 }, horizonFit: "Multi-Horizon Tail Put + Cleared CDX + Multi-Custodian T-Bill Fortress (Zero BDC Illiquidity)", catalyst: "Middle-market private credit defaults (~2x H2-26) + non-traded BDC 5% redemption gates spill over into broad HY OAS (+450 bps)." },
           { scenarioId: "overnight-geopol", severityBand: "-7% to -10% Weekend Gap", minDrawdownAbsPct: 7, empiricalBase12mPct: 2.0, baseline12mPct: 2.5, baselineQ1Pct: 2.5, mtsSensitivity: 0.05, cycleSensitivity: 0.1, fedPrintShift: { FLAT_NO_PRINT: 1.0, EARLY_LIQUIDITY: 1.0, OPEN_ENDED_QE: 1.0 }, horizonFit: "Short-Term 23-Hr CME /MES & /ES Overlay + Unlevered Gold Sleeve", catalyst: "Sunday 6 PM ET geopolitical shock gaps CME futures -7% while cash equities and ETF options remain closed." },
         ];
         var CYCLE_NODE_ROADMAP = [
@@ -2923,7 +2951,7 @@
 
         function computeCycleTripwireStatus(params) {
           var p = params || {};
-          var snapKey = hedgeHasOwn(HEDGE_SNAPSHOTS, p.snapshotId) ? p.snapshotId : "2026-12-15";
+          var snapKey = hedgeHasOwn(HEDGE_SNAPSHOTS, p.snapshotId) ? p.snapshotId : "2026-12-16";
           var snap = HEDGE_SNAPSHOTS[snapKey];
           var spxRef = hedgeRound(hedgeClamp(p.spxRef, 1000, 25000, snap.spxClose), 2);
           var vixRef = hedgeRound(hedgeClamp(p.vixRef, 8, 120, snap.vixClose), 2);
@@ -2938,22 +2966,33 @@
             { id: "TW-2-SPX-HAWKISH", name: "Post-FOMC ES/SPX 6,920 & Nov 20 Low Trigger", reading: "SPX " + spxRef.toFixed(2) + (spxBelow6920 ? " (BELOW 6,920 & Nov 20 close)" : " (Above 6,920 trigger)"), status: spxBelow6920 ? "TRIGGERED_HAWKISH_BRANCH" : "WATCH_RANGE", implication: spxBelow6920 ? "Dec 9 FOMC hike activated hawkish-surprise branch; keep Q1 collars and tail puts fully armed." : "Year-end squeeze path open toward 7,500-7,800; sell staggered OTM calls into strength." },
             { id: "TW-3-OPEX-GAMMA", name: "Dec 16 VIX OpEx / Dec 18 Quad Witching & Dealer Gamma", reading: "VIX " + vixRef.toFixed(2) + " (vs 16.08 support) · Dealer Negative Gamma", status: vixElevated ? "ACTIVE_VOL_EXPANSION" : "PRE_OPEX_PIN", implication: "Vanna/charm dealer buying rolls off after Dec 18 Quad Witching; negative gamma amplifies 1966-style two-way swings." },
             { id: "TW-4-CREDIT-MTS", name: "Credit & Mark-to-Swap AI Dispersion Wedge", reading: "Anchor AI CDS " + anchorCds + " bps vs CDX.NA.IG " + igRef + " bps (Wedge +" + creditWedgeBps + " bps)", status: creditWedgeBps >= 200 ? "ACTIVE_CHEAP_ENTRY" : "WIDE_CONTAGION", implication: "Sovereign ($40T+) + AI hyperscaler ($300B+/yr) debt supply collides with 5.3-notch AI rating lag while index protection stays cheap." },
-            { id: "TW-5-METALS-COT", name: "CFTC COT Metals Crowding & Invalidation (Dec 8 COT)", reading: "Silver MM Net Short -3,400 cts @ ~$41.99 (Zone 41.29-42.42; Stop <37.955) · Gold +98,851 @ ~$3,726 (Stop <3,425.20)", status: fedState === "FLAT_NO_PRINT" ? "STAGE_DEFINED_RISK_ONLY" : "ROTATION_ACTIVE", implication: "Silver crowd washed out (-3,400 net short vs -1,137 Dec 1); use defined-risk call spreads only until WALCL turns up." },
+            { id: "TW-5-METALS-COT", name: "CFTC COT Metals Crowding & Invalidation (Dec 8 COT)", reading: "Silver MM Net Short -3,400 cts @ ~$42.30 (Zone 41.29-42.42; Stop <37.955) · Gold +98,851 @ ~$3,648 (Stop <3,425.20)", status: fedState === "FLAT_NO_PRINT" ? "STAGE_DEFINED_RISK_ONLY" : "ROTATION_ACTIVE", implication: "Silver crowd washed out (-3,400 net short vs -1,137 Dec 1); use defined-risk call spreads only until WALCL turns up." },
           ];
+          var bdcGated = snap.bdcRedemptionGateActive !== false;
+          var down10Pct = Number(snap.sp500Down10PctShare || 80.5);
+          var down20Pct = Number(snap.sp500Down20PctShare || 55.0);
+          var burryStructuralTripwires = [
+            { id: "TW-6-PRIVATE-CREDIT-BDC", name: "Private Credit Defaults & Non-Traded BDC 5% Redemption Gates (Burry + Dec 16)", reading: "Middle-market defaults ~2x H2-26; flagship BDCs (~9% Q4 tenders) hit 5% gates · ORCL Q2 -$24.4B FCF ($30.8B CapEx) vs +146% Cloud IaaS; CRWV ~$50B debt + $7.3B lifeline", status: bdcGated ? "ACTIVE_GATE_STRESS" : "WATCH_CREDIT", implication: "Hold zero illiquid non-traded BDCs in liquidity fortress; keep 15-16% in 4-13 wk T-Bills and use OPTIONS-ONLY on tactical AI shorts (ORCL +9.86% Dec 15 squeeze)." },
+            { id: "TW-7-BREADTH-BEAR-IN-BULL", name: "35-Yr S&P 500 Breadth Indicator ('Bear Inside a Bull' · Burry Oct 8 -> Dec 16)", reading: down10Pct.toFixed(1) + "% S&P 500 down >=10% · " + down20Pct.toFixed(1) + "% down >=20% (Mar 2000: 71-80%) · Mid-Dec 52-wk lows (~380+) > highs (~40)", status: down10Pct >= 75 || down20Pct >= 50 ? "ACTIVE_BREADTH_WARNING" : "BROAD_PARTICIPATION", implication: "Confirms Anger/Bargaining tape (Dec 16 SPX +1.17% bounce vs weak breadth): avoid naked short equities/futures; pair options-only hedges with beaten-down value (RSP/XLV/XLP)." },
+          ];
+          var allTripwires = tripwires.concat(burryStructuralTripwires);
           return {
             asOfSnapshot: snap.id,
             fedTripwireState: fedState,
             spxRef: spxRef,
             vixRef: vixRef,
             activeWarningCount: tripwires.filter(function (t) { return t.status.indexOf("TRIGGERED") === 0 || t.status.indexOf("ACTIVE") === 0; }).length,
+            totalActiveWarningCount: allTripwires.filter(function (t) { return t.status.indexOf("TRIGGERED") === 0 || t.status.indexOf("ACTIVE") === 0; }).length,
             tripwires: tripwires,
+            burryStructuralTripwires: burryStructuralTripwires,
+            allTripwires: allTripwires,
             roadmap: CYCLE_NODE_ROADMAP,
           };
         }
 
         function computeSortedCorrectionProbabilities(params) {
           var p = params || {};
-          var snapKey = hedgeHasOwn(HEDGE_SNAPSHOTS, p.snapshotId) ? p.snapshotId : "2026-12-15";
+          var snapKey = hedgeHasOwn(HEDGE_SNAPSHOTS, p.snapshotId) ? p.snapshotId : "2026-12-16";
           var mtsWeightPct = hedgeRound(hedgeClamp(p.mtsFactorWeightPct, 0, 200, 100), 1);
           var cycleWeightPct = hedgeRound(hedgeClamp(p.cycleConvictionPct, 0, 200, 100), 1);
           var fedState = HEDGE_ALLOWED_FED_STATES.indexOf(p.fedTripwireState) !== -1 ? p.fedTripwireState : "FLAT_NO_PRINT";
@@ -3070,7 +3109,7 @@
         function computeHorizonHedgePlaybooks(params) {
           var p = params || {};
           var effTier = resolveEffectiveTier(p);
-          var snapKey = hedgeHasOwn(HEDGE_SNAPSHOTS, p.snapshotId) ? p.snapshotId : "2026-12-15";
+          var snapKey = hedgeHasOwn(HEDGE_SNAPSHOTS, p.snapshotId) ? p.snapshotId : "2026-12-16";
           var snap = HEDGE_SNAPSHOTS[snapKey];
           var spxRef = hedgeRound(hedgeClamp(p.spxRef, 1000, 25000, snap.spxClose), 2);
           var equityPct = hedgeClamp(p.equityPct, 10, 100, effTier.defaultEquityPct);
@@ -3133,8 +3172,8 @@
                     ? stCollarCts + "x 3-Tranche Cboe SPX/FLEX (30/60/90 DTE) 95%/80% Collar RFQ + " + vixCallSpreadsCts + "x VIX Call Ratios"
                     : stCollarCts + "x 2-Tranche Cboe SPX (45/90 DTE) 95%/80% Collar + " + vixCallSpreadsCts + "x VIX 1x2 Call Spreads",
                 creditAndGapSleeve: (effTier.ecpSwapEligible ? "Cleared CDX.NA.IG/HY tactical + " + lqdHygPutCts + "x LQD/HYG & DLR/SMH Mar puts" : lqdHygPutCts + "x Listed LQD/HYG + DLR/SMH Mar puts (ECP-free)") + (taxablePct === 0 ? " · IRA Guard: 0 short futures" : " · Triggered " + stFutOverlayCts + "x " + futSym + " taxable overlay <SPX 6,850"),
-                triggerAndHarvest: "Harvest 35% @ VIX 45, 60% @ VIX 55, 85% @ VIX 70 OR immediately on Fed H.4.1 WALCL jump >=+$150B/2wk. Time-stop Mar 31, 2027.",
-                invalidation: "Do not chase puts above SPX 7,400+; short calls cushion carry in a Dec 22-23 / Jan 4-7 squeeze.",
+                triggerAndHarvest: "OPTIONS-ONLY on tactical shorts (no naked short AI equity: ORCL +9.86% Dec 15 / SPX +1.17% Dec 16 squeeze discipline). Harvest 35% @ VIX 45, 60% @ VIX 55, 85% @ VIX 70 OR Fed WALCL >=+$150B/2wk. Time-stop Mar 31, 2027.",
+                invalidation: "Do not chase puts above SPX 7,400+; short calls cushion carry in Anger-stage squeezes (Dec 22-23 / Jan 4-7).",
               },
               {
                 horizonId: "medium-term",
@@ -3142,7 +3181,7 @@
                 budgetSharePct: mtShare,
                 budgetUsd: mtUsd,
                 targetCarryBps: hedgeRound((mtUsd / portfolioUsd) * 10000, 1),
-                primaryStructure: mtCollarCts + "x Overlapping 90/180 DTE " + optSym + " Put-Spread Collars (AQR staggered roll) + " + fmtHedgeUsd(tbillUsd) + " (" + effTier.recommendedCashTbillPct + "%) 4-13 Wk US T-Bills",
+                primaryStructure: mtCollarCts + "x Overlapping 90/180 DTE " + optSym + " Put-Spread Collars (AQR staggered roll) + " + fmtHedgeUsd(tbillUsd) + " (" + effTier.recommendedCashTbillPct + "%) 4-13 Wk US T-Bills (zero BDC gate risk)",
                 creditAndGapSleeve: fmtHedgeUsd(ctaUsd) + " (" + effTier.recommendedCtaPct + "%) " + (isSmall ? "40-Act CTA (DBMF/KMLM)" : isLarge ? "Multi-Manager Institutional CTA" : "40-Act + QP Macro CTA") + (cdxIgNotional > 0 ? " + " + fmtHedgeUsd(cdxIgNotional) + " Cleared CDX.NA.IG roll" : " + Rolling 120 DTE LQD/DLR Put Spreads") + " + Conditional " + fmtHedgeUsd(metalsCallBudgetUsd) + " 6-9 Mo GLD/SLV Call Spreads",
                 triggerAndHarvest: "Scale GLD/SLV call spreads ONLY on Fed WALCL turn (or tiny starter in Gold 3,580-3,595 / Silver 41.29-42.42); harvest before Q4-27.",
                 invalidation: "Metals stop <Gold 3,425.20 / <Silver 37.955. If 10Y >5.5% ('Print Fails'), cap long bonds <=5% and lean on T-Bills + CTA.",
@@ -3153,7 +3192,7 @@
                 budgetSharePct: ltShare,
                 budgetUsd: ltUsd,
                 targetCarryBps: hedgeRound((ltUsd / portfolioUsd) * 10000, 1),
-                primaryStructure: ltLeapsCts + "x 12-24 Mo " + optSym + " LEAPS 90%/70% Put-Spread Buffer + " + fmtHedgeUsd(goldCoreUsd) + " (6%) Unlevered Physical/Allocated Gold Anchor + " + effTier.recommendedDefensiveTiltPct + "% Equal-Weight/Quality Tilt",
+                primaryStructure: ltLeapsCts + "x 12-24 Mo " + optSym + " LEAPS 90%/70% Put-Spread Buffer + " + fmtHedgeUsd(goldCoreUsd) + " (6%) Unlevered Physical/Allocated Gold Anchor + " + effTier.recommendedDefensiveTiltPct + "% Beaten-Down Value / Quality Rotation (RSP/XLV/XLP)",
                 creditAndGapSleeve: effTier.qpEligible ? (isLarge ? "3(c)(7) QP Exchange Fund + ISDA VPF ($5M+ lots) + ISDA Payer Swaption rate-tail + 3-Custodian Tri-Party Repo" : "3(c)(7) QP Exchange Fund (7-yr IRC Sec. 721) + Swap-Adjusted 12-Mo Single-Stock Collars + 2-Custodian T-Bill Segregation") : "Staged Multi-Year Tax-Gain Budget + Swap-Adjusted 90-94%/112% Single-Stock Collar (below $5M QP gate) + 1+1 Custodian Split",
                 triggerAndHarvest: "Rebalance annually & after >=15% resets; cap unlevered BTC <=2-3% staged around Jul 2027 low toward Spring 2028.",
                 invalidation: "Zero leveraged futures for long-term metals/crypto; review IRC Sec. 1092/1259/721 with tax counsel.",
@@ -3627,6 +3666,9 @@
           { id: "SRC-24", category: "Options & Futures Specs", title: "Managed Futures Crisis Alpha & Trend-Following Hedging", publisher: "PIMCO & AQR Systematic Macro Research", date: "Institutional Research", url: "https://www.pimco.com/us/en/insights", verifiedFact: "Cross-asset CTA trend provides positive-expectancy crisis alpha during sustained rate-spike and multi-quarter bear regimes without option theta decay.", crossCheck: "Anchors 8%-12% Medium/Long-Term CTA sleeve defending against Manufactured Crash & 5.5%+ 'Print Fails' shocks." },
           { id: "SRC-25", category: "Options & Futures Specs", title: "Cboe VIX Tail Hedge (VXTH) & Defined-Outcome Buffer Index Research", publisher: "Cboe Global Markets", date: "Cboe Strategy Benchmarks", url: "https://www.cboe.com/us/indices/benchmark_indices/", verifiedFact: "Short-dated VIX call convexity excels in sudden volatility shocks but requires mechanical harvesting prior to IV crush; 12M buffers suit structural horizons.", crossCheck: "Sets VIX 45/55/70 harvest ladder in ST horizon and 12-24M LEAPS 90%/70% buffer in LT horizon." },
           { id: "SRC-26", category: "Mark-to-Swap & Macro", title: "U.S. Sovereign Debt ($40T+) & Hyperscaler AI Capex Bond Supply ($300B+/yr)", publisher: "U.S. Treasury Borrowing Advisory Committee (TBAC)", date: "Q4 2026 Refunding", url: "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding", verifiedFact: "Federal debt above $40T (~$2T deficits) collides with >$300B/yr AI hyperscaler IG issuance (>10% of US corporate bond supply), pressuring term premia.", crossCheck: "Cross-validates Luke Para 25 & Groundbreaker credit-crowding-out link." },
+          { id: "SRC-27", category: "Mark-to-Swap & Macro", title: "Short Thoughts: The AI Cloud Oligopoly, Stages of Grief & a Flashing Bear Market Indicator", publisher: "Michael J. Burry (Cassandra Unchained Substack)", date: "Oct 8, 2026", url: "https://michaeljburry.substack.com/p/short-thoughts-the-ai-cloud-oligopoly", verifiedFact: "Documents AI cloud oligopoly CapEx/depreciation risk, private-credit/BDC redemption stress, 35-year S&P 500 breadth warning (55% down >=20%, >80% down >=10%), options-only short discipline, and eventual value-stock rotation.", crossCheck: "Cross-checked Dec 16, 2026: BDC 5% gates & breadth weakness confirmed; ORCL +9.86% / CRWV $7.3B lifelines validate options-only shorts." },
+          { id: "SRC-28", category: "Credit & CDS Mechanics", title: "Oracle Q2 FY27 Results (Dec 14, 2026) & CoreWeave Dec 2026 Financing ($3B Equity + $4.3B IG DDTL)", publisher: "Oracle Investor Relations / SEC EDGAR / Credit Markets", date: "Dec 14-16, 2026", url: "https://investor.oracle.com/home/default.aspx", verifiedFact: "ORCL Q2 FY27 CapEx hit $30.8B and FCF -$24.4B (>$128B net debt, FY27 CapEx $90B-$95B) yet Cloud IaaS surged +146% YoY ($10.0B, RPO $638B) sparking a +9.86% rally; CRWV ($50B debt, NDX removal) closed $3B equity + $4.3B Baa1/A- DDTL.", crossCheck: "Proves funding lifelines trigger violent Anger-stage squeezes even as structural debt/FCF burn escalates — drives TW-6 & options-only rule." },
+          { id: "SRC-29", category: "Credit & CDS Mechanics", title: "Middle-Market Private Credit Defaults & Non-Traded BDC Q4 2026 5% Redemption Gates", publisher: "Houlihan Lokey / Federal Reserve Bank of Boston Private Credit Research", date: "Q4 2026", url: "https://www.bostonfed.org/publications/research-department-working-papers.aspx", verifiedFact: "Middle-market private credit defaults nearly doubled in H2 2026 (with PIK masking wider stress), while flagship non-traded BDCs hit ~9% Q4 tender requests and enforced 5% quarterly redemption caps.", crossCheck: "Drives TW-6 ACTIVE_GATE_STRESS, lifts Credit Freeze / Mark-to-Swap priors, and enforces 15-16% 4-13 wk US T-Bill Fortress liquidity." },
         ];
 
         var ALLOWED_SOURCE_CATS = [
@@ -4249,7 +4291,7 @@
               ["12M >=20% Bear Market Odds", c.bearMarket20Plus12mPct + "%", "Base: " + c.empirical1928Base20PlusPct + "% · Q1-27: " + c.bearMarket20PlusQ1Pct + "%", "var(--bad)"],
               ["No >=10% Drop (Invalidation)", c.noMajorCorrection12mPct + "%", "Q1-27 No >=10%: " + v87Round(100 - c.correction10PlusQ1Pct, 1) + "%", "var(--cyan)"],
               ["Prob-Weighted 12M EV Add", fmtV87SignedUsd(eo.expectedHedgeNetValueAddUsd), "Unhedged " + eo.expectedUnhedgedPct + "% -> Net " + eo.expectedHedgedNetOfCarryPct + "%", eo.expectedHedgeNetValueAddUsd >= 0 ? "var(--ok)" : "var(--warn)"],
-              ["Active Tripwires (Dec 16)", twM.activeWarningCount + " / " + twM.tripwires.length + " Active", "Fed WALCL: " + twM.fedTripwireState, "var(--amber)"],
+              ["Active Tripwires (Dec 16)", twM.totalActiveWarningCount + " / " + twM.allTripwires.length + " Active", "Fed WALCL: " + twM.fedTripwireState + " · BDC Gates ON", "var(--amber)"],
             ].forEach(function (k) {
               var bx = el("div", null, "kpi-box");
               var vn = el("div", k[1], "kpi-val");
@@ -4349,8 +4391,8 @@
             );
             var twCard = el("div", null, "v87-card");
             twCard.append(
-              el("h3", "Falsifiable Tripwires (Dec 16, 2026) & Luke Graham White 2026-2028 Cycle Roadmap", "v87-subhead"),
-              mkRespTbl("Falsifiable tripwires status", ["Tripwire", "Status", "Current Reading", "Portfolio Action"], twM.tripwires.map(function (tw) { return { cells: [tw.name, tw.status, tw.reading, tw.implication] }; })),
+              el("h3", "Falsifiable Tripwires (Dec 16, 2026 · Cycle + Burry BDC/Breadth) & 2026-2028 Roadmap", "v87-subhead"),
+              mkRespTbl("Falsifiable tripwires status", ["Tripwire", "Status", "Current Reading", "Portfolio Action"], twM.allTripwires.map(function (tw) { return { cells: [tw.name, tw.status, tw.reading, tw.implication] }; })),
               mkRespTbl("2026-2028 cycle roadmap", ["Window", "Assets", "Cycle / Macro Catalyst", "Hedge & Rotation Action"], twM.roadmap.map(function (rm) { return { cells: [rm.window, rm.asset, rm.event, rm.action] }; }))
             );
             wrapP.append(pCard, hCard, twCard);
