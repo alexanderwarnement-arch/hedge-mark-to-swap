@@ -1,38 +1,40 @@
 {
-  "asOfDate": "2026-12-18",
+  "asOfDate": "2026-12-21",
   "isLiveFeed": false,
   "snapshot": {
     "id": "latest",
-    "asOfDate": "2026-12-18",
-    "label": "Latest Daily Close (2026-12-18 · SPX 7,301.33 · VIX 17.39 · 10Y 4.98%)",
-    "asOf": "2026-12-18 daily close (auto-refreshed weekdays via Yahoo+FRED+Cboe, not live ticks)",
+    "asOfDate": "2026-12-21",
+    "label": "Latest Daily Close (2026-12-21 · SPX 7,349.16 · VIX 17.00 · 10Y 5.01%)",
+    "asOf": "2026-12-21 daily close (auto-refreshed weekdays via Yahoo+FRED+Cboe, not live ticks)",
     "isLiveFeed": false,
-    "spxClose": 7301.33,
-    "ndxClose": 27826.76,
-    "vixClose": 17.39,
-    "us10yYieldPct": 4.98,
-    "goldSpotUsd": 3675.1,
-    "hyOasBps": 371,
-    "igOasBps": 99,
-    "cdxIgBps": 55,
-    "cdxIgSource": "Proxy (55 bps) from FRED BAMLC0A0CM IG OAS (99 bps)",
+    "spxClose": 7349.16,
+    "ndxClose": 27897.92,
+    "vixClose": 17,
+    "us10yYieldPct": 5.01,
+    "goldSpotUsd": 3632.1,
+    "hyOasBps": 365,
+    "igOasBps": 97,
+    "cdxIgBps": 54,
+    "cdxIgSource": "Proxy (54 bps) from FRED BAMLC0A0CM IG OAS (97 bps)",
     "seriesDates": {
-      "spxClose": "2026-12-18",
-      "ndxClose": "2026-12-18",
-      "vixClose": "2026-12-18",
-      "us10yYieldPct": "2026-12-18",
-      "goldSpotUsd": "2026-12-18",
-      "hyOasBps": "2026-12-17",
-      "igOasBps": "2026-12-17",
-      "cdxIgBps": "2026-12-17"
+      "spxClose": "2026-12-21",
+      "ndxClose": "2026-12-21",
+      "vixClose": "2026-12-21",
+      "us10yYieldPct": "2026-12-21",
+      "goldSpotUsd": "2026-12-21",
+      "hyOasBps": "2026-12-18",
+      "igOasBps": "2026-12-18",
+      "cdxIgBps": "2026-12-18"
     }
   },
   "providersUsed": {
-    "vixClose": "Yahoo:^VIX",
-    "goldSpotUsd": "Yahoo:GC=F",
     "ndxClose": "Yahoo:^NDX",
+    "vixClose": "Yahoo:^VIX",
     "spxClose": "Yahoo:^GSPC",
-    "us10yYieldPct": "Yahoo:^TNX"
+    "us10yYieldPct": "Yahoo:^TNX",
+    "goldSpotUsd": "Yahoo:GC=F",
+    "igOasBps": "FRED:BAMLC0A0CM",
+    "hyOasBps": "FRED:BAMLH0A0HYM2"
   },
-  "hashFragment": "#spx=7301.33&vix=17.39&ig=55&hy=371"
+  "hashFragment": "#spx=7349.16&vix=17&ig=54&hy=365"
 }
