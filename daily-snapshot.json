@@ -4,37 +4,37 @@
   "snapshot": {
     "id": "latest",
     "asOfDate": "2026-12-22",
-    "label": "Latest Daily Close (2026-12-22 · SPX 7,349.16 · VIX 17.00 · 10Y 5.01%)",
+    "label": "Latest Daily Close (2026-12-22 · SPX 7,304.73 · VIX 17.53 · 10Y 5.02%)",
     "asOf": "2026-12-22 daily close (auto-refreshed weekdays via Yahoo+FRED+Cboe, not live ticks)",
     "isLiveFeed": false,
-    "spxClose": 7349.16,
-    "ndxClose": 27897.92,
-    "vixClose": 17,
-    "us10yYieldPct": 5.01,
-    "goldSpotUsd": 3639.4,
-    "hyOasBps": 365,
-    "igOasBps": 97,
+    "spxClose": 7304.73,
+    "ndxClose": 27444.58,
+    "vixClose": 17.53,
+    "us10yYieldPct": 5.02,
+    "goldSpotUsd": 3613.6,
+    "hyOasBps": 357,
+    "igOasBps": 96,
     "cdxIgBps": 54,
-    "cdxIgSource": "Proxy (54 bps) from FRED BAMLC0A0CM IG OAS (97 bps)",
+    "cdxIgSource": "Proxy (54 bps) from FRED BAMLC0A0CM IG OAS (96 bps)",
     "seriesDates": {
-      "spxClose": "2026-12-21",
-      "ndxClose": "2026-12-21",
-      "vixClose": "2026-12-21",
-      "us10yYieldPct": "2026-12-21",
+      "spxClose": "2026-12-22",
+      "ndxClose": "2026-12-22",
+      "vixClose": "2026-12-22",
+      "us10yYieldPct": "2026-12-22",
       "goldSpotUsd": "2026-12-22",
-      "hyOasBps": "2026-12-18",
-      "igOasBps": "2026-12-18",
-      "cdxIgBps": "2026-12-18"
+      "hyOasBps": "2026-12-21",
+      "igOasBps": "2026-12-21",
+      "cdxIgBps": "2026-12-21"
     }
   },
   "providersUsed": {
-    "us10yYieldPct": "Yahoo:^TNX",
-    "goldSpotUsd": "Yahoo:GC=F",
     "ndxClose": "Yahoo:^NDX",
-    "vixClose": "Yahoo:^VIX",
+    "goldSpotUsd": "Yahoo:GC=F",
     "spxClose": "Yahoo:^GSPC",
+    "vixClose": "Yahoo:^VIX",
+    "us10yYieldPct": "Yahoo:^TNX",
     "hyOasBps": "FRED:BAMLH0A0HYM2",
     "igOasBps": "FRED:BAMLC0A0CM"
   },
-  "hashFragment": "#spx=7349.16&vix=17&ig=54&hy=365"
+  "hashFragment": "#spx=7304.73&vix=17.53&ig=54&hy=357"
 }
