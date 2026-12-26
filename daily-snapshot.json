@@ -28,11 +28,11 @@
     }
   },
   "providersUsed": {
-    "goldSpotUsd": "Yahoo:GC=F",
-    "ndxClose": "Yahoo:^NDX",
-    "us10yYieldPct": "Yahoo:^TNX",
-    "vixClose": "Yahoo:^VIX",
     "spxClose": "Yahoo:^GSPC",
+    "vixClose": "Yahoo:^VIX",
+    "us10yYieldPct": "Yahoo:^TNX",
+    "ndxClose": "Yahoo:^NDX",
+    "goldSpotUsd": "Yahoo:GC=F",
     "igOasBps": "FRED:BAMLC0A0CM",
     "hyOasBps": "FRED:BAMLH0A0HYM2"
   },
