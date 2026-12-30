@@ -4,14 +4,14 @@
   "snapshot": {
     "id": "latest",
     "asOfDate": "2026-12-30",
-    "label": "Latest Daily Close (2026-12-30 · SPX 7,345.83 · VIX 16.47 · 10Y 5.06%)",
+    "label": "Latest Daily Close (2026-12-30 · SPX 7,321.16 · VIX 17.35 · 10Y 5.06%)",
     "asOf": "2026-12-30 daily close (auto-refreshed weekdays via Yahoo+FRED+Cboe, not live ticks)",
     "isLiveFeed": false,
-    "spxClose": 7345.83,
-    "ndxClose": 27607.18,
-    "vixClose": 16.47,
+    "spxClose": 7321.16,
+    "ndxClose": 27505.41,
+    "vixClose": 17.35,
     "us10yYieldPct": 5.06,
-    "goldSpotUsd": 3529.5,
+    "goldSpotUsd": 3532.4,
     "hyOasBps": 351,
     "igOasBps": 96,
     "cdxIgBps": 54,
@@ -28,13 +28,13 @@
     }
   },
   "providersUsed": {
+    "goldSpotUsd": "Yahoo:GC=F",
+    "spxClose": "Yahoo:^GSPC",
+    "ndxClose": "Yahoo:^NDX",
     "us10yYieldPct": "Yahoo:^TNX",
     "vixClose": "Yahoo:^VIX",
-    "ndxClose": "Yahoo:^NDX",
-    "spxClose": "Yahoo:^GSPC",
-    "goldSpotUsd": "Yahoo:GC=F",
-    "hyOasBps": "FRED:BAMLH0A0HYM2",
-    "igOasBps": "FRED:BAMLC0A0CM"
+    "igOasBps": "FRED:BAMLC0A0CM",
+    "hyOasBps": "FRED:BAMLH0A0HYM2"
   },
-  "hashFragment": "#spx=7345.83&vix=16.47&ig=54&hy=351"
+  "hashFragment": "#spx=7321.16&vix=17.35&ig=54&hy=351"
 }
