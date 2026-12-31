@@ -11,9 +11,9 @@
       "slug": "fed-decision-in-january-20260729233815502",
       "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 88.5,
+      "yesProbPct": 90.5,
       "oneWeekShiftPct": 1,
-      "volumeUsd": 8920934,
+      "volumeUsd": 9531617,
       "endDate": "2027-01-28"
     },
     {
@@ -22,9 +22,9 @@
       "slug": "fed-decision-in-january-20260729233815502",
       "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 11.5,
-      "oneWeekShiftPct": 1,
-      "volumeUsd": 7055504,
+      "yesProbPct": 8.5,
+      "oneWeekShiftPct": -3,
+      "volumeUsd": 7210203,
       "endDate": "2027-01-28"
     },
     {
@@ -33,9 +33,9 @@
       "slug": "how-many-fed-rate-cuts-in-2027",
       "question": "Will no Fed rate cuts happen in 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 42.5,
-      "oneWeekShiftPct": -10,
-      "volumeUsd": 174553,
+      "yesProbPct": 39.5,
+      "oneWeekShiftPct": -7.5,
+      "volumeUsd": 177505,
       "endDate": "2028-01-01"
     },
     {
@@ -44,8 +44,8 @@
       "slug": "us-recession-by-end-of-2027-20260807185409760",
       "question": "US recession by end of 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 29,
-      "oneWeekShiftPct": -1.5,
+      "yesProbPct": 29.5,
+      "oneWeekShiftPct": -1,
       "volumeUsd": 78526,
       "endDate": "2027-12-31"
     },
@@ -55,9 +55,9 @@
       "slug": "sp-500-bear-market-by",
       "question": "Will the S&P 500 close in a bear market by March 31, 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 18,
+      "yesProbPct": 24.5,
       "oneWeekShiftPct": 0.5,
-      "volumeUsd": 28443,
+      "volumeUsd": 31030,
       "endDate": "2027-04-01"
     },
     {
@@ -66,7 +66,7 @@
       "slug": "sp-500-bear-market-by",
       "question": "Will the S&P 500 close in a bear market by June 30, 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 40.5,
+      "yesProbPct": 40,
       "oneWeekShiftPct": 2.5,
       "volumeUsd": 4095,
       "endDate": "2027-07-01"
