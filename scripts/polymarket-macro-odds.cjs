@@ -92,8 +92,15 @@ function extractActiveMarketsFromGamma(payload, bucketLabel, nowDate) {
       // Skip near-resolved trivial contracts (< 1% or > 99%) unless no others exist
       const vol = Number(mk.volumeNum);
       const safeVol = Number.isFinite(vol) && vol >= 0 ? Math.round(vol) : 0;
-      const shiftRaw = Number(mk.oneWeekPriceChange);
-      const shiftPct = Number.isFinite(shiftRaw) && Math.abs(shiftRaw) <= 1 ? roundTo(shiftRaw * 100, 1) : null;
+      const hasShift =
+        mk.oneWeekPriceChange !== null &&
+        mk.oneWeekPriceChange !== undefined &&
+        String(mk.oneWeekPriceChange).trim() !== "";
+      const shiftRaw = hasShift ? Number(mk.oneWeekPriceChange) : NaN;
+      const shiftPct =
+        hasShift && Number.isFinite(shiftRaw) && Math.abs(shiftRaw) <= 1
+          ? roundTo(shiftRaw * 100, 1)
+          : null;
 
       const q = sanitizeOddsStr(mk.question || evTitle, 140);
       if (!q || seen[q]) continue;
@@ -117,8 +124,56 @@ function extractActiveMarketsFromGamma(payload, bucketLabel, nowDate) {
   return out;
 }
 
+function sanitizeMarketEntry(mk) {
+  if (!mk || typeof mk !== "object") return null;
+  const question = sanitizeOddsStr(mk.question || mk.eventTitle || "", 140);
+  if (!question) return null;
+
+  const yesRaw = Number(mk.yesProbPct);
+  if (!Number.isFinite(yesRaw) || yesRaw < 0 || yesRaw > 100) return null;
+
+  const hasShift =
+    mk.oneWeekShiftPct !== null &&
+    mk.oneWeekShiftPct !== undefined &&
+    String(mk.oneWeekShiftPct).trim() !== "";
+  const shiftRaw = hasShift ? Number(mk.oneWeekShiftPct) : NaN;
+  const oneWeekShiftPct =
+    hasShift && Number.isFinite(shiftRaw) && Math.abs(shiftRaw) <= 100 ? roundTo(shiftRaw, 1) : null;
+
+  const volRaw = Number(mk.volumeUsd);
+  const volumeUsd = Number.isFinite(volRaw) && volRaw >= 0 ? Math.round(volRaw) : 0;
+
+  const rawEnd = typeof mk.endDate === "string" ? mk.endDate.trim() : "";
+  let endDate = "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(rawEnd)) {
+    endDate = rawEnd;
+  } else if (rawEnd) {
+    const endMs = Date.parse(rawEnd);
+    if (Number.isFinite(endMs)) {
+      endDate = new Date(endMs).toISOString().slice(0, 10);
+    }
+  }
+
+  return {
+    bucket: sanitizeOddsStr(mk.bucket || "Macro", 40) || "Macro",
+    eventTitle: mk.eventTitle != null ? sanitizeOddsStr(mk.eventTitle, 120) : "",
+    slug: mk.slug != null ? sanitizeOddsStr(mk.slug, 120) : "",
+    question,
+    outcomeLabel:
+      mk.outcomeLabel != null && String(mk.outcomeLabel).trim() !== ""
+        ? sanitizeOddsStr(mk.outcomeLabel, 24) || "Yes"
+        : "Yes",
+    yesProbPct: roundTo(yesRaw, 1),
+    oneWeekShiftPct,
+    volumeUsd,
+    endDate,
+  };
+}
+
 function buildMacroOddsSnapshot(markets, asOfDateIso, errors) {
-  const list = Array.isArray(markets) ? markets.slice(0, 8) : [];
+  const list = Array.isArray(markets)
+    ? markets.map(sanitizeMarketEntry).filter(Boolean).slice(0, 8)
+    : [];
   const iso =
     typeof asOfDateIso === "string" && /^\d{4}-\d{2}-\d{2}$/.test(asOfDateIso.trim())
       ? asOfDateIso.trim()
@@ -208,7 +263,10 @@ function injectMacroOddsIntoHtml(htmlText, snapshotObj) {
     snapshotObj && snapshotObj.asOfDate,
     snapshotObj && snapshotObj.errors,
   );
-  const payloadJson = JSON.stringify(safeSnap, null, 2);
+  const payloadJson = JSON.stringify(safeSnap, null, 2)
+    .replace(/</g, "\\u003c")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
   const nextBlock = MACRO_ODDS_START + "\n" + payloadJson + "\n          " + MACRO_ODDS_END;
   const existing = htmlText.slice(sIdx, eIdx + MACRO_ODDS_END.length);
   if (existing === nextBlock) {
@@ -248,20 +306,9 @@ function createMacroOddsRouteHandler(opts) {
   const ttlMs = Math.max(60000, Number((opts && opts.cacheTtlMs) || 15 * 60 * 1000));
   let cached = null;
   let cachedAt = 0;
-  return async function getMacroOddsPayload() {
-    const nowMs = Date.now();
-    if (cached && nowMs - cachedAt < ttlMs) {
-      return Object.assign({ cached: true }, cached);
-    }
-    const res = await fetchLivePolymarketMacroOdds(opts);
-    if (res.ok) {
-      cached = res;
-      cachedAt = nowMs;
-      return Object.assign({ cached: false }, res);
-    }
-    if (cached) {
-      return Object.assign({ cached: true, stale: true }, cached);
-    }
+  let inFlight = null;
+
+  function buildFailClosedPayload(errs) {
     return {
       ok: false,
       available: false,
@@ -272,8 +319,42 @@ function createMacroOddsRouteHandler(opts) {
       framing: "Market-implied prices from open prediction markets — not forecasts or investment advice.",
       markets: [],
       reason: "Polymarket macro odds currently unavailable (fail-closed).",
-      errors: res.errors || [],
+      errors: Array.isArray(errs) ? errs.slice(0, 6).map((e) => sanitizeOddsStr(e, 120)) : [],
     };
+  }
+
+  return async function getMacroOddsPayload() {
+    const nowMs = Date.now();
+    if (cached && nowMs - cachedAt < ttlMs) {
+      return Object.assign({ cached: true }, cached);
+    }
+    if (inFlight) {
+      return inFlight;
+    }
+    inFlight = (async () => {
+      try {
+        const res = await fetchLivePolymarketMacroOdds(opts);
+        if (res && res.ok) {
+          cached = res;
+          cachedAt = Date.now();
+          return Object.assign({ cached: false }, res);
+        }
+        if (cached) {
+          return Object.assign({ cached: true, stale: true }, cached);
+        }
+        return buildFailClosedPayload(res && res.errors);
+      } catch (err) {
+        if (cached) {
+          return Object.assign({ cached: true, stale: true }, cached);
+        }
+        return buildFailClosedPayload([
+          err && err.message ? err.message : String(err || "fetch failed"),
+        ]);
+      } finally {
+        inFlight = null;
+      }
+    })();
+    return inFlight;
   };
 }
 
