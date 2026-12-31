@@ -2,9 +2,9 @@ name: Daily Market Close Snapshot Refresh
 
 on:
   schedule:
-    # 5:30 PM EST / 6:30 PM EDT Mon-Fri — captures T+0 US equity, VIX, 10Y & gold closes
+    # 5:30 PM EST / 6:30 PM EDT Mon-Fri — captures T+0 US equity, VIX, 10Y & gold closes + Polymarket macro odds
     - cron: "30 22 * * 1-5"
-    # 8:30 AM EST / 9:30 AM EDT Mon-Fri — captures morning FRED HY & IG OAS credit release
+    # 8:30 AM EST / 9:30 AM EDT Mon-Fri — captures morning FRED HY & IG OAS credit release + Polymarket macro odds
     - cron: "30 13 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -40,9 +40,13 @@ jobs:
         run: |
           node scripts/update-daily-snapshot.cjs --write-html index.html --json-out daily-snapshot.json $FORCE_FLAG
 
+      - name: Fetch zero-key Polymarket macro odds (fail-closed, non-blocking)
+        run: |
+          node scripts/polymarket-macro-odds.cjs --write-html index.html --json-out macro-odds-snapshot.json || echo "Polymarket macro odds unavailable — keeping prior snapshot"
+
       - name: Commit & push only if market snapshot changed
         run: |
-          if [ -z "$(git status --porcelain index.html daily-snapshot.json)" ]; then
+          if [ -z "$(git status --porcelain index.html daily-snapshot.json macro-odds-snapshot.json)" ]; then
             echo "No market snapshot change (holiday/weekend or already current) — skipping commit."
             exit 0
           fi
@@ -50,5 +54,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html daily-snapshot.json
-          git commit -m "chore(market-data): daily close snapshot ${AS_OF}"
+          if [ -f macro-odds-snapshot.json ]; then git add macro-odds-snapshot.json; fi
+          git commit -m "chore(market-data): daily close and macro odds snapshot ${AS_OF}"
           git push
