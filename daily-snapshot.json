@@ -11,7 +11,7 @@
     "ndxClose": 27555.18,
     "vixClose": 16.82,
     "us10yYieldPct": 5.06,
-    "goldSpotUsd": 3580.3,
+    "goldSpotUsd": 3587.8,
     "hyOasBps": 351,
     "igOasBps": 96,
     "cdxIgBps": 54,
@@ -28,13 +28,13 @@
     }
   },
   "providersUsed": {
-    "us10yYieldPct": "Yahoo:^TNX",
-    "spxClose": "Yahoo:^GSPC",
-    "vixClose": "Yahoo:^VIX",
     "goldSpotUsd": "Yahoo:GC=F",
+    "vixClose": "Yahoo:^VIX",
     "ndxClose": "Yahoo:^NDX",
-    "igOasBps": "FRED:BAMLC0A0CM",
-    "hyOasBps": "FRED:BAMLH0A0HYM2"
+    "spxClose": "Yahoo:^GSPC",
+    "us10yYieldPct": "Yahoo:^TNX",
+    "hyOasBps": "FRED:BAMLH0A0HYM2",
+    "igOasBps": "FRED:BAMLC0A0CM"
   },
   "hashFragment": "#spx=7331.44&vix=16.82&ig=54&hy=351"
 }

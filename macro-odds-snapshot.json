@@ -13,7 +13,7 @@
       "outcomeLabel": "Yes",
       "yesProbPct": 88.5,
       "oneWeekShiftPct": 1,
-      "volumeUsd": 8919255,
+      "volumeUsd": 8920934,
       "endDate": "2027-01-28"
     },
     {
@@ -33,9 +33,9 @@
       "slug": "how-many-fed-rate-cuts-in-2027",
       "question": "Will no Fed rate cuts happen in 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 43.5,
-      "oneWeekShiftPct": -9,
-      "volumeUsd": 171514,
+      "yesProbPct": 42.5,
+      "oneWeekShiftPct": -10,
+      "volumeUsd": 174553,
       "endDate": "2028-01-01"
     },
     {
