@@ -1,0 +1,215 @@
+{
+  "available": true,
+  "isForecast": false,
+  "asOfDate": "2026-12-31",
+  "source": "Federal Reserve FRED CSV + Yahoo Finance v8 Public Charts (zero-key, baked at build time)",
+  "framing": "Primary macro/credit telemetry and market prices paired with dated institutional benchmarks — examples for learning, not forecasts or investment advice.",
+  "fredCount": 9,
+  "proxyCount": 10,
+  "fred": {
+    "cccOasBps": {
+      "id": "BAMLH0A3HYC",
+      "label": "US CCC & Lower HY OAS (bps)",
+      "date": "2026-12-30",
+      "value": 1344,
+      "prevValue": 1335,
+      "prevDate": "2026-12-29"
+    },
+    "hyOasBps": {
+      "id": "BAMLH0A0HYM2",
+      "label": "US High-Yield OAS (bps)",
+      "date": "2026-12-30",
+      "value": 356,
+      "prevValue": 351,
+      "prevDate": "2026-12-29"
+    },
+    "igOasBps": {
+      "id": "BAMLC0A0CM",
+      "label": "US Investment-Grade OAS (bps)",
+      "date": "2026-12-30",
+      "value": 96,
+      "prevValue": 96,
+      "prevDate": "2026-12-29"
+    },
+    "bankNbfiLoansB": {
+      "id": "LNFACBW027SBOG",
+      "label": "Fed H.8 Bank Loans to NBFIs ($B)",
+      "date": "2026-12-23",
+      "value": 2139.1,
+      "prevValue": 2139,
+      "prevDate": "2026-12-16",
+      "yoyPct": 17.1
+    },
+    "sloosTighteningPct": {
+      "id": "DRTSCILM",
+      "label": "Fed SLOOS C&I Net Tightening (%)",
+      "date": "2026-10-01",
+      "value": 1.7,
+      "prevValue": 0,
+      "prevDate": "2026-07-01"
+    },
+    "stlFsi": {
+      "id": "STLFSI4",
+      "label": "St. Louis Fed Financial Stress Index",
+      "date": "2026-12-25",
+      "value": -0.72,
+      "prevValue": -0.24,
+      "prevDate": "2026-12-18"
+    },
+    "chicagoNfci": {
+      "id": "NFCI",
+      "label": "Chicago Fed Financial Conditions Index",
+      "date": "2026-12-25",
+      "value": -0.46,
+      "prevValue": -0.44,
+      "prevDate": "2026-12-18"
+    },
+    "unemploymentPct": {
+      "id": "UNRATE",
+      "label": "BLS US Unemployment Rate (%)",
+      "date": "2026-11-01",
+      "value": 4,
+      "prevValue": 4.1,
+      "prevDate": "2026-10-01"
+    },
+    "fedWalclT": {
+      "id": "WALCL",
+      "label": "Fed H.4.1 Total Assets ($T)",
+      "date": "2026-12-30",
+      "value": 6.75,
+      "prevValue": 6.76,
+      "prevDate": "2026-12-23",
+      "wowDeltaB": -7.4
+    }
+  },
+  "proxies": {
+    "BIZD": {
+      "symbol": "BIZD",
+      "group": "bdc",
+      "label": "VanEck BDC Income ETF",
+      "asOfDate": "2026-12-31",
+      "close": 11.71,
+      "high52w": 14.6,
+      "drawdownFrom52wPct": -19.8,
+      "ret20dPct": -4.8,
+      "sessions": 251
+    },
+    "ARCC": {
+      "symbol": "ARCC",
+      "group": "bdc",
+      "label": "Ares Capital (Flagship Public BDC)",
+      "asOfDate": "2026-12-31",
+      "close": 17.98,
+      "high52w": 20.99,
+      "drawdownFrom52wPct": -14.3,
+      "ret20dPct": -5.6,
+      "sessions": 251
+    },
+    "OBDC": {
+      "symbol": "OBDC",
+      "group": "bdc",
+      "label": "Blue Owl Capital Corp (Public BDC)",
+      "asOfDate": "2026-12-31",
+      "close": 10.28,
+      "high52w": 12.73,
+      "drawdownFrom52wPct": -19.2,
+      "ret20dPct": -5.6,
+      "sessions": 251
+    },
+    "OWL": {
+      "symbol": "OWL",
+      "group": "bdc",
+      "label": "Blue Owl Capital (Private Credit Manager)",
+      "asOfDate": "2026-12-31",
+      "close": 9.14,
+      "high52w": 16.04,
+      "drawdownFrom52wPct": -43,
+      "ret20dPct": -5.2,
+      "sessions": 251
+    },
+    "BKLN": {
+      "symbol": "BKLN",
+      "group": "credit",
+      "label": "Invesco Senior Loan ETF",
+      "asOfDate": "2026-12-31",
+      "close": 20.42,
+      "high52w": 21.06,
+      "drawdownFrom52wPct": -3,
+      "ret20dPct": -0.4,
+      "sessions": 251
+    },
+    "CRWV": {
+      "symbol": "CRWV",
+      "group": "ai_capex",
+      "label": "CoreWeave (GPU-SPV Neocloud)",
+      "asOfDate": "2026-12-31",
+      "close": 51.57,
+      "high52w": 137.98,
+      "drawdownFrom52wPct": -62.6,
+      "ret20dPct": -1,
+      "sessions": 251
+    },
+    "ORCL": {
+      "symbol": "ORCL",
+      "group": "ai_capex",
+      "label": "Oracle (High-CapEx Cloud Hyperscaler)",
+      "asOfDate": "2026-12-31",
+      "close": 111.04,
+      "high52w": 248.15,
+      "drawdownFrom52wPct": -55.3,
+      "ret20dPct": 3.6,
+      "sessions": 251
+    },
+    "NVDA": {
+      "symbol": "NVDA",
+      "group": "ai_capex",
+      "label": "Nvidia (AI Silicon & Vendor-Backstop Hub)",
+      "asOfDate": "2026-12-31",
+      "close": 134.85,
+      "high52w": 239.24,
+      "drawdownFrom52wPct": -43.6,
+      "ret20dPct": -11.1,
+      "sessions": 251
+    },
+    "SPY": {
+      "symbol": "SPY",
+      "group": "breadth",
+      "label": "S&P 500 Cap-Weighted ETF",
+      "asOfDate": "2026-12-31",
+      "close": 723.41,
+      "high52w": 779.09,
+      "drawdownFrom52wPct": -7.1,
+      "ret20dPct": -2.1,
+      "sessions": 251
+    },
+    "RSP": {
+      "symbol": "RSP",
+      "group": "breadth",
+      "label": "S&P 500 Equal-Weight ETF",
+      "asOfDate": "2026-12-31",
+      "close": 213.32,
+      "high52w": 223.33,
+      "drawdownFrom52wPct": -4.5,
+      "ret20dPct": -2.9,
+      "sessions": 251
+    }
+  },
+  "benchmarks": {
+    "fitchPrivateCreditDefaultPct": 5.8,
+    "fitchPrivateCreditPeakPct": 6.3,
+    "fitchDefaultAsOf": "Nov 2026 (Q3-26 peak 6.3%)",
+    "fitchPikSharePct": 44,
+    "fitchExtensionSharePct": 40,
+    "fitchLiquidationSharePct": 0.5,
+    "fitchSmallBorrowerDefaultPct": 9,
+    "hyperscalerCapexToOcfRange": "90%-100%+",
+    "hyperscalerDebtShare2024Pct": 9,
+    "hyperscalerDebtShare2026Pct": 32,
+    "hyperscalerBenchmarkSource": "S&P Global Ratings / PIMCO (2026)",
+    "privateCreditGlobalSizeRangeT": "$1.5T-$2.5T",
+    "privateCreditFundLeverageRange": "0.2x-0.8x (<=1.5x portfolio)",
+    "gfc2008BankLeverageRange": "30x-40x overnight wholesale",
+    "structuralSource": "IMF GFSR / BIS NBFI & AI Financing / Federal Reserve FSR (2026)"
+  },
+  "errors": []
+}

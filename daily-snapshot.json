@@ -33,8 +33,8 @@
     "spxClose": "Yahoo:^GSPC",
     "us10yYieldPct": "Yahoo:^TNX",
     "goldSpotUsd": "Yahoo:GC=F",
-    "hyOasBps": "FRED:BAMLH0A0HYM2",
-    "igOasBps": "FRED:BAMLC0A0CM"
+    "igOasBps": "FRED:BAMLC0A0CM",
+    "hyOasBps": "FRED:BAMLH0A0HYM2"
   },
   "hashFragment": "#spx=7265.61&vix=17.69&ig=54&hy=356"
 }
