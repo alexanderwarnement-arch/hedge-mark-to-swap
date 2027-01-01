@@ -1,7 +1,7 @@
 {
   "available": true,
   "isForecast": false,
-  "asOfDate": "2026-12-31",
+  "asOfDate": "2027-01-01",
   "source": "Polymarket Gamma Public Search (zero-key)",
   "framing": "Market-implied prices from open prediction markets — not forecasts or investment advice.",
   "markets": [
@@ -13,7 +13,7 @@
       "outcomeLabel": "Yes",
       "yesProbPct": 90.5,
       "oneWeekShiftPct": 1,
-      "volumeUsd": 9531617,
+      "volumeUsd": 9675513,
       "endDate": "2027-01-28"
     },
     {
@@ -24,7 +24,7 @@
       "outcomeLabel": "Yes",
       "yesProbPct": 8.5,
       "oneWeekShiftPct": -3,
-      "volumeUsd": 7210203,
+      "volumeUsd": 7223687,
       "endDate": "2027-01-28"
     },
     {
@@ -34,8 +34,8 @@
       "question": "Will no Fed rate cuts happen in 2027?",
       "outcomeLabel": "Yes",
       "yesProbPct": 39.5,
-      "oneWeekShiftPct": -7.5,
-      "volumeUsd": 177505,
+      "oneWeekShiftPct": -8,
+      "volumeUsd": 177631,
       "endDate": "2028-01-01"
     },
     {
@@ -55,9 +55,9 @@
       "slug": "sp-500-bear-market-by",
       "question": "Will the S&P 500 close in a bear market by March 31, 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 24.5,
+      "yesProbPct": 25,
       "oneWeekShiftPct": 0.5,
-      "volumeUsd": 31030,
+      "volumeUsd": 31229,
       "endDate": "2027-04-01"
     },
     {
@@ -66,8 +66,8 @@
       "slug": "sp-500-bear-market-by",
       "question": "Will the S&P 500 close in a bear market by June 30, 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 40,
-      "oneWeekShiftPct": 2.5,
+      "yesProbPct": 40.5,
+      "oneWeekShiftPct": 3,
       "volumeUsd": 4095,
       "endDate": "2027-07-01"
     }
