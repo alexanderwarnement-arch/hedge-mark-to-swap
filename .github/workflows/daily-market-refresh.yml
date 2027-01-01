@@ -2,9 +2,9 @@ name: Daily Market Close Snapshot Refresh
 
 on:
   schedule:
-    # 5:30 PM EST / 6:30 PM EDT Mon-Fri — captures T+0 US equity, VIX, 10Y & gold closes + Polymarket macro odds
+    # 5:30 PM EST / 6:30 PM EDT Mon-Fri — captures T+0 US equity, VIX, 10Y, gold, AI-Credit Watch & Polymarket odds
     - cron: "30 22 * * 1-5"
-    # 8:30 AM EST / 9:30 AM EDT Mon-Fri — captures morning FRED HY & IG OAS credit release + Polymarket macro odds
+    # 8:30 AM EST / 9:30 AM EDT Mon-Fri — captures morning FRED HY/IG/CCC/NBFI credit release & macro odds
     - cron: "30 13 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -40,13 +40,17 @@ jobs:
         run: |
           node scripts/update-daily-snapshot.cjs --write-html index.html --json-out daily-snapshot.json $FORCE_FLAG
 
+      - name: Fetch zero-key AI CapEx & Private Credit Watch (fail-closed, non-blocking)
+        run: |
+          node scripts/ai-credit-watch-feed.cjs --write-html index.html --json-out ai-credit-watch-snapshot.json || echo "AI-Credit Watch unavailable — keeping prior snapshot"
+
       - name: Fetch zero-key Polymarket macro odds (fail-closed, non-blocking)
         run: |
           node scripts/polymarket-macro-odds.cjs --write-html index.html --json-out macro-odds-snapshot.json || echo "Polymarket macro odds unavailable — keeping prior snapshot"
 
       - name: Commit & push only if market snapshot changed
         run: |
-          if [ -z "$(git status --porcelain index.html daily-snapshot.json macro-odds-snapshot.json)" ]; then
+          if [ -z "$(git status --porcelain index.html daily-snapshot.json ai-credit-watch-snapshot.json macro-odds-snapshot.json)" ]; then
             echo "No market snapshot change (holiday/weekend or already current) — skipping commit."
             exit 0
           fi
@@ -54,6 +58,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html daily-snapshot.json
+          if [ -f ai-credit-watch-snapshot.json ]; then git add ai-credit-watch-snapshot.json; fi
           if [ -f macro-odds-snapshot.json ]; then git add macro-odds-snapshot.json; fi
-          git commit -m "chore(market-data): daily close and macro odds snapshot ${AS_OF}"
+          git commit -m "chore(market-data): daily close, AI-credit watch & macro odds ${AS_OF}"
           git push
