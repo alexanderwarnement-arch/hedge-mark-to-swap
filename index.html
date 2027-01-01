@@ -102,6 +102,11 @@
         border-color: #0369a1;
         color: #075985;
       }
+      html[data-theme="light"] .badge.bad {
+        background: rgba(185, 28, 28, 0.1);
+        border-color: #b91c1c;
+        color: #991b1b;
+      }
       html[data-theme="light"] .amber-btn {
         background: #9a3412;
         border-color: #7c2d12;
@@ -302,6 +307,25 @@
         border-color: var(--cyan);
         background: rgba(56, 189, 248, 0.13);
         color: var(--cyan);
+      }
+      .badge.bad {
+        border-color: var(--bad);
+        background: rgba(255, 61, 87, 0.14);
+        color: #ff8a9b;
+      }
+      .v94-do-dont {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .v94-list {
+        margin: 6px 0 0 18px;
+        padding: 0;
+        display: grid;
+        gap: 5px;
+        color: var(--fg);
+        font-size: calc(12.2px * var(--ui-scale));
+        line-height: 1.45;
       }
       .main-stage {
         display: grid;
@@ -587,6 +611,9 @@
           font-size: 16px;
         }
         .app-shell:not([data-view="pc"]) .v87-kpi-grid {
+          grid-template-columns: 1fr;
+        }
+        .app-shell:not([data-view="pc"]) .v94-do-dont {
           grid-template-columns: 1fr;
         }
         .app-shell:not([data-view="pc"]) .mobile-pill-scroll {
@@ -2145,7 +2172,7 @@
 {
   "available": true,
   "isForecast": false,
-  "asOfDate": "2027-01-01",
+  "asOfDate": "2026-12-31",
   "source": "Polymarket Gamma Public Search (zero-key)",
   "framing": "Market-implied prices from open prediction markets — not forecasts or investment advice.",
   "markets": [
@@ -2155,9 +2182,9 @@
       "slug": "fed-decision-in-january-20260729233815502",
       "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 90.5,
+      "yesProbPct": 88.5,
       "oneWeekShiftPct": 1,
-      "volumeUsd": 9675513,
+      "volumeUsd": 8919255,
       "endDate": "2027-01-28"
     },
     {
@@ -2166,9 +2193,9 @@
       "slug": "fed-decision-in-january-20260729233815502",
       "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 8.5,
-      "oneWeekShiftPct": -3,
-      "volumeUsd": 7223687,
+      "yesProbPct": 11.5,
+      "oneWeekShiftPct": 1,
+      "volumeUsd": 7055504,
       "endDate": "2027-01-28"
     },
     {
@@ -2177,9 +2204,9 @@
       "slug": "how-many-fed-rate-cuts-in-2027",
       "question": "Will no Fed rate cuts happen in 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 39.5,
-      "oneWeekShiftPct": -8,
-      "volumeUsd": 177631,
+      "yesProbPct": 43.5,
+      "oneWeekShiftPct": -9,
+      "volumeUsd": 171514,
       "endDate": "2028-01-01"
     },
     {
@@ -2188,8 +2215,8 @@
       "slug": "us-recession-by-end-of-2027-20260807185409760",
       "question": "US recession by end of 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 29.5,
-      "oneWeekShiftPct": -1,
+      "yesProbPct": 29,
+      "oneWeekShiftPct": -1.5,
       "volumeUsd": 78526,
       "endDate": "2027-12-31"
     },
@@ -2199,9 +2226,9 @@
       "slug": "sp-500-bear-market-by",
       "question": "Will the S&P 500 close in a bear market by March 31, 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 25,
+      "yesProbPct": 18,
       "oneWeekShiftPct": 0.5,
-      "volumeUsd": 31229,
+      "volumeUsd": 28436,
       "endDate": "2027-04-01"
     },
     {
@@ -2211,7 +2238,7 @@
       "question": "Will the S&P 500 close in a bear market by June 30, 2027?",
       "outcomeLabel": "Yes",
       "yesProbPct": 40.5,
-      "oneWeekShiftPct": 3,
+      "oneWeekShiftPct": 2.5,
       "volumeUsd": 4095,
       "endDate": "2027-07-01"
     }
@@ -2219,6 +2246,225 @@
   "errors": []
 }
           /* MACRO_ODDS_END */;
+
+        var AI_CREDIT_WATCH_SNAPSHOT =
+          /* AI_CREDIT_WATCH_START */
+{
+  "available": true,
+  "isForecast": false,
+  "asOfDate": "2026-12-31",
+  "source": "Federal Reserve FRED CSV + Yahoo Finance v8 Public Charts (zero-key, baked at build time)",
+  "framing": "Primary macro/credit telemetry and market prices paired with dated institutional benchmarks — examples for learning, not forecasts or investment advice.",
+  "fredCount": 9,
+  "proxyCount": 10,
+  "fred": {
+    "cccOasBps": {
+      "id": "BAMLH0A3HYC",
+      "label": "US CCC & Lower HY OAS (bps)",
+      "date": "2026-12-30",
+      "value": 1344,
+      "prevValue": 1335,
+      "prevDate": "2026-12-29"
+    },
+    "hyOasBps": {
+      "id": "BAMLH0A0HYM2",
+      "label": "US High-Yield OAS (bps)",
+      "date": "2026-12-30",
+      "value": 356,
+      "prevValue": 351,
+      "prevDate": "2026-12-29"
+    },
+    "igOasBps": {
+      "id": "BAMLC0A0CM",
+      "label": "US Investment-Grade OAS (bps)",
+      "date": "2026-12-30",
+      "value": 96,
+      "prevValue": 96,
+      "prevDate": "2026-12-29"
+    },
+    "bankNbfiLoansB": {
+      "id": "LNFACBW027SBOG",
+      "label": "Fed H.8 Bank Loans to NBFIs ($B)",
+      "date": "2026-12-23",
+      "value": 2139.1,
+      "prevValue": 2139,
+      "prevDate": "2026-12-16",
+      "yoyPct": 17.1
+    },
+    "sloosTighteningPct": {
+      "id": "DRTSCILM",
+      "label": "Fed SLOOS C&I Net Tightening (%)",
+      "date": "2026-10-01",
+      "value": 1.7,
+      "prevValue": 0,
+      "prevDate": "2026-07-01"
+    },
+    "stlFsi": {
+      "id": "STLFSI4",
+      "label": "St. Louis Fed Financial Stress Index",
+      "date": "2026-12-25",
+      "value": -0.72,
+      "prevValue": -0.24,
+      "prevDate": "2026-12-18"
+    },
+    "chicagoNfci": {
+      "id": "NFCI",
+      "label": "Chicago Fed Financial Conditions Index",
+      "date": "2026-12-25",
+      "value": -0.46,
+      "prevValue": -0.44,
+      "prevDate": "2026-12-18"
+    },
+    "unemploymentPct": {
+      "id": "UNRATE",
+      "label": "BLS US Unemployment Rate (%)",
+      "date": "2026-11-01",
+      "value": 4,
+      "prevValue": 4.1,
+      "prevDate": "2026-10-01"
+    },
+    "fedWalclT": {
+      "id": "WALCL",
+      "label": "Fed H.4.1 Total Assets ($T)",
+      "date": "2026-12-30",
+      "value": 6.75,
+      "prevValue": 6.76,
+      "prevDate": "2026-12-23",
+      "wowDeltaB": -7.4
+    }
+  },
+  "proxies": {
+    "BIZD": {
+      "symbol": "BIZD",
+      "group": "bdc",
+      "label": "VanEck BDC Income ETF",
+      "asOfDate": "2026-12-31",
+      "close": 11.71,
+      "high52w": 14.6,
+      "drawdownFrom52wPct": -19.8,
+      "ret20dPct": -4.8,
+      "sessions": 251
+    },
+    "ARCC": {
+      "symbol": "ARCC",
+      "group": "bdc",
+      "label": "Ares Capital (Flagship Public BDC)",
+      "asOfDate": "2026-12-31",
+      "close": 17.98,
+      "high52w": 20.99,
+      "drawdownFrom52wPct": -14.3,
+      "ret20dPct": -5.6,
+      "sessions": 251
+    },
+    "OBDC": {
+      "symbol": "OBDC",
+      "group": "bdc",
+      "label": "Blue Owl Capital Corp (Public BDC)",
+      "asOfDate": "2026-12-31",
+      "close": 10.28,
+      "high52w": 12.73,
+      "drawdownFrom52wPct": -19.2,
+      "ret20dPct": -5.6,
+      "sessions": 251
+    },
+    "OWL": {
+      "symbol": "OWL",
+      "group": "bdc",
+      "label": "Blue Owl Capital (Private Credit Manager)",
+      "asOfDate": "2026-12-31",
+      "close": 9.14,
+      "high52w": 16.04,
+      "drawdownFrom52wPct": -43,
+      "ret20dPct": -5.2,
+      "sessions": 251
+    },
+    "BKLN": {
+      "symbol": "BKLN",
+      "group": "credit",
+      "label": "Invesco Senior Loan ETF",
+      "asOfDate": "2026-12-31",
+      "close": 20.42,
+      "high52w": 21.06,
+      "drawdownFrom52wPct": -3,
+      "ret20dPct": -0.4,
+      "sessions": 251
+    },
+    "CRWV": {
+      "symbol": "CRWV",
+      "group": "ai_capex",
+      "label": "CoreWeave (GPU-SPV Neocloud)",
+      "asOfDate": "2026-12-31",
+      "close": 51.57,
+      "high52w": 137.98,
+      "drawdownFrom52wPct": -62.6,
+      "ret20dPct": -1,
+      "sessions": 251
+    },
+    "ORCL": {
+      "symbol": "ORCL",
+      "group": "ai_capex",
+      "label": "Oracle (High-CapEx Cloud Hyperscaler)",
+      "asOfDate": "2026-12-31",
+      "close": 111.04,
+      "high52w": 248.15,
+      "drawdownFrom52wPct": -55.3,
+      "ret20dPct": 3.6,
+      "sessions": 251
+    },
+    "NVDA": {
+      "symbol": "NVDA",
+      "group": "ai_capex",
+      "label": "Nvidia (AI Silicon & Vendor-Backstop Hub)",
+      "asOfDate": "2026-12-31",
+      "close": 134.85,
+      "high52w": 239.24,
+      "drawdownFrom52wPct": -43.6,
+      "ret20dPct": -11.1,
+      "sessions": 251
+    },
+    "SPY": {
+      "symbol": "SPY",
+      "group": "breadth",
+      "label": "S&P 500 Cap-Weighted ETF",
+      "asOfDate": "2026-12-31",
+      "close": 723.41,
+      "high52w": 779.09,
+      "drawdownFrom52wPct": -7.1,
+      "ret20dPct": -2.1,
+      "sessions": 251
+    },
+    "RSP": {
+      "symbol": "RSP",
+      "group": "breadth",
+      "label": "S&P 500 Equal-Weight ETF",
+      "asOfDate": "2026-12-31",
+      "close": 213.32,
+      "high52w": 223.33,
+      "drawdownFrom52wPct": -4.5,
+      "ret20dPct": -2.9,
+      "sessions": 251
+    }
+  },
+  "benchmarks": {
+    "fitchPrivateCreditDefaultPct": 5.8,
+    "fitchPrivateCreditPeakPct": 6.3,
+    "fitchDefaultAsOf": "Nov 2026 (Q3-26 peak 6.3%)",
+    "fitchPikSharePct": 44,
+    "fitchExtensionSharePct": 40,
+    "fitchLiquidationSharePct": 0.5,
+    "fitchSmallBorrowerDefaultPct": 9,
+    "hyperscalerCapexToOcfRange": "90%-100%+",
+    "hyperscalerDebtShare2024Pct": 9,
+    "hyperscalerDebtShare2026Pct": 32,
+    "hyperscalerBenchmarkSource": "S&P Global Ratings / PIMCO (2026)",
+    "privateCreditGlobalSizeRangeT": "$1.5T-$2.5T",
+    "privateCreditFundLeverageRange": "0.2x-0.8x (\u003c=1.5x portfolio)",
+    "gfc2008BankLeverageRange": "30x-40x overnight wholesale",
+    "structuralSource": "IMF GFSR / BIS NBFI & AI Financing / Federal Reserve FSR (2026)"
+  },
+  "errors": []
+}
+          /* AI_CREDIT_WATCH_END */;
 
         var HEDGE_SNAPSHOTS = {
           /* DAILY_SNAPSHOT_START */
@@ -7015,6 +7261,13 @@
     var mtsFactor = clampFinite(p.mtsFactorIntensity, 0, 2, 0.72);
     var macroOdds = p.macroOdds && typeof p.macroOdds === "object" ? p.macroOdds : null;
     var xray = p.xray && typeof p.xray === "object" ? p.xray : null;
+    var aiCreditEval =
+      p.aiCreditWatch && typeof p.aiCreditWatch === "object"
+        ? p.aiCreditWatch.watchpoints
+          ? p.aiCreditWatch
+          : evaluateAiCreditWatch(p.aiCreditWatch, p)
+        : null;
+    var hasAiCredit = Boolean(aiCreditEval && aiCreditEval.available);
 
     var sources = [
       {
@@ -7058,6 +7311,7 @@
     }
 
     var hasXray = Boolean(xray && xray.portfolioRisk);
+    var xrayCitation = "[2]";
     if (hasXray) {
       var pr = xray.portfolioRisk;
       var effW = pr.effective_holdings && pr.effective_holdings.by_weight != null ? pr.effective_holdings.by_weight : "n/a";
@@ -7077,10 +7331,23 @@
         source: "computed (Ledoit-Wolf)",
         asOf: asOfDate,
       });
+      xrayCitation = "[" + sources.length + "]";
+    }
+
+    var aiCreditCitation = "[2]";
+    if (hasAiCredit) {
+      sources.push({
+        n: sources.length + 1,
+        id: "e" + (sources.length + 1),
+        tool: "ai_credit_watch",
+        label: aiCreditEval.citationSummary,
+        source: "FRED+Yahoo+IMF/BIS/Fitch",
+        asOf: sanitizePlainText(aiCreditEval.asOfDate || asOfDate, 20),
+      });
+      aiCreditCitation = "[" + sources.length + "]";
     }
 
     var polyCitation = polySpxBear || polyRecession || polyFed ? "[3]" : "[2]";
-    var xrayCitation = hasXray ? "[" + sources.length + "]" : "[2]";
     var volRegimeDesc =
       vixRef < 18 ? "low implied vol" : vixRef < 25 ? "moderate implied vol" : "elevated implied vol";
     var volBaselineDesc =
@@ -7125,7 +7392,18 @@
           " " +
           polyCitation +
           " — a market-implied price, not a forecast."
-        : " Compare against open credit spreads and Fed policy path before sizing directional convexity.");
+        : " Compare against open credit spreads and Fed policy path before sizing directional convexity.") +
+      (hasAiCredit
+        ? " AI CapEx & Private Credit Watch classifies live plumbing as " +
+          aiCreditEval.regimeLabel +
+          " (Sector Stress " +
+          aiCreditEval.sectorStressCount +
+          "/3 vs. Systemic Spillover " +
+          aiCreditEval.systemicStressCount +
+          "/3) " +
+          aiCreditCitation +
+          "."
+        : "");
 
     var conceded = [
       vixRef < 25
@@ -7161,14 +7439,21 @@
           polyCitation +
           "; an early liquidity pivot (Fed WALCL turning up) would invalidate deflationary crash priors."
         : "Fed liquidity pivot timing (WALCL expanding vs. staying flat) remains the primary swing variable that could shift crash risk into nominal melt-up.",
-      "Private-credit / non-traded BDC redemption gates and 2027-2028 take-or-pay lease resets have lagged accounting marks, so early warning depends on credit spreads (CDX IG / HY OAS) rather than quarterly NAVs [1, 2].",
+      hasAiCredit
+        ? "Contagion vs. sector shakeout stays the core swing variable: " +
+          aiCreditEval.citationSummary +
+          " " +
+          aiCreditCitation +
+          " — watch IG OAS >=150 bps, STLFSI4 >=+0.50, and SLOOS >=+20% before treating an AI/BDC shakeout as a 2008-style banking freeze."
+        : "Private-credit / non-traded BDC redemption gates and 2027-2028 take-or-pay lease resets have lagged accounting marks, so early warning depends on credit spreads (CDX IG / HY OAS) rather than quarterly NAVs [1, 2].",
     ];
 
     var preMortem =
       "1-Year -33% Pre-Mortem (" +
       tierLabel +
       "): Suppose a year from now the portfolio is down 33%. Most likely causes: (1) correlated AI/tech + credit de-rating where unhedged beta > 1.1 compounds faster than static put floors [2" +
-      (hasXray ? ", " + sources.length : "") +
+      (hasXray ? ", " + xrayCitation.replace(/[\[\]]/g, "") : "") +
+      (hasAiCredit ? ", " + aiCreditCitation.replace(/[\[\]]/g, "") : "") +
       "]; (2) hedges monetized too early on a dead-cat bounce or allowed to expire unrolled into a Q4 liquidity air-pocket; (3) illiquid private-credit sleeves gated right when rebalancing cash was needed.";
 
     var sourceLines = sources.map(function (s) {
@@ -7196,7 +7481,9 @@
         "1. **Macro Strategy:** Weigh current rates/spreads [1]" +
           (polyFed || polyRecession ? " and Polymarket implied odds " + polyCitation : "") +
           " (framed as prices, not forecasts) against Fed liquidity and credit supply.",
-        "2. **Equity Research:** Check hyperscaler CapEx vs. FCF durability, lease backlogs, and margin sensitivity.",
+        "2. **Equity Research:** Check hyperscaler CapEx vs. FCF durability, lease backlogs, and margin sensitivity" +
+          (hasAiCredit ? " against live AI/neocloud & BDC stress " + aiCreditCitation : "") +
+          ".",
         "3. **Quant Research:** Audit variance concentration" +
           (hasXray ? " " + xrayCitation : "") +
           ", Ledoit-Wolf Risk Parity vs. Min-Variance rebalance trade-offs, and historical CVaR/Sortino/Calmar.",
@@ -7215,6 +7502,527 @@
       sources: sources,
       sourceLines: sourceLines,
       fourAgentPrompt: briefLines.join("\n"),
+    };
+  }
+
+  /**
+   * Calibrated AI CapEx & Private Credit Tail-Risk Watch Evaluator.
+   * Separates sub-surface sector stress (CCC dispersion, public BDC marks, GPU-SPV/hyperscaler drawdowns)
+   * from systemic banking/plumbing spillover (Fed H.8 NBFI + SLOOS, STLFSI4/NFCI/IG OAS, UNRATE/RSP breadth)
+   * so decisions respond to verified primary data rather than either complacency or alarmist "collapse" headlines.
+   */
+  function evaluateAiCreditWatch(watchSnapshot, activeParams) {
+    var snap = watchSnapshot && typeof watchSnapshot === "object" ? watchSnapshot : null;
+    if (!snap || !snap.available) {
+      return {
+        available: false,
+        asOfDate: snap && snap.asOfDate ? sanitizePlainText(snap.asOfDate, 20) : null,
+        regimeId: "DATA_UNAVAILABLE",
+        regimeLabel: "UNAVAILABLE (FAIL-CLOSED)",
+        regimeBadgeCls: "badge amber",
+        sectorStressCount: 0,
+        sectorElevatedCount: 0,
+        systemicStressCount: 0,
+        systemicElevatedCount: 0,
+        decisionSummary:
+          "No verified FRED + Yahoo AI-Credit Watch snapshot baked yet (fail-closed — zero guessed readings).",
+        doList: [],
+        dontList: [],
+        watchpoints: [],
+        calibrationRows: [],
+        suggestedScenarioId: "mark-to-swap-contagion",
+        suggestedMtsWeightPct: 100,
+        citationSummary: "AI-Credit Watch unavailable",
+      };
+    }
+
+    var fred = snap.fred && typeof snap.fred === "object" ? snap.fred : {};
+    var px = snap.proxies && typeof snap.proxies === "object" ? snap.proxies : {};
+    var bm = snap.benchmarks && typeof snap.benchmarks === "object" ? snap.benchmarks : {};
+    var act = activeParams && typeof activeParams === "object" ? activeParams : {};
+
+    function fredVal(k) {
+      return fred[k] && Number.isFinite(Number(fred[k].value)) ? Number(fred[k].value) : null;
+    }
+    function fredDate(k) {
+      return fred[k] && fred[k].date ? sanitizePlainText(fred[k].date, 16) : null;
+    }
+    function proxyObj(sym) {
+      return px[sym] && Number.isFinite(Number(px[sym].drawdownFrom52wPct)) ? px[sym] : null;
+    }
+
+    var cccBps = fredVal("cccOasBps");
+    var hyBps = fredVal("hyOasBps");
+    var igBps = fredVal("igOasBps");
+    var nbfiB = fredVal("bankNbfiLoansB");
+    var nbfiYoy =
+      fred.bankNbfiLoansB && Number.isFinite(Number(fred.bankNbfiLoansB.yoyPct))
+        ? Number(fred.bankNbfiLoansB.yoyPct)
+        : null;
+    var sloosPct = fredVal("sloosTighteningPct");
+    var stlFsi = fredVal("stlFsi");
+    var nfci = fredVal("chicagoNfci");
+    var unrate = fredVal("unemploymentPct");
+    var walclT = fredVal("fedWalclT");
+    var walclWowB =
+      fred.fedWalclT && Number.isFinite(Number(fred.fedWalclT.wowDeltaB))
+        ? Number(fred.fedWalclT.wowDeltaB)
+        : null;
+
+    var bizd = proxyObj("BIZD");
+    var arcc = proxyObj("ARCC");
+    var obdc = proxyObj("OBDC");
+    var owl = proxyObj("OWL");
+    var bkln = proxyObj("BKLN");
+    var crwv = proxyObj("CRWV");
+    var orcl = proxyObj("ORCL");
+    var nvda = proxyObj("NVDA");
+    var spy = proxyObj("SPY");
+    var rsp = proxyObj("RSP");
+
+    // 1. Lower-Tier Credit Dispersion (CCC vs Broad HY)
+    var cccWedge = cccBps !== null && hyBps !== null ? roundTo(cccBps - hyBps, 0) : null;
+    var stCcc = "UNAVAILABLE";
+    if (cccBps !== null) {
+      if (cccBps >= 1100 || (cccWedge !== null && cccWedge >= 750)) stCcc = "STRESSED";
+      else if (cccBps >= 850 || (cccWedge !== null && cccWedge >= 550)) stCcc = "ELEVATED";
+      else stCcc = "CONTAINED";
+    }
+    var wpCcc = {
+      id: "WATCH-CCC-DISPERSION",
+      pillar: "SECTOR_STRESS",
+      pillarLabel: "Sector / Tail Stress",
+      name: "Lower-Tier Credit Distress (CCC OAS vs Broad HY)",
+      asOf: fredDate("cccOasBps") || snap.asOfDate,
+      status: stCcc,
+      reading:
+        cccBps !== null
+          ? "CCC OAS " +
+            cccBps +
+            " bps vs HY " +
+            (hyBps !== null ? hyBps + " bps" : "n/a") +
+            (cccWedge !== null ? " (Wedge +" + cccWedge + " bps)" : "")
+          : "Unavailable",
+      triggerRule: "ELEVATED >=850 bps · STRESSED >=1,100 bps or CCC-HY wedge >=750 bps",
+      decisionAction:
+        stCcc === "STRESSED"
+          ? "Avoid CCC/lower-middle-market leveraged credit; bottom-tier refinancing strain is live even while broad HY stays calm."
+          : stCcc === "ELEVATED"
+            ? "Up-in-quality bias inside credit sleeves; watch for PIK/extension spillover into B-rated bonds."
+            : "Lower-tier spreads contained; no acute refinancing wall priced.",
+    };
+
+    // 2. Public BDC & Private Credit Mark-to-Market
+    var bdcDds = [bizd, arcc, obdc].filter(Boolean).map(function (x) {
+      return x.drawdownFrom52wPct;
+    });
+    var bdcAvgDd =
+      bdcDds.length > 0
+        ? roundTo(
+            bdcDds.reduce(function (a, b) {
+              return a + b;
+            }, 0) / bdcDds.length,
+            1,
+          )
+        : null;
+    var stBdc = "UNAVAILABLE";
+    if (bizd || bdcAvgDd !== null) {
+      var refDd = bizd ? bizd.drawdownFrom52wPct : bdcAvgDd;
+      if (refDd <= -18 || (bdcAvgDd !== null && bdcAvgDd <= -20)) stBdc = "STRESSED";
+      else if (refDd <= -10 || (owl && owl.drawdownFrom52wPct <= -30)) stBdc = "ELEVATED";
+      else stBdc = "CONTAINED";
+    }
+    var wpBdc = {
+      id: "WATCH-BDC-PUBLIC",
+      pillar: "SECTOR_STRESS",
+      pillarLabel: "Sector / Tail Stress",
+      name: "Public BDC & Private Credit Marks (Daily Lead on Lagged NAVs)",
+      asOf: (bizd && bizd.asOfDate) || snap.asOfDate,
+      status: stBdc,
+      reading:
+        (bizd ? "BIZD " + bizd.drawdownFrom52wPct + "% off 52w hi" : "BIZD n/a") +
+        (owl ? " · OWL " + owl.drawdownFrom52wPct + "%" : "") +
+        (arcc ? " · ARCC " + arcc.drawdownFrom52wPct + "%" : "") +
+        (bkln ? " · BKLN " + bkln.drawdownFrom52wPct + "%" : "") +
+        (bm.fitchPrivateCreditDefaultPct != null
+          ? " · Fitch PCDR " + bm.fitchPrivateCreditDefaultPct + "% (dated " + sanitizePlainText(bm.fitchDefaultAsOf || "Q4 2026", 30) + ")"
+          : ""),
+      triggerRule: "ELEVATED BIZD <=-10% · STRESSED BIZD <=-18% (public equities price stress quarters before non-traded BDC NAVs)",
+      decisionAction:
+        stBdc === "STRESSED"
+          ? "Keep 0% illiquid/gated non-traded BDCs in liquidity fortress; hold 4-13 wk T-Bills for dry powder if redemption gates widen."
+          : stBdc === "ELEVATED"
+            ? "Cap private-credit exposure and track quarterly BDC PIK income share vs cash interest coverage."
+            : "Public BDC equity marks orderly; monitor quarterly PIK and maturity-extension trends.",
+    };
+
+    // 3. AI CapEx / Neocloud GPU-SPV / High-Leverage Hyperscaler Stress
+    var aiDds = [crwv, orcl, nvda].filter(Boolean).map(function (x) {
+      return x.drawdownFrom52wPct;
+    });
+    var aiAvgDd =
+      aiDds.length > 0
+        ? roundTo(
+            aiDds.reduce(function (a, b) {
+              return a + b;
+            }, 0) / aiDds.length,
+            1,
+          )
+        : null;
+    var stAi = "UNAVAILABLE";
+    if (aiAvgDd !== null) {
+      var severeSingle = (crwv && crwv.drawdownFrom52wPct <= -45) || (orcl && orcl.drawdownFrom52wPct <= -45);
+      if (aiAvgDd <= -35 || severeSingle) stAi = "STRESSED";
+      else if (aiAvgDd <= -20) stAi = "ELEVATED";
+      else stAi = "CONTAINED";
+    }
+    var wpAi = {
+      id: "WATCH-AI-CAPEX-SPV",
+      pillar: "SECTOR_STRESS",
+      pillarLabel: "Sector / Tail Stress",
+      name: "AI Silicon, GPU-SPV Neocloud & CapEx-to-OCF Stress",
+      asOf: (nvda && nvda.asOfDate) || (orcl && orcl.asOfDate) || snap.asOfDate,
+      status: stAi,
+      reading:
+        [
+          crwv ? "CRWV " + crwv.drawdownFrom52wPct + "%" : null,
+          orcl ? "ORCL " + orcl.drawdownFrom52wPct + "%" : null,
+          nvda ? "NVDA " + nvda.drawdownFrom52wPct + "%" : null,
+        ]
+          .filter(Boolean)
+          .join(" · ") +
+        (bm.hyperscalerCapexToOcfRange
+          ? " · Big-5 CapEx/OCF " + sanitizePlainText(bm.hyperscalerCapexToOcfRange, 20) + " (debt share " + bm.hyperscalerDebtShare2024Pct + "%->" + bm.hyperscalerDebtShare2026Pct + "%)"
+          : ""),
+      triggerRule: "ELEVATED avg <=-20% · STRESSED avg <=-35% or CRWV/ORCL <=-45% off 52w high",
+      decisionAction:
+        stAi === "STRESSED"
+          ? "Use defined-risk collars/options-only on AI/semi concentration (avoid naked shorts into funding-lifeline squeezes); favor positive-FCF balance sheets."
+          : stAi === "ELEVATED"
+            ? "Trim high-beta AI hardware concentration and stress-test portfolio against Mark-to-Swap AI Credit scenario."
+            : "AI infrastructure equities orderly; track quarterly hyperscaler FCF and GPU lease backlog disclosures.",
+    };
+
+    // 4. Bank-to-NBFI Lending & Senior Loan Officer Standards (Contagion Bridge)
+    var stNbfi = "UNAVAILABLE";
+    if (nbfiB !== null || sloosPct !== null) {
+      if (sloosPct !== null && sloosPct >= 20) stNbfi = "STRESSED";
+      else if ((sloosPct !== null && sloosPct >= 10) || (nbfiYoy !== null && nbfiYoy >= 12)) stNbfi = "ELEVATED";
+      else stNbfi = "CONTAINED";
+    }
+    var wpNbfi = {
+      id: "WATCH-BANK-NBFI",
+      pillar: "SYSTEMIC_PLUMBING",
+      pillarLabel: "Systemic Contagion Gate",
+      name: "Fed H.8 Bank-to-NBFI Credit Lines & SLOOS Standards",
+      asOf: fredDate("bankNbfiLoansB") || fredDate("sloosTighteningPct") || snap.asOfDate,
+      status: stNbfi,
+      reading:
+        (nbfiB !== null
+          ? "Bank-to-NBFI $" + nbfiB.toFixed(1) + "B" + (nbfiYoy !== null ? " (" + (nbfiYoy >= 0 ? "+" : "") + nbfiYoy + "% YoY)" : "")
+          : "NBFI n/a") +
+        " · SLOOS C&I " +
+        (sloosPct !== null ? (sloosPct >= 0 ? "+" : "") + sloosPct + "% net tightening" : "n/a"),
+      triggerRule: "ELEVATED NBFI YoY >=+12% or SLOOS >=+10% · STRESSED SLOOS >=+20% (active bank credit contraction)",
+      decisionAction:
+        stNbfi === "STRESSED"
+          ? "Banks are actively pulling credit lines — raise cash/T-Bills and keep full tail-put budget armed."
+          : stNbfi === "ELEVATED"
+            ? "Bank-to-NBFI exposure is growing fast (" +
+              (nbfiYoy !== null ? "+" + nbfiYoy + "% YoY" : "elevated") +
+              "), but SLOOS tightening is still mild — watch next Fed H.8/SLOOS release for sudden line freezes."
+            : "Bank lending channels remain open; no broad bank-to-NBFI pullback detected.",
+    };
+
+    // 5. Systemic Financial Stress & Broad Investment-Grade Contagion Gate
+    var stPlumb = "UNAVAILABLE";
+    if (stlFsi !== null || nfci !== null || igBps !== null) {
+      if ((stlFsi !== null && stlFsi >= 0.5) || (nfci !== null && nfci >= 0.25) || (igBps !== null && igBps >= 150)) {
+        stPlumb = "STRESSED";
+      } else if ((stlFsi !== null && stlFsi >= 0.0) || (nfci !== null && nfci >= 0.0) || (igBps !== null && igBps >= 120)) {
+        stPlumb = "ELEVATED";
+      } else {
+        stPlumb = "CONTAINED";
+      }
+    }
+    var wpPlumb = {
+      id: "WATCH-SYSTEMIC-PLUMBING",
+      pillar: "SYSTEMIC_PLUMBING",
+      pillarLabel: "Systemic Contagion Gate",
+      name: "Systemic Plumbing (STLFSI4, NFCI & Broad IG OAS)",
+      asOf: fredDate("igOasBps") || fredDate("stlFsi") || snap.asOfDate,
+      status: stPlumb,
+      reading:
+        "STLFSI4 " +
+        (stlFsi !== null ? (stlFsi > 0 ? "+" : "") + stlFsi.toFixed(2) : "n/a") +
+        " · NFCI " +
+        (nfci !== null ? (nfci > 0 ? "+" : "") + nfci.toFixed(2) : "n/a") +
+        " · IG OAS " +
+        (igBps !== null ? igBps + " bps" : "n/a"),
+      triggerRule: "ELEVATED STLFSI4 >=0.00 or IG >=120 bps · STRESSED STLFSI4 >=+0.50, NFCI >=+0.25, or IG >=150 bps",
+      decisionAction:
+        stPlumb === "STRESSED"
+          ? "Core market plumbing is tightening — shift from selective AI hedges to broad index convexity and maximum custody liquidity."
+          : stPlumb === "ELEVATED"
+            ? "Plumbing moving above neutral; avoid adding equity beta until IG OAS stabilizes."
+            : "Core US funding plumbing is calm (below-zero stress indices, sub-100 bps IG OAS) — contradicts imminent 2008 banking-freeze narratives.",
+    };
+
+    // 6. Real Economy & Equal-Weight Breadth Circuit Breaker
+    var stMacro = "UNAVAILABLE";
+    if (unrate !== null || rsp !== null) {
+      if ((unrate !== null && unrate >= 4.7) || (rsp && rsp.drawdownFrom52wPct <= -15)) {
+        stMacro = "STRESSED";
+      } else if ((unrate !== null && unrate >= 4.4) || (rsp && rsp.drawdownFrom52wPct <= -10)) {
+        stMacro = "ELEVATED";
+      } else {
+        stMacro = "CONTAINED";
+      }
+    }
+    var wpMacro = {
+      id: "WATCH-MACRO-BREADTH",
+      pillar: "SYSTEMIC_PLUMBING",
+      pillarLabel: "Systemic Contagion Gate",
+      name: "Real Economy & Equal-Weight Breadth Reality Check",
+      asOf: (rsp && rsp.asOfDate) || fredDate("unemploymentPct") || snap.asOfDate,
+      status: stMacro,
+      reading:
+        "UNRATE " +
+        (unrate !== null ? unrate.toFixed(1) + "%" : "n/a") +
+        (rsp ? " · RSP " + rsp.drawdownFrom52wPct + "%" : "") +
+        (spy ? " vs SPY " + spy.drawdownFrom52wPct + "%" : "") +
+        (walclT !== null
+          ? " · Fed WALCL $" + walclT.toFixed(2) + "T" + (walclWowB !== null ? " (" + (walclWowB >= 0 ? "+" : "") + walclWowB.toFixed(1) + "B WoW)" : "")
+          : ""),
+      triggerRule: "ELEVATED UNRATE >=4.4% or RSP <=-10% · STRESSED UNRATE >=4.7% or RSP <=-15% off 52w high",
+      decisionAction:
+        stMacro === "STRESSED"
+          ? "Broad recessionary contraction confirmed — maintain defensive duration/T-Bill tilt and harvest puts per ladder."
+          : stMacro === "ELEVATED"
+            ? "Labor/breadth softening — tighten stop-loss discipline on cyclical exposure."
+            : "Equal-weight stocks and unemployment show resilience vs. AI/BDC drawdowns — confirms rotational shakeout rather than broad economic collapse.",
+    };
+
+    var watchpoints = [wpCcc, wpBdc, wpAi, wpNbfi, wpPlumb, wpMacro];
+    var sectorPts = watchpoints.filter(function (w) {
+      return w.pillar === "SECTOR_STRESS";
+    });
+    var sysPts = watchpoints.filter(function (w) {
+      return w.pillar === "SYSTEMIC_PLUMBING";
+    });
+
+    var sectorStressCount = sectorPts.filter(function (w) {
+      return w.status === "STRESSED";
+    }).length;
+    var sectorElevatedCount = sectorPts.filter(function (w) {
+      return w.status === "STRESSED" || w.status === "ELEVATED";
+    }).length;
+    var systemicStressCount = sysPts.filter(function (w) {
+      return w.status === "STRESSED";
+    }).length;
+    var systemicElevatedCount = sysPts.filter(function (w) {
+      return w.status === "STRESSED" || w.status === "ELEVATED";
+    }).length;
+
+    var regimeId = "CALM_MONITORING";
+    var regimeLabel = "CALM / CARRY-AWARE MONITORING";
+    var regimeBadgeCls = "badge ok";
+    var decisionSummary =
+      "Both sub-surface AI/private-credit stress and systemic plumbing indicators are contained; minimize hedge carry drag while monitoring quarterly BDC PIK and hyperscaler FCF.";
+    var doList = [
+      "Keep modest baseline tail convexity only where implied vol is inexpensive.",
+      "Review quarterly hyperscaler CapEx-to-OCF and BDC PIK ratios before adding credit beta.",
+      "Maintain T-Bill liquidity tier without over-paying for crash puts.",
+    ];
+    var dontList = [
+      "Do not over-pay for short-dated downside puts in calm regimes.",
+      "Do not treat single-name volatility as broad contagion.",
+    ];
+    var suggestedScenarioId = "ai-tech-rout";
+    var suggestedMtsWeightPct = 75;
+
+    if (systemicStressCount >= 2) {
+      regimeId = "SYSTEMIC_CONTAGION";
+      regimeLabel = "SYSTEMIC CONTAGION ACTIVE";
+      regimeBadgeCls = "badge bad";
+      decisionSummary =
+        "Both AI/private-credit stress (" +
+        sectorStressCount +
+        "/3) and systemic banking/plumbing gates (" +
+        systemicStressCount +
+        "/3) are flashing stressed — prioritize T-Bill custody liquidity, full convex hedge execution, and zero illiquid credit.";
+      doList = [
+        "Hold maximum T-Bill fortress liquidity (15%-20%+) and zero gated private credit.",
+        "Keep staggered index puts/collars fully armed and monetize tranches mechanically on -15%/-20% ladders.",
+        "Monitor Fed WALCL weekly for an emergency liquidity pivot before covering hedges.",
+      ];
+      dontList = [
+        "Do not average prematurely into leveraged AI neoclouds or CCC credit while SLOOS and IG OAS widen.",
+        "Do not leave short-dated options unrolled into volatility spikes.",
+      ];
+      suggestedScenarioId = "teaser-reset-wall";
+      suggestedMtsWeightPct = 150;
+    } else if (systemicStressCount === 1 && sectorStressCount >= 2) {
+      regimeId = "EARLY_SPILLOVER";
+      regimeLabel = "EARLY SYSTEMIC SPILLOVER";
+      regimeBadgeCls = "badge bad";
+      decisionSummary =
+        "Heavy AI/private-credit stress (" +
+        sectorStressCount +
+        "/3) is starting to breach a systemic gate (" +
+        systemicStressCount +
+        "/3) — keep full Mark-to-Swap hedge budget active and tighten credit quality.";
+      doList = [
+        "Maintain full collar and Mark-to-Swap tail budget while upgrading credit exposure to IG/Treasuries.",
+        "Avoid illiquid BDCs and GPU-SPV borrowers; favor cash-flow-positive balance sheets.",
+        "Track IG OAS (>=150 bps) and STLFSI4 (>=+0.50) weekly for confirmation.",
+      ];
+      dontList = [
+        "Do not sell naked volatility or remove downside floors prematurely.",
+        "Do not use naked shorts on single AI stocks exposed to funding-lifeline squeezes.",
+      ];
+      suggestedScenarioId = "mark-to-swap-contagion";
+      suggestedMtsWeightPct = 125;
+    } else if (sectorElevatedCount >= 2 && systemicStressCount === 0) {
+      regimeId = "SECTOR_SHAKEOUT_CONTAINED";
+      regimeLabel = "SECTOR SHAKEOUT · PLUMBING CONTAINED";
+      regimeBadgeCls = "badge amber";
+      decisionSummary =
+        "Real stress is live inside lower-tier credit, public BDCs, and leveraged AI infrastructure (" +
+        sectorStressCount +
+        "/3 stressed), yet systemic financial plumbing & equal-weight breadth remain contained (0/3 systemic gates breached) — treat as a 2000-style capex/credit shakeout, NOT a 2008 banking collapse.";
+      doList = [
+        "Keep 0% illiquid non-traded BDCs & avoid CCC/GPU-SPV credit; keep liquidity fortress in 4-13 wk T-Bills.",
+        "Hedge concentrated AI/Tech equity beta with defined-risk collars/options-only rather than naked shorts.",
+        "Favor equal-weight / cash-flow-positive diversification (RSP / XLV / XLP) while watching IG OAS >=150 bps & STLFSI4 >=+0.50.",
+      ];
+      dontList = [
+        "Do not panic-liquidate diversified core equities on 'Great Depression Ponzi collapse' headlines while STLFSI4 < 0 and IG OAS < 120 bps.",
+        "Do not assume lagged quarterly private-credit NAVs are safe when public BDCs (BIZD) and CCC spreads already show steep stress.",
+      ];
+      suggestedScenarioId = "mark-to-swap-contagion";
+      suggestedMtsWeightPct = 100;
+    }
+
+    var calibrationRows = [
+      {
+        claim: "Private credit is a 2008-style subprime CDO bank-run detonator",
+        primaryData:
+          "Global private credit is " +
+          sanitizePlainText(bm.privateCreditGlobalSizeRangeT || "$1.5T-$2.5T", 24) +
+          " at " +
+          sanitizePlainText(bm.privateCreditFundLeverageRange || "0.2x-0.8x", 36) +
+          " mostly in locked-up closed-end LP funds (vs. 2008 $10T-$12T mortgages at " +
+          sanitizePlainText(bm.gfc2008BankLeverageRange || "30x-40x", 36) +
+          "). IMF/BIS/Fed classify it as a downturn amplifier, not an overnight interbank freeze.",
+        watchTrigger:
+          "Re-rate to Systemic Contagion if STLFSI4 >= +0.50, IG OAS >= 150 bps, or SLOOS >= +20% (today: STLFSI4 " +
+          (stlFsi !== null ? stlFsi.toFixed(2) : "n/a") +
+          ", IG " +
+          (igBps !== null ? igBps + " bps" : "n/a") +
+          ", SLOOS " +
+          (sloosPct !== null ? "+" + sloosPct + "%" : "n/a") +
+          ").",
+      },
+      {
+        claim: "AI CapEx circular financing is a pure 'Ponzi' collapsing all Big Tech",
+        primaryData:
+          "Big-5 CapEx/OCF hit " +
+          sanitizePlainText(bm.hyperscalerCapexToOcfRange || "90%-100%+", 20) +
+          " with debt funding rising from " +
+          (bm.hyperscalerDebtShare2024Pct != null ? bm.hyperscalerDebtShare2024Pct : 9) +
+          "% to " +
+          (bm.hyperscalerDebtShare2026Pct != null ? bm.hyperscalerDebtShare2026Pct : 32) +
+          "% — creating real 1999-2000 telecom-style capex/GPU-residual risk in leveraged neoclouds (" +
+          (crwv ? "CRWV " + crwv.drawdownFrom52wPct + "%" : "CRWV") +
+          ", " +
+          (orcl ? "ORCL " + orcl.drawdownFrom52wPct + "%" : "ORCL") +
+          "), while core AA/A hyperscalers borrow in public IG bonds backed by real cloud cash flows.",
+        watchTrigger:
+          "Watch hyperscaler FCF guidance cuts, GPU-SPV lease defaults, and whether stress stays confined to AI names vs. dragging RSP below -15% (today: RSP " +
+          (rsp ? rsp.drawdownFrom52wPct + "%" : "n/a") +
+          ").",
+      },
+      {
+        claim: "U.S. economy is already collapsing into a Great Depression",
+        primaryData:
+          "BLS Unemployment sits at " +
+          (unrate !== null ? unrate.toFixed(1) + "%" : "n/a") +
+          ", Fed WALCL is flat at $" +
+          (walclT !== null ? walclT.toFixed(2) + "T" : "n/a") +
+          ", and Fitch private credit liquidations remain ~" +
+          (bm.fitchLiquidationSharePct != null ? bm.fitchLiquidationSharePct : 0.5) +
+          "% (most of the " +
+          (bm.fitchPrivateCreditDefaultPct != null ? bm.fitchPrivateCreditDefaultPct : 5.8) +
+          "% PCDR is PIK " +
+          (bm.fitchPikSharePct != null ? bm.fitchPikSharePct : 44) +
+          "% + extensions " +
+          (bm.fitchExtensionSharePct != null ? bm.fitchExtensionSharePct : 40) +
+          "%).",
+        watchTrigger:
+          "Escalate to full defensive recession posture if UNRATE >= 4.7% alongside CCC OAS >= 1,400 bps and positive STLFSI4.",
+      },
+    ];
+
+    var citationSummary =
+      regimeLabel +
+      " | Sector " +
+      sectorStressCount +
+      "/3 (CCC " +
+      (cccBps !== null ? cccBps + "bps" : "n/a") +
+      ", BIZD " +
+      (bizd ? bizd.drawdownFrom52wPct + "%" : "n/a") +
+      ", CRWV/ORCL/NVDA avg " +
+      (aiAvgDd !== null ? aiAvgDd + "%" : "n/a") +
+      ") vs Systemic " +
+      systemicStressCount +
+      "/3 (H.8 NBFI $" +
+      (nbfiB !== null ? nbfiB.toFixed(0) + "B" : "n/a") +
+      ", STLFSI4 " +
+      (stlFsi !== null ? stlFsi.toFixed(2) : "n/a") +
+      ", IG " +
+      (igBps !== null ? igBps + "bps" : "n/a") +
+      ", UNRATE " +
+      (unrate !== null ? unrate.toFixed(1) + "%" : "n/a") +
+      ")";
+
+    return {
+      available: true,
+      asOfDate: sanitizePlainText(snap.asOfDate || (act.asOfDate || ""), 20),
+      regimeId: regimeId,
+      regimeLabel: regimeLabel,
+      regimeBadgeCls: regimeBadgeCls,
+      sectorStressCount: sectorStressCount,
+      sectorElevatedCount: sectorElevatedCount,
+      systemicStressCount: systemicStressCount,
+      systemicElevatedCount: systemicElevatedCount,
+      decisionSummary: decisionSummary,
+      doList: doList,
+      dontList: dontList,
+      watchpoints: watchpoints,
+      calibrationRows: calibrationRows,
+      suggestedScenarioId: suggestedScenarioId,
+      suggestedMtsWeightPct: suggestedMtsWeightPct,
+      citationSummary: citationSummary,
+      metrics: {
+        cccOasBps: cccBps,
+        hyOasBps: hyBps,
+        igOasBps: igBps,
+        cccMinusHyBps: cccWedge,
+        bankNbfiLoansB: nbfiB,
+        bankNbfiYoyPct: nbfiYoy,
+        sloosTighteningPct: sloosPct,
+        stlFsi: stlFsi,
+        chicagoNfci: nfci,
+        unemploymentPct: unrate,
+        fedWalclT: walclT,
+        fedWalclWowB: walclWowB,
+        bizdDrawdownPct: bizd ? bizd.drawdownFrom52wPct : null,
+        owlDrawdownPct: owl ? owl.drawdownFrom52wPct : null,
+        aiBasketAvgDrawdownPct: aiAvgDd,
+        rspDrawdownPct: rsp ? rsp.drawdownFrom52wPct : null,
+        spyDrawdownPct: spy ? spy.drawdownFrom52wPct : null,
+      },
     };
   }
 
@@ -7244,6 +8052,7 @@
     computeRegimePortfolioXRay: computeRegimePortfolioXRay,
     waccOf: waccOf,
     dcfOf: dcfOf,
+    evaluateAiCreditWatch: evaluateAiCreditWatch,
     buildThesisReviewAndBrief: buildThesisReviewAndBrief,
   };
 
@@ -7260,8 +8069,9 @@
           (rootScope && rootScope.MarketsTaCompute);
 
         var engineApi = {
-          version: "93.0.0-standalone",
+          version: "94.0.0-standalone",
           MACRO_ODDS_SNAPSHOT: MACRO_ODDS_SNAPSHOT,
+          AI_CREDIT_WATCH_SNAPSHOT: AI_CREDIT_WATCH_SNAPSHOT,
           taCompute: MarketsTaCompute,
           HEDGE_SNAPSHOTS: HEDGE_SNAPSHOTS,
           HEDGE_TIERS: HEDGE_TIERS,
@@ -8814,6 +9624,71 @@
             crossCheck:
               "Drives TW-6 ACTIVE_GATE_STRESS, lifts Credit Freeze / Mark-to-Swap priors, and enforces 15-16% 4-13 wk US T-Bill Fortress liquidity.",
           },
+          {
+            id: "SRC-30",
+            category: "Credit & CDS Mechanics",
+            title:
+              "Global Financial Stability Report — Private Credit Opacity, Liquidity Mismatch & AI Debt Tail Risks",
+            publisher: "International Monetary Fund (IMF)",
+            date: "2026 GFSR",
+            url: "https://www.imf.org/en/Publications/GFSR",
+            verifiedFact:
+              "Estimates global private credit at $1.5T-$2.5T with 0.2x-0.8x fund leverage largely inside locked-up institutional vehicles; flags valuation opacity and debt-funded AI infrastructure as a downturn amplifier and tail risk rather than a 2008 overnight interbank freeze.",
+            crossCheck:
+              "Anchors the AI-Credit Watch Systemic Calibration separating Sector Shakeout from Systemic Contagion.",
+          },
+          {
+            id: "SRC-31",
+            category: "Credit & CDS Mechanics",
+            title:
+              "BIS NBFI & AI Data-Center Financing Analysis (Off-Balance-Sheet SPVs, GPU Obsolescence & Circular Loops)",
+            publisher: "Bank for International Settlements (BIS)",
+            date: "2026",
+            url: "https://www.bis.org/publ/index.htm",
+            verifiedFact:
+              "Documents off-balance-sheet SPVs, vendor-backed leases, rapid GPU depreciation residual-value risk, and bank-to-NBFI fund-finance channels connecting private credit to regulated commercial banks.",
+            crossCheck:
+              "Drives WATCH-AI-CAPEX-SPV and WATCH-BANK-NBFI watchpoints in Tab 0.",
+          },
+          {
+            id: "SRC-32",
+            category: "Cycle & Fed Liquidity",
+            title:
+              "Federal Reserve H.8 Bank Loans to NBFIs (LNFACBW027SBOG), SLOOS (DRTSCILM), STLFSI4, NFCI & H.4.1 WALCL",
+            publisher: "Federal Reserve Board / FRED (St. Louis Fed)",
+            date: "Weekly / Quarterly Live Public CSV",
+            url: "https://fred.stlouisfed.org/series/LNFACBW027SBOG",
+            verifiedFact:
+              "Tracks weekly U.S. commercial bank loans to non-depository financial institutions (>$2.1T, +17% YoY), quarterly C&I lending standards (SLOOS), weekly financial stress indices (STLFSI4, NFCI), and H.4.1 balance sheet assets (WALCL).",
+            crossCheck:
+              "Baked automatically twice every weekday by ai-credit-watch-feed.cjs with zero API keys and zero browser network calls.",
+          },
+          {
+            id: "SRC-33",
+            category: "Credit & CDS Mechanics",
+            title:
+              "U.S. Private Credit Default Rate (PCDR) & Middle-Market Credit Stress Trackers",
+            publisher: "Fitch Ratings / Moody's Ratings",
+            date: "Q3-Q4 2026",
+            url: "https://www.fitchratings.com/research/corporate-finance",
+            verifiedFact:
+              "Fitch U.S. Private Credit Default Rate peaked at 6.3% TTM in Q3 2026 (5.8% Nov 2026; >9% for <$25M EBITDA), composed ~44% of PIK conversions and ~40% of maturity extensions with outright liquidations ~0.5%.",
+            crossCheck:
+              "Paired with live daily FRED CCC OAS (BAMLH0A3HYC) and public BDC equity marks (BIZD / ARCC / OBDC / OWL).",
+          },
+          {
+            id: "SRC-34",
+            category: "Mark-to-Swap & Macro",
+            title:
+              "Hyperscaler AI CapEx vs. Operating Cash Flow Crossover & Public IG Bond vs. Neocloud Financing",
+            publisher: "S&P Global Ratings / PIMCO",
+            date: "2026",
+            url: "https://www.spglobal.com/ratings/en/",
+            verifiedFact:
+              "Big-Five AI capex absorbed 90%-100%+ of combined operating cash flow with incremental debt financing rising from ~9% (2024) to ~32% (2026); AA/A hyperscalers borrow primarily in public IG bonds while smaller neoclouds rely on private credit and GPU-backed SPVs.",
+            crossCheck:
+              "Calibrates telecom-style CapEx/credit shakeout risk vs. core hyperscaler balance-sheet durability.",
+          },
         ];
 
         var ALLOWED_SOURCE_CATS = [
@@ -9182,6 +10057,7 @@
           cycleConvictionPct: 100,
           fedTripwireState: "FLAT_NO_PRINT",
           thesisReviewOpen: false,
+          aiCreditCalibrationOpen: false,
           payoffCurveTableOpen: false,
         };
 
@@ -10349,6 +11225,253 @@
             }
 
             var ta = eng && eng.taCompute;
+            var activeAsOfDate =
+              (sim.snapshot &&
+                (sim.snapshot.asOfDate ||
+                  (/^\d{4}-\d{2}-\d{2}$/.test(sim.snapshot.id)
+                    ? sim.snapshot.id
+                    : null))) ||
+              "2026-12-16";
+            var aiWatchSnap = (eng && eng.AI_CREDIT_WATCH_SNAPSHOT) || null;
+            var aiCreditEval =
+              ta && typeof ta.evaluateAiCreditWatch === "function"
+                ? ta.evaluateAiCreditWatch(aiWatchSnap, { asOfDate: activeAsOfDate })
+                : null;
+
+            var aiWatchCard = el("div", null, "v87-card");
+            aiWatchCard.id = "v94-ai-credit-watch-card";
+            var awHeadRow = el("div", null, "controls");
+            awHeadRow.style.justifyContent = "space-between";
+            awHeadRow.style.alignItems = "center";
+            var awTitle = el(
+              "h3",
+              "AI CapEx & Private Credit Tail-Risk Watch (Primary FRED + Public BDC/AI Telemetry · As of " +
+                ((aiCreditEval && aiCreditEval.asOfDate) || "N/A") +
+                ")",
+              "v87-subhead",
+            );
+            awTitle.style.margin = "0";
+            var awRegimeBadge = el(
+              "span",
+              (aiCreditEval && aiCreditEval.regimeLabel) || "UNAVAILABLE",
+              (aiCreditEval && aiCreditEval.regimeBadgeCls) || "badge amber",
+            );
+            awRegimeBadge.id = "v94-regime-badge";
+            awHeadRow.append(awTitle, awRegimeBadge);
+            aiWatchCard.append(awHeadRow);
+            aiWatchCard.append(
+              el(
+                "p",
+                "Separates live sub-surface sector stress (CCC spreads, public BDC marks, neocloud/hyperscaler drawdowns) from systemic banking & real-economy contagion gates (Fed H.8 NBFI, SLOOS, STLFSI4, IG OAS, UNRATE, RSP) so decisions track primary data rather than alarmist headlines.",
+                "v87-note",
+              ),
+            );
+
+            if (aiCreditEval && aiCreditEval.available) {
+              var m = aiCreditEval.metrics || {};
+              var awKpis = el("div", null, "v87-kpi-grid");
+              [
+                [
+                  "Sector / Tail Stress",
+                  aiCreditEval.sectorStressCount + " / 3 Stressed",
+                  "CCC " +
+                    (m.cccOasBps != null ? m.cccOasBps + " bps" : "n/a") +
+                    " · BIZD " +
+                    (m.bizdDrawdownPct != null ? m.bizdDrawdownPct + "%" : "n/a"),
+                  aiCreditEval.sectorStressCount >= 2 ? "var(--bad)" : aiCreditEval.sectorElevatedCount >= 1 ? "var(--amber)" : "var(--ok)",
+                ],
+                [
+                  "Systemic Contagion Gates",
+                  aiCreditEval.systemicStressCount + " / 3 Breached",
+                  "STLFSI4 " +
+                    (m.stlFsi != null ? m.stlFsi.toFixed(2) : "n/a") +
+                    " · IG " +
+                    (m.igOasBps != null ? m.igOasBps + " bps" : "n/a") +
+                    " · SLOOS " +
+                    (m.sloosTighteningPct != null ? "+" + m.sloosTighteningPct + "%" : "n/a"),
+                  aiCreditEval.systemicStressCount >= 1 ? "var(--bad)" : aiCreditEval.systemicElevatedCount >= 1 ? "var(--amber)" : "var(--ok)",
+                ],
+                [
+                  "Fed H.8 Bank-to-NBFI",
+                  m.bankNbfiLoansB != null ? "$" + m.bankNbfiLoansB.toFixed(0) + "B" : "n/a",
+                  (m.bankNbfiYoyPct != null ? (m.bankNbfiYoyPct >= 0 ? "+" : "") + m.bankNbfiYoyPct + "% YoY" : "YoY n/a") +
+                    " · WALCL $" +
+                    (m.fedWalclT != null ? m.fedWalclT.toFixed(2) + "T" : "n/a"),
+                  m.bankNbfiYoyPct != null && m.bankNbfiYoyPct >= 12 ? "var(--amber)" : "var(--cyan)",
+                ],
+                [
+                  "AI/SPV vs Equal-Weight",
+                  m.aiBasketAvgDrawdownPct != null ? m.aiBasketAvgDrawdownPct + "%" : "n/a",
+                  "CRWV/ORCL/NVDA avg vs RSP " +
+                    (m.rspDrawdownPct != null ? m.rspDrawdownPct + "%" : "n/a") +
+                    " · UNRATE " +
+                    (m.unemploymentPct != null ? m.unemploymentPct.toFixed(1) + "%" : "n/a"),
+                  m.aiBasketAvgDrawdownPct != null && m.aiBasketAvgDrawdownPct <= -35 ? "var(--bad)" : "var(--amber)",
+                ],
+              ].forEach(function (item) {
+                var kb = el("div", null, "kpi-box");
+                var kv = el("div", item[1], "kpi-val");
+                kv.style.color = item[3];
+                kb.append(
+                  el("div", item[0], "kpi-lbl"),
+                  kv,
+                  el("div", item[2], "kpi-sub"),
+                );
+                awKpis.append(kb);
+              });
+              aiWatchCard.append(awKpis);
+
+              var postureBox = el("div", null, "v87-card");
+              postureBox.style.background = "var(--surface-inset)";
+              postureBox.style.borderLeft =
+                "3px solid " +
+                (aiCreditEval.systemicStressCount >= 1 ? "var(--bad)" : aiCreditEval.sectorStressCount >= 2 ? "var(--amber)" : "var(--ok)");
+              var postureTxt = el("p", aiCreditEval.decisionSummary);
+              postureTxt.id = "v94-decision-summary";
+              postureTxt.style.cssText =
+                "margin:0 0 8px 0;color:var(--fg);font-size:calc(12.5px * var(--ui-scale));line-height:1.5;overflow-wrap:anywhere";
+              postureBox.append(postureTxt);
+
+              var doDontGrid = el("div", null, "v94-do-dont");
+              var doBox = el("div", null, "v87-card");
+              var doHdr = el("div", "What Data Supports Doing", "kpi-lbl");
+              doHdr.style.color = "var(--ok)";
+              doHdr.style.fontWeight = "800";
+              var doUl = el("ul", null, "v94-list");
+              aiCreditEval.doList.forEach(function (line) {
+                doUl.append(el("li", line));
+              });
+              doBox.append(doHdr, doUl);
+
+              var dontBox = el("div", null, "v87-card");
+              var dontHdr = el("div", "Headline Traps to Avoid", "kpi-lbl");
+              dontHdr.style.color = "var(--amber)";
+              dontHdr.style.fontWeight = "800";
+              var dontUl = el("ul", null, "v94-list");
+              aiCreditEval.dontList.forEach(function (line) {
+                dontUl.append(el("li", line));
+              });
+              dontBox.append(dontHdr, dontUl);
+              doDontGrid.append(doBox, dontBox);
+              postureBox.append(doDontGrid);
+
+              var awBtnRow = el("div", null, "controls");
+              awBtnRow.style.marginTop = "8px";
+              var applyPostureBtn = el(
+                "button",
+                "Apply Suggested Hedge Posture (" +
+                  aiCreditEval.suggestedMtsWeightPct +
+                  "% MTS)",
+                "amber-btn",
+              );
+              applyPostureBtn.type = "button";
+              applyPostureBtn.id = "btn-v94-apply-posture";
+              applyPostureBtn.setAttribute("data-v87-focus", "v94-apply-posture");
+              var applyStatus = el("span", "", "v87-note");
+              applyStatus.id = "v94-apply-status";
+              applyStatus.setAttribute("role", "status");
+              applyStatus.setAttribute("aria-live", "polite");
+              applyPostureBtn.addEventListener("click", function () {
+                state.scenarioId = aiCreditEval.suggestedScenarioId;
+                state.mtsFactorWeightPct = aiCreditEval.suggestedMtsWeightPct;
+                syncInputsFromState();
+                savePersisted();
+                renderV87();
+                var postSt = $("v94-apply-status");
+                if (postSt) {
+                  postSt.textContent =
+                    "Synced scenario (" +
+                    aiCreditEval.suggestedScenarioId +
+                    ") and " +
+                    aiCreditEval.suggestedMtsWeightPct +
+                    "% Mark-to-Swap weight.";
+                }
+                showToast(
+                  "Applied AI-Credit Watch posture (" +
+                    aiCreditEval.suggestedMtsWeightPct +
+                    "% MTS).",
+                );
+              });
+              awBtnRow.append(applyPostureBtn, applyStatus);
+              postureBox.append(awBtnRow);
+              aiWatchCard.append(postureBox);
+
+              var awTbl = mkRespTbl(
+                "AI CapEx and Private Credit live watchpoints",
+                [
+                  "Watchpoint",
+                  "Pillar",
+                  "Status",
+                  "Live Primary Reading (As Of)",
+                  "Threshold & Portfolio Decision Action",
+                ],
+                aiCreditEval.watchpoints.map(function (wp) {
+                  var bCls =
+                    wp.status === "STRESSED"
+                      ? "badge bad"
+                      : wp.status === "ELEVATED"
+                        ? "badge amber"
+                        : wp.status === "CONTAINED"
+                          ? "badge ok"
+                          : "badge cyan";
+                  return {
+                    cells: [
+                      wp.name,
+                      wp.pillarLabel,
+                      { text: wp.status, badgeCls: bCls },
+                      wp.reading + (wp.asOf ? " (" + wp.asOf + ")" : ""),
+                      wp.decisionAction + " [" + wp.triggerRule + "]",
+                    ],
+                  };
+                }),
+                null,
+                "v94-watch-table",
+              );
+              aiWatchCard.append(awTbl);
+
+              var calDetails = el("details", null, "controls-drawer");
+              calDetails.id = "v94-calibration-details";
+              calDetails.open = Boolean(state.aiCreditCalibrationOpen);
+              calDetails.addEventListener("toggle", function () {
+                state.aiCreditCalibrationOpen = Boolean(calDetails.open);
+              });
+              calDetails.append(
+                el(
+                  "summary",
+                  "Systemic Calibration — Why Sector Shakeout != 2008 Collapse (IMF / BIS / Fed / Fitch)",
+                ),
+              );
+              var calInner = el("div", null, "v87-stack");
+              calInner.style.marginTop = "8px";
+              calInner.append(
+                mkRespTbl(
+                  "Headline claim vs primary institutional data calibration",
+                  [
+                    "Alarmist Claim / Narrative",
+                    "Primary Institutional Evidence (IMF / BIS / Fed / Fitch / S&P)",
+                    "Exact Re-Rating Trigger That Would Change Our Mind",
+                  ],
+                  aiCreditEval.calibrationRows.map(function (row) {
+                    return {
+                      cells: [row.claim, row.primaryData, row.watchTrigger],
+                    };
+                  }),
+                  null,
+                  "v94-calibration-table",
+                ),
+              );
+              calDetails.append(calInner);
+              aiWatchCard.append(calDetails);
+            } else {
+              aiWatchCard.append(
+                el(
+                  "p",
+                  "No verified FRED + Yahoo AI-Credit Watch snapshot baked yet (fail-closed — zero guessed readings).",
+                  "v87-note",
+                ),
+              );
+            }
+
             var activeXray = computeActiveXRay();
             var thesisCard = el("details", null, "controls-drawer");
             thesisCard.id = "v93-thesis-review-details";
@@ -10362,13 +11485,6 @@
             );
             thesisCard.append(thesisSum);
             if (ta && typeof ta.buildThesisReviewAndBrief === "function") {
-              var activeAsOfDate =
-                (sim.snapshot &&
-                  (sim.snapshot.asOfDate ||
-                    (/^\d{4}-\d{2}-\d{2}$/.test(sim.snapshot.id)
-                      ? sim.snapshot.id
-                      : null))) ||
-                "2026-12-16";
               var rev = ta.buildThesisReviewAndBrief({
                 tierLabel: sim.tier.label,
                 portfolioUsd: sim.tier.portfolioUsd,
@@ -10380,6 +11496,7 @@
                 mtsFactorIntensity: f.factorIntensity,
                 macroOdds: macroOdds,
                 xray: activeXray,
+                aiCreditWatch: aiCreditEval,
               });
               var thesisInner = el("div", null, "v87-stack");
               thesisInner.style.marginTop = "8px";
@@ -10475,7 +11592,7 @@
               thesisCard.append(thesisInner);
             }
 
-            wrapP.append(pCard, hCard, twCard, macroCard, thesisCard);
+            wrapP.append(pCard, hCard, twCard, aiWatchCard, macroCard, thesisCard);
             host.append(wrapP);
           } else if (state.activeTab === "tab-ranked") {
             var wrap1 = el("div", null, "v87-stack");
