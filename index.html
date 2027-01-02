@@ -1400,9 +1400,9 @@
             <div class="quant-three-col">
               <!-- CARD 1: BLACK-SCHOLES -->
               <div class="v87-card" style="align-content: start">
-                <h3 class="v87-subhead" style="color: var(--cyan)"
-                  >1 &middot; Black-Scholes Greeks &amp; Payoff</h3
-                >
+                <h3 class="v87-subhead" style="color: var(--cyan)">
+                  1 &middot; Black-Scholes Greeks &amp; Payoff
+                </h3>
                 <div class="quant-input-grid" style="font-size: 12px">
                   <label
                     for="v72-bs-strategy"
@@ -1589,9 +1589,9 @@
 
               <!-- CARD 2: KELLY CRITERION -->
               <div class="v87-card" style="align-content: start">
-                <h3 class="v87-subhead" style="color: var(--ok)"
-                  >2 &middot; Kelly Criterion &amp; Risk-of-Ruin Sizer</h3
-                >
+                <h3 class="v87-subhead" style="color: var(--ok)">
+                  2 &middot; Kelly Criterion &amp; Risk-of-Ruin Sizer
+                </h3>
                 <div class="quant-input-grid" style="font-size: 12px">
                   <label for="v72-kelly-win" style="display: grid; gap: 3px"
                     >Win Rate (%)
@@ -1741,9 +1741,9 @@
 
               <!-- CARD 3: PARAMETRIC VAR -->
               <div class="v87-card" style="align-content: start">
-                <h3 class="v87-subhead" style="color: var(--amber)"
-                  >3 &middot; Parametric VaR &amp; Crash Stress Matrix</h3
-                >
+                <h3 class="v87-subhead" style="color: var(--amber)">
+                  3 &middot; Parametric VaR &amp; Crash Stress Matrix
+                </h3>
                 <div class="quant-input-grid" style="font-size: 12px">
                   <label for="v72-var-val" style="display: grid; gap: 3px"
                     >Portfolio ($)
@@ -1875,13 +1875,13 @@
               style="margin-top: 10px; align-content: start"
             >
               <div class="panel-head">
-                <h3 class="v87-subhead" style="color: var(--amber)"
-                  >4 &middot; Portfolio Risk X-Ray &amp; Ledoit-Wolf Optimizer
-                  (Risk Parity &middot; Min-Var &middot; CVaR &middot;
-                  N_eff)</h3
-                >
+                <h3 class="v87-subhead" style="color: var(--amber)">
+                  4 &middot; Portfolio Risk X-Ray &amp; Ledoit-Wolf Optimizer
+                  (Risk Parity &middot; Min-Var &middot; CVaR &middot; N_eff)
+                </h3>
                 <span class="badge cyan" id="v93-xray-context"
-                  >Active: $20,000,000 &middot; VIX 23.81 &middot; F_MTS 0.74</span
+                  >Active: $20,000,000 &middot; VIX 23.81 &middot; F_MTS
+                  0.74</span
                 >
               </div>
               <p class="v87-note" id="v93-xray-note">
@@ -2169,85 +2169,89 @@
 
         var MACRO_ODDS_SNAPSHOT =
           /* MACRO_ODDS_START */
-{
-  "available": true,
-  "isForecast": false,
-  "asOfDate": "2027-01-02",
-  "source": "Polymarket Gamma Public Search (zero-key)",
-  "framing": "Market-implied prices from open prediction markets — not forecasts or investment advice.",
-  "markets": [
-    {
-      "bucket": "Fed Policy",
-      "eventTitle": "Fed Decision in January?",
-      "slug": "fed-decision-in-january-20260729233815502",
-      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-      "outcomeLabel": "Yes",
-      "yesProbPct": 90.5,
-      "oneWeekShiftPct": 2,
-      "volumeUsd": 9975131,
-      "endDate": "2027-01-28"
-    },
-    {
-      "bucket": "Fed Policy",
-      "eventTitle": "Fed Decision in January?",
-      "slug": "fed-decision-in-january-20260729233815502",
-      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-      "outcomeLabel": "Yes",
-      "yesProbPct": 8.5,
-      "oneWeekShiftPct": -2,
-      "volumeUsd": 7570129,
-      "endDate": "2027-01-28"
-    },
-    {
-      "bucket": "Fed Cuts",
-      "eventTitle": "How many Fed rate cuts in 2027?",
-      "slug": "how-many-fed-rate-cuts-in-2027",
-      "question": "Will no Fed rate cuts happen in 2027?",
-      "outcomeLabel": "Yes",
-      "yesProbPct": 39.5,
-      "oneWeekShiftPct": -8,
-      "volumeUsd": 178165,
-      "endDate": "2028-01-01"
-    },
-    {
-      "bucket": "US Recession",
-      "eventTitle": "US recession by end of 2027?",
-      "slug": "us-recession-by-end-of-2027-20260807185409760",
-      "question": "US recession by end of 2027?",
-      "outcomeLabel": "Yes",
-      "yesProbPct": 26.5,
-      "oneWeekShiftPct": -1,
-      "volumeUsd": 82981,
-      "endDate": "2027-12-31"
-    },
-    {
-      "bucket": "S&P 500 Bear",
-      "eventTitle": "S&P 500 bear market by...?",
-      "slug": "sp-500-bear-market-by",
-      "question": "Will the S&P 500 close in a bear market by March 31, 2027?",
-      "outcomeLabel": "Yes",
-      "yesProbPct": 18.5,
-      "oneWeekShiftPct": -2,
-      "volumeUsd": 34037,
-      "endDate": "2027-04-01"
-    },
-    {
-      "bucket": "S&P 500 Bear",
-      "eventTitle": "S&P 500 bear market by...?",
-      "slug": "sp-500-bear-market-by",
-      "question": "Will the S&P 500 close in a bear market by June 30, 2027?",
-      "outcomeLabel": "Yes",
-      "yesProbPct": 39.5,
-      "oneWeekShiftPct": -11,
-      "volumeUsd": 4530,
-      "endDate": "2027-07-01"
-    }
-  ],
-  "errors": []
-}
-          /* MACRO_ODDS_END */;
+          {
+            available: true,
+            isForecast: false,
+            asOfDate: "2026-12-31",
+            source: "Polymarket Gamma Public Search (zero-key)",
+            framing:
+              "Market-implied prices from open prediction markets — not forecasts or investment advice.",
+            markets: [
+              {
+                bucket: "Fed Policy",
+                eventTitle: "Fed Decision in January?",
+                slug: "fed-decision-in-january-20260729233815502",
+                question:
+                  "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+                outcomeLabel: "Yes",
+                yesProbPct: 88.5,
+                oneWeekShiftPct: 1,
+                volumeUsd: 8919255,
+                endDate: "2027-01-28",
+              },
+              {
+                bucket: "Fed Policy",
+                eventTitle: "Fed Decision in January?",
+                slug: "fed-decision-in-january-20260729233815502",
+                question:
+                  "Will there be no change in Fed interest rates after the January 2027 meeting?",
+                outcomeLabel: "Yes",
+                yesProbPct: 11.5,
+                oneWeekShiftPct: 1,
+                volumeUsd: 7055504,
+                endDate: "2027-01-28",
+              },
+              {
+                bucket: "Fed Cuts",
+                eventTitle: "How many Fed rate cuts in 2027?",
+                slug: "how-many-fed-rate-cuts-in-2027",
+                question: "Will no Fed rate cuts happen in 2027?",
+                outcomeLabel: "Yes",
+                yesProbPct: 43.5,
+                oneWeekShiftPct: -9,
+                volumeUsd: 171514,
+                endDate: "2028-01-01",
+              },
+              {
+                bucket: "US Recession",
+                eventTitle: "US recession by end of 2027?",
+                slug: "us-recession-by-end-of-2027-20260807185409760",
+                question: "US recession by end of 2027?",
+                outcomeLabel: "Yes",
+                yesProbPct: 29,
+                oneWeekShiftPct: -1.5,
+                volumeUsd: 78526,
+                endDate: "2027-12-31",
+              },
+              {
+                bucket: "S&P 500 Bear",
+                eventTitle: "S&P 500 bear market by...?",
+                slug: "sp-500-bear-market-by",
+                question:
+                  "Will the S&P 500 close in a bear market by March 31, 2027?",
+                outcomeLabel: "Yes",
+                yesProbPct: 18,
+                oneWeekShiftPct: 0.5,
+                volumeUsd: 28436,
+                endDate: "2027-04-01",
+              },
+              {
+                bucket: "S&P 500 Bear",
+                eventTitle: "S&P 500 bear market by...?",
+                slug: "sp-500-bear-market-by",
+                question:
+                  "Will the S&P 500 close in a bear market by June 30, 2027?",
+                outcomeLabel: "Yes",
+                yesProbPct: 40.5,
+                oneWeekShiftPct: 2.5,
+                volumeUsd: 4095,
+                endDate: "2027-07-01",
+              },
+            ],
+            errors: [],
+          };
 
-        var AI_CREDIT_WATCH_SNAPSHOT =
+        /* MACRO_ODDS_END */ var AI_CREDIT_WATCH_SNAPSHOT =
           /* AI_CREDIT_WATCH_START */
 {
   "available": true,
@@ -2256,7 +2260,7 @@
   "source": "Federal Reserve FRED CSV + Yahoo Finance v8 Public Charts (zero-key, baked at build time)",
   "framing": "Primary macro/credit telemetry and market prices paired with dated institutional benchmarks — examples for learning, not forecasts or investment advice.",
   "fredCount": 9,
-  "proxyCount": 10,
+  "proxyCount": 12,
   "fred": {
     "cccOasBps": {
       "id": "BAMLH0A3HYC",
@@ -2422,6 +2426,28 @@
       "ret20dPct": -11.1,
       "sessions": 251
     },
+    "SMH": {
+      "symbol": "SMH",
+      "group": "ai_infra",
+      "label": "VanEck Semiconductor ETF (AI Hardware Sellers)",
+      "asOfDate": "2026-12-31",
+      "close": 431.04,
+      "high52w": 668.91,
+      "drawdownFrom52wPct": -35.6,
+      "ret20dPct": -5.4,
+      "sessions": 251
+    },
+    "IGV": {
+      "symbol": "IGV",
+      "group": "ai_buyers",
+      "label": "iShares Expanded Tech-Software ETF (Token Buyers)",
+      "asOfDate": "2026-12-31",
+      "close": 104.72,
+      "high52w": 112.67,
+      "drawdownFrom52wPct": -7.1,
+      "ret20dPct": 4.3,
+      "sessions": 251
+    },
     "SPY": {
       "symbol": "SPY",
       "group": "breadth",
@@ -2460,13 +2486,17 @@
     "privateCreditGlobalSizeRangeT": "$1.5T-$2.5T",
     "privateCreditFundLeverageRange": "0.2x-0.8x (\u003c=1.5x portfolio)",
     "gfc2008BankLeverageRange": "30x-40x overnight wholesale",
-    "structuralSource": "IMF GFSR / BIS NBFI & AI Financing / Federal Reserve FSR (2026)"
+    "structuralSource": "IMF GFSR / BIS NBFI & AI Financing / Federal Reserve FSR (2026)",
+    "tokenDeflationAnnualRate": "10x-13x/yr",
+    "frontierUncachedOutputRangeUsd": "$40-$50/M (Chamath cited $56)",
+    "frontierCachedInputRangeUsd": "$0.10-$0.25/M (95%-97.5% cache discount)",
+    "openWeightBudgetRangeUsd": "$0.15-$1.50/M (DeepSeek/Qwen/Flash/Luna)",
+    "tokenPriceElasticityNote": "~1.0 (Fading Jevons: volume surge offsets price drops, flattening infra dollar revenue)",
+    "tokenEconSource": "Epoch AI / Jan 2027 Provider Rate Cards / CNBC Squawk Box (fact-checked)"
   },
   "errors": []
 }
-          /* AI_CREDIT_WATCH_END */;
-
-        var HEDGE_SNAPSHOTS = {
+          /* AI_CREDIT_WATCH_END */ var HEDGE_SNAPSHOTS = {
           /* DAILY_SNAPSHOT_START */
           "latest": {
             "id": "latest",
@@ -6165,9 +6195,15 @@
   }
 
   function sanitizePlainText(raw, maxLen) {
-    var lim = Number.isFinite(Number(maxLen)) && Number(maxLen) > 0 ? Math.floor(Number(maxLen)) : 240;
+    var lim =
+      Number.isFinite(Number(maxLen)) && Number(maxLen) > 0
+        ? Math.floor(Number(maxLen))
+        : 240;
     var cleaned = String(raw == null ? "" : raw)
-      .replace(/[<>`\u0000-\u001F\u007F\u200B-\u200F\u2028\u2029\u202A-\u202E\u2066-\u2069\uFEFF]/g, "")
+      .replace(
+        /[<>`\u0000-\u001F\u007F\u200B-\u200F\u2028\u2029\u202A-\u202E\u2066-\u2069\uFEFF]/g,
+        "",
+      )
       .replace(/\s+/g, " ")
       .trim();
     return cleaned.length > lim ? cleaned.slice(0, lim) : cleaned;
@@ -6179,7 +6215,12 @@
     for (var i = 1; i < closes.length; i++) {
       var prev = Number(closes[i - 1]);
       var cur = Number(closes[i]);
-      if (!Number.isFinite(prev) || !Number.isFinite(cur) || prev <= 0 || cur <= 0) {
+      if (
+        !Number.isFinite(prev) ||
+        !Number.isFinite(cur) ||
+        prev <= 0 ||
+        cur <= 0
+      ) {
         return { error: "non-positive or non-finite price in return series" };
       }
       out.push(cur / prev - 1);
@@ -6215,14 +6256,25 @@
     var maps = [];
     for (var s = 0; s < seriesList.length; s++) {
       var ser = seriesList[s];
-      if (!ser || !Array.isArray(ser.dates) || !Array.isArray(ser.values) || ser.dates.length !== ser.values.length) {
+      if (
+        !ser ||
+        !Array.isArray(ser.dates) ||
+        !Array.isArray(ser.values) ||
+        ser.dates.length !== ser.values.length
+      ) {
         return { error: "malformed price series at index " + s };
       }
       var m = Object.create(null);
       for (var k = 0; k < ser.dates.length; k++) {
         var dt = String(ser.dates[k] || "").trim();
         var v = ser.values[k];
-        if (dt && v !== null && v !== undefined && Number.isFinite(Number(v)) && Number(v) > 0) {
+        if (
+          dt &&
+          v !== null &&
+          v !== undefined &&
+          Number.isFinite(Number(v)) &&
+          Number(v) > 0
+        ) {
           m[dt] = Number(v);
         }
       }
@@ -6337,14 +6389,21 @@
     for (var r3 = 0; r3 < p; r3++) {
       sigma[r3] = new Array(p);
       for (var c3 = 0; c3 < p; c3++) {
-        sigma[r3][c3] = normZero((1 - shrinkage) * s[r3][c3] + (r3 === c3 ? shrinkage * m : 0));
+        sigma[r3][c3] = normZero(
+          (1 - shrinkage) * s[r3][c3] + (r3 === c3 ? shrinkage * m : 0),
+        );
       }
     }
     return { sigma: sigma, shrinkage: normZero(shrinkage) };
   }
 
   function varianceShares(sigma, weights) {
-    if (!Array.isArray(sigma) || !Array.isArray(weights) || sigma.length !== weights.length || sigma.length === 0) {
+    if (
+      !Array.isArray(sigma) ||
+      !Array.isArray(weights) ||
+      sigma.length !== weights.length ||
+      sigma.length === 0
+    ) {
       return null;
     }
     var sw = matVec(sigma, weights);
@@ -6413,7 +6472,10 @@
       var above = total(lo);
       var below = total(hi);
       if (above >= 1 - 1e-12 && below <= 1 + 1e-12) {
-        var tau = above === below ? lo : lo + ((above - 1) / (above - below)) * (hi - lo);
+        var tau =
+          above === below
+            ? lo
+            : lo + ((above - 1) / (above - below)) * (hi - lo);
         return at(tau);
       }
     }
@@ -6581,13 +6643,21 @@
     var perYear = clampFinite(priceSeries && priceSeries.perYear, 12, 365, 252);
     var dates = (priceSeries && priceSeries.dates) || [];
     var values = (priceSeries && priceSeries.values) || [];
-    var label = sanitizePlainText((priceSeries && priceSeries.label) || "Series", 80);
+    var label = sanitizePlainText(
+      (priceSeries && priceSeries.label) || "Series",
+      80,
+    );
 
     var cleanDates = [];
     var cleanVals = [];
     for (var i = 0; i < dates.length; i++) {
       var v = values[i];
-      if (v !== null && v !== undefined && Number.isFinite(Number(v)) && Number(v) > 0) {
+      if (
+        v !== null &&
+        v !== undefined &&
+        Number.isFinite(Number(v)) &&
+        Number(v) > 0
+      ) {
         cleanDates.push(String(dates[i]));
         cleanVals.push(Number(v));
       }
@@ -6613,7 +6683,9 @@
         sharpe: null,
         sortino: null,
         calmar: null,
-        notes: ["Fewer than 2 valid positive closes; risk metrics cannot be computed."],
+        notes: [
+          "Fewer than 2 valid positive closes; risk metrics cannot be computed.",
+        ],
       };
     }
 
@@ -6627,7 +6699,10 @@
     var toDate = cleanDates[cleanDates.length - 1];
     var totalRet = cleanVals[cleanVals.length - 1] / cleanVals[0] - 1;
 
-    var spanDays = (Date.parse(toDate + "T00:00:00Z") - Date.parse(fromDate + "T00:00:00Z")) / 86400000;
+    var spanDays =
+      (Date.parse(toDate + "T00:00:00Z") -
+        Date.parse(fromDate + "T00:00:00Z")) /
+      86400000;
     var annRet =
       Number.isFinite(spanDays) && spanDays >= 90
         ? Math.pow(1 + totalRet, 365.25 / spanDays) - 1
@@ -6721,7 +6796,13 @@
       if (downStd > 1e-12) sortino = roundTo(annMeanExcess / downStd, 2);
       if (annRet !== null && maxDd > 1e-9) calmar = roundTo(annRet / maxDd, 2);
     } else {
-      notes.push("Needs at least " + LEAST.volatility + " daily returns for volatility, Sharpe, and Sortino (have " + n + ").");
+      notes.push(
+        "Needs at least " +
+          LEAST.volatility +
+          " daily returns for volatility, Sharpe, and Sortino (have " +
+          n +
+          ").",
+      );
     }
 
     var var95 = null;
@@ -6743,10 +6824,22 @@
       cvar95 = roundTo(Math.max(0, -(tailSum95 / k95)) * 100, 2);
       cvar99 = roundTo(Math.max(0, -(tailSum99 / k99)) * 100, 2);
       if (n < LEAST.shortfall) {
-        notes.push("Expected shortfall (CVaR) uses " + n + " returns (<" + LEAST.shortfall + " full-year baseline); interpret tails cautiously.");
+        notes.push(
+          "Expected shortfall (CVaR) uses " +
+            n +
+            " returns (<" +
+            LEAST.shortfall +
+            " full-year baseline); interpret tails cautiously.",
+        );
       }
     } else {
-      notes.push("Needs at least " + LEAST.var + " daily returns for historical VaR and Expected Shortfall (have " + n + ").");
+      notes.push(
+        "Needs at least " +
+          LEAST.var +
+          " daily returns for historical VaR and Expected Shortfall (have " +
+          n +
+          ").",
+      );
     }
 
     return {
@@ -6758,7 +6851,8 @@
       total_return_pct: roundTo(totalRet * 100, 2),
       annualized_return_pct: annRet !== null ? roundTo(annRet * 100, 2) : null,
       volatility_pct: volAnnual !== null ? roundTo(volAnnual * 100, 2) : null,
-      volatility_20d_pct: vol20Annual !== null ? roundTo(vol20Annual * 100, 2) : null,
+      volatility_20d_pct:
+        vol20Annual !== null ? roundTo(vol20Annual * 100, 2) : null,
       max_drawdown:
         maxDd > 0
           ? {
@@ -6767,13 +6861,24 @@
               trough: cleanDates[ddTroughIdx],
               recovered: recoveredDate,
             }
-          : { depth_pct: 0, peak: fromDate, trough: fromDate, recovered: fromDate },
+          : {
+              depth_pct: 0,
+              peak: fromDate,
+              trough: fromDate,
+              recovered: fromDate,
+            },
       var_95_1d_pct: var95,
       var_99_1d_pct: var99,
       shortfall_95_1d_pct: cvar95,
       shortfall_99_1d_pct: cvar99,
-      best_day: { date: cleanDates[bestIdx + 1], return_pct: roundTo(rets[bestIdx] * 100, 2) },
-      worst_day: { date: cleanDates[worstIdx + 1], return_pct: roundTo(rets[worstIdx] * 100, 2) },
+      best_day: {
+        date: cleanDates[bestIdx + 1],
+        return_pct: roundTo(rets[bestIdx] * 100, 2),
+      },
+      worst_day: {
+        date: cleanDates[worstIdx + 1],
+        return_pct: roundTo(rets[worstIdx] * 100, 2),
+      },
       sharpe: sharpe,
       sortino: sortino,
       calmar: calmar,
@@ -6791,12 +6896,14 @@
     var seriesList = [];
     for (var i = 0; i < holdings.length; i++) {
       var w = Number(holdings[i].weight);
-      if (!Number.isFinite(w) || w < 0) return { error: "invalid non-negative weight at index " + i };
+      if (!Number.isFinite(w) || w < 0)
+        return { error: "invalid non-negative weight at index " + i };
       rawWeights.push(w);
       weightSum += w;
       seriesList.push(holdings[i].series);
     }
-    if (weightSum <= 0) return { error: "holding weights must sum to a positive number" };
+    if (weightSum <= 0)
+      return { error: "holding weights must sum to a positive number" };
     var weights = rawWeights.map(function (w) {
       return w / weightSum;
     });
@@ -6805,7 +6912,12 @@
     if (aligned.error) return aligned;
     var nDates = aligned.dates.length;
     if (nDates - 1 < LEAST.volatility) {
-      return { error: "aligned holdings share fewer than " + LEAST.volatility + " daily returns" };
+      return {
+        error:
+          "aligned holdings share fewer than " +
+          LEAST.volatility +
+          " daily returns",
+      };
     }
     var retCols = [];
     for (var c = 0; c < aligned.columns.length; c++) {
@@ -6818,7 +6930,8 @@
     var portVals = [100];
     for (var t = 0; t < nRets; t++) {
       var dayRet = 0;
-      for (var h = 0; h < weights.length; h++) dayRet += weights[h] * retCols[h][t];
+      for (var h = 0; h < weights.length; h++)
+        dayRet += weights[h] * retCols[h][t];
       portVals.push(portVals[portVals.length - 1] * (1 + dayRet));
     }
 
@@ -6829,7 +6942,12 @@
     }
 
     var portRisk = riskOf(
-      { label: "Portfolio (Daily Rebalanced)", dates: aligned.dates, values: portVals, perYear: perYear },
+      {
+        label: "Portfolio (Daily Rebalanced)",
+        dates: aligned.dates,
+        values: portVals,
+        perYear: perYear,
+      },
       options,
     );
     var sampleCov = covariance(retCols);
@@ -6842,7 +6960,10 @@
       var stdR = Math.sqrt(Math.max(0, sampleCov[r][r]));
       for (var col = 0; col < retCols.length; col++) {
         var stdC = Math.sqrt(Math.max(0, sampleCov[col][col]));
-        corr[r][col] = stdR > 1e-12 && stdC > 1e-12 ? roundTo(sampleCov[r][col] / (stdR * stdC), 3) : null;
+        corr[r][col] =
+          stdR > 1e-12 && stdC > 1e-12
+            ? roundTo(sampleCov[r][col] / (stdR * stdC), 3)
+            : null;
       }
     }
 
@@ -6882,7 +7003,9 @@
     var cap = clampFinite(options.maxWeightCap, 0.2, 1, 0.65);
 
     if (!Array.isArray(sleeves) || sleeves.length < 2) {
-      return { error: "at least 2 sleeves required for portfolio optimization" };
+      return {
+        error: "at least 2 sleeves required for portfolio optimization",
+      };
     }
     var cols = [];
     var labels = [];
@@ -6890,8 +7013,15 @@
     var wSum = 0;
     for (var i = 0; i < sleeves.length; i++) {
       var s = sleeves[i];
-      if (!s || !Array.isArray(s.returns) || s.returns.length < LEAST.volatility) {
-        return { error: "sleeve " + i + " needs at least " + LEAST.volatility + " returns" };
+      if (
+        !s ||
+        !Array.isArray(s.returns) ||
+        s.returns.length < LEAST.volatility
+      ) {
+        return {
+          error:
+            "sleeve " + i + " needs at least " + LEAST.volatility + " returns",
+        };
       }
       cols.push(s.returns);
       labels.push(sanitizePlainText(s.label || "Sleeve " + (i + 1), 60));
@@ -7052,10 +7182,24 @@
       var shock = day >= 110 && day < 124 ? -0.0085 * volScale : 0;
 
       var rCore = 0.00032 + 0.0092 * beta * volScale * zMkt + shock;
-      var rTech = 0.00046 + (0.0115 * zMkt + 0.0095 * zTech) * volScale * mtsMult + shock * 1.38;
-      var rCred = 0.00024 + (0.0038 * zMkt + 0.0034 * zCred) * creditStress + shock * 0.55;
-      var rFort = rfPct / 100 / 252 + 0.0024 * zGold - 0.0008 * zMkt + (shock < 0 ? 0.0012 : 0);
-      var rHedge = -0.00035 - 0.0185 * zMkt * volScale + 0.0045 * zTail + (shock < 0 ? -shock * 3.1 * mtsMult : 0);
+      var rTech =
+        0.00046 +
+        (0.0115 * zMkt + 0.0095 * zTech) * volScale * mtsMult +
+        shock * 1.38;
+      var rCred =
+        0.00024 +
+        (0.0038 * zMkt + 0.0034 * zCred) * creditStress +
+        shock * 0.55;
+      var rFort =
+        rfPct / 100 / 252 +
+        0.0024 * zGold -
+        0.0008 * zMkt +
+        (shock < 0 ? 0.0012 : 0);
+      var rHedge =
+        -0.00035 -
+        0.0185 * zMkt * volScale +
+        0.0045 * zTail +
+        (shock < 0 ? -shock * 3.1 * mtsMult : 0);
 
       var dayRets = [rCore, rTech, rCred, rFort, rHedge];
       for (var k = 0; k < 5; k++) {
@@ -7082,7 +7226,11 @@
     var portRisk = portfolioRiskOf(holdings, { riskFreePct: rfPct });
     var opt = optimizePortfolio(
       sleeveLabels.map(function (lbl, idx) {
-        return { label: lbl, returns: retCols[idx], weight: sleeveWeights[idx] };
+        return {
+          label: lbl,
+          returns: retCols[idx],
+          weight: sleeveWeights[idx],
+        };
       }),
       { riskFreePct: rfPct, maxWeightCap: 0.65, perYear: 252 },
     );
@@ -7093,9 +7241,15 @@
         currentWeightPct: portRisk.holdings[idx].weight_pct,
         currentUsd: Math.round(portfolioUsd * sleeveWeights[idx]),
         varianceSharePct: portRisk.holdings[idx].variance_share_pct,
-        minVarWeightPct: opt.minVariance ? opt.minVariance.weightsPct[idx] : null,
-        riskParityWeightPct: opt.riskParity ? opt.riskParity.weightsPct[idx] : null,
-        maxSharpeWeightPct: opt.maxSharpe ? opt.maxSharpe.weightsPct[idx] : null,
+        minVarWeightPct: opt.minVariance
+          ? opt.minVariance.weightsPct[idx]
+          : null,
+        riskParityWeightPct: opt.riskParity
+          ? opt.riskParity.weightsPct[idx]
+          : null,
+        maxSharpeWeightPct: opt.maxSharpe
+          ? opt.maxSharpe.weightsPct[idx]
+          : null,
       };
     });
 
@@ -7115,7 +7269,9 @@
     var eq = Number(inp.equity_value);
     var debt = Number(inp.debt_value);
     if (!Number.isFinite(eq) || eq <= 0 || !Number.isFinite(debt) || debt < 0) {
-      return { error: "Equity value must be positive and debt value non-negative." };
+      return {
+        error: "Equity value must be positive and debt value non-negative.",
+      };
     }
     var rf = clampFinite(inp.risk_free_pct, 0, 20, 4.5);
     var beta = clampFinite(inp.beta, 0, 4, 1.1);
@@ -7146,7 +7302,14 @@
       return { error: "Discount rate must be >= 1% (in percent, e.g. 9.3)." };
     }
     if (!Number.isFinite(growth) || growth >= discount) {
-      return { error: "Terminal growth rate (" + growth + "%) must be strictly below discount rate (" + discount + "%)." };
+      return {
+        error:
+          "Terminal growth rate (" +
+          growth +
+          "%) must be strictly below discount rate (" +
+          discount +
+          "%).",
+      };
     }
 
     var flows = [];
@@ -7157,7 +7320,12 @@
           return { error: "All annual flows must be finite numbers." };
         }
       }
-    } else if (Number.isFinite(Number(inp.base)) && Number(inp.base) > 0 && Array.isArray(inp.stages) && inp.stages.length > 0) {
+    } else if (
+      Number.isFinite(Number(inp.base)) &&
+      Number(inp.base) > 0 &&
+      Array.isArray(inp.stages) &&
+      inp.stages.length > 0
+    ) {
       var cur = Number(inp.base);
       for (var s = 0; s < inp.stages.length; s++) {
         var yrs = clampFinite(inp.stages[s].years, 1, 20, 5);
@@ -7168,7 +7336,10 @@
         }
       }
     } else {
-      return { error: "Provide explicit annual flows or a positive base flow with growth stages." };
+      return {
+        error:
+          "Provide explicit annual flows or a positive base flow with growth stages.",
+      };
     }
 
     function evalCore(rPct, gPct) {
@@ -7203,7 +7374,10 @@
     }
 
     var core = evalCore(discount, growth);
-    var termShare = core.enterprise_value !== 0 ? (core.present_value_of_terminal / core.enterprise_value) * 100 : 0;
+    var termShare =
+      core.enterprise_value !== 0
+        ? (core.present_value_of_terminal / core.enterprise_value) * 100
+        : 0;
     var notes = [];
     if (termShare > TERMINAL_HEAVY_PCT) {
       notes.push(
@@ -7213,17 +7387,29 @@
       );
     }
     if (core.equity_value <= 0) {
-      notes.push("Enterprise value does not cover net debt: implied equity value is non-positive.");
+      notes.push(
+        "Enterprise value does not cover net debt: implied equity value is non-positive.",
+      );
     }
 
     var grid = null;
-    if (inp.grid && Array.isArray(inp.grid.discount_pcts) && Array.isArray(inp.grid.growth_pcts)) {
+    if (
+      inp.grid &&
+      Array.isArray(inp.grid.discount_pcts) &&
+      Array.isArray(inp.grid.growth_pcts)
+    ) {
       grid = {
         discount_pcts: inp.grid.discount_pcts.slice(),
         growth_pcts: inp.grid.growth_pcts.slice(),
         equity_values: inp.grid.discount_pcts.map(function (rVal) {
           return inp.grid.growth_pcts.map(function (gVal) {
-            if (!Number.isFinite(rVal) || !Number.isFinite(gVal) || rVal < 1 || gVal >= rVal) return null;
+            if (
+              !Number.isFinite(rVal) ||
+              !Number.isFinite(gVal) ||
+              rVal < 1 ||
+              gVal >= rVal
+            )
+              return null;
             return roundTo(evalCore(rVal, gVal).equity_value, 0);
           });
         }),
@@ -7239,7 +7425,10 @@
       enterprise_value: roundTo(core.enterprise_value, 0),
       terminal_share_pct: roundTo(termShare, 1),
       equity_value: roundTo(core.equity_value, 0),
-      per_share: Number.isFinite(shares) && shares > 0 ? roundTo(core.equity_value / shares, 2) : null,
+      per_share:
+        Number.isFinite(shares) && shares > 0
+          ? roundTo(core.equity_value / shares, 2)
+          : null,
       grid: grid,
       notes: notes,
     };
@@ -7259,7 +7448,8 @@
     var bearProb = clampFinite(p.bearProb12mPct, 0, 100, 24.5);
     var corr10Prob = clampFinite(p.correction10Plus12mPct, 0, 100, 62.0);
     var mtsFactor = clampFinite(p.mtsFactorIntensity, 0, 2, 0.72);
-    var macroOdds = p.macroOdds && typeof p.macroOdds === "object" ? p.macroOdds : null;
+    var macroOdds =
+      p.macroOdds && typeof p.macroOdds === "object" ? p.macroOdds : null;
     var xray = p.xray && typeof p.xray === "object" ? p.xray : null;
     var aiCreditEval =
       p.aiCreditWatch && typeof p.aiCreditWatch === "object"
@@ -7282,7 +7472,14 @@
         n: 2,
         id: "e2",
         tool: "mark_to_swap_model",
-        label: "F_MTS=" + mtsFactor.toFixed(2) + ", 12M >=10% " + corr10Prob.toFixed(1) + "% / >=20% " + bearProb.toFixed(1) + "%",
+        label:
+          "F_MTS=" +
+          mtsFactor.toFixed(2) +
+          ", 12M >=10% " +
+          corr10Prob.toFixed(1) +
+          "% / >=20% " +
+          bearProb.toFixed(1) +
+          "%",
         source: "computed",
         asOf: asOfDate,
       },
@@ -7291,12 +7488,18 @@
     var polySpxBear = null;
     var polyRecession = null;
     var polyFed = null;
-    if (macroOdds && macroOdds.available && Array.isArray(macroOdds.markets) && macroOdds.markets.length > 0) {
+    if (
+      macroOdds &&
+      macroOdds.available &&
+      Array.isArray(macroOdds.markets) &&
+      macroOdds.markets.length > 0
+    ) {
       for (var mi = 0; mi < macroOdds.markets.length; mi++) {
         var mk = macroOdds.markets[mi];
         if (!mk || typeof mk !== "object") continue;
         var mkText = (mk.bucket || "") + " " + (mk.question || "");
-        if (!polySpxBear && /bear market|s&p 500|sp 500/i.test(mkText)) polySpxBear = mk;
+        if (!polySpxBear && /bear market|s&p 500|sp 500/i.test(mkText))
+          polySpxBear = mk;
         if (!polyRecession && /recession/i.test(mkText)) polyRecession = mk;
         if (!polyFed && /fed/i.test(mkText)) polyFed = mk;
       }
@@ -7304,7 +7507,9 @@
         n: sources.length + 1,
         id: "e" + (sources.length + 1),
         tool: "prediction_markets",
-        label: macroOdds.markets.length + " active macro contracts (market-implied prices, not forecasts)",
+        label:
+          macroOdds.markets.length +
+          " active macro contracts (market-implied prices, not forecasts)",
         source: "Polymarket",
         asOf: sanitizePlainText(macroOdds.asOfDate || asOfDate, 20),
       });
@@ -7314,20 +7519,24 @@
     var xrayCitation = "[2]";
     if (hasXray) {
       var pr = xray.portfolioRisk;
-      var effW = pr.effective_holdings && pr.effective_holdings.by_weight != null ? pr.effective_holdings.by_weight : "n/a";
-      var effR = pr.effective_holdings && pr.effective_holdings.by_risk != null ? pr.effective_holdings.by_risk : "n/a";
-      var cvar95 = pr.risk && pr.risk.shortfall_95_1d_pct != null ? pr.risk.shortfall_95_1d_pct + "%" : "n/a";
+      var effW =
+        pr.effective_holdings && pr.effective_holdings.by_weight != null
+          ? pr.effective_holdings.by_weight
+          : "n/a";
+      var effR =
+        pr.effective_holdings && pr.effective_holdings.by_risk != null
+          ? pr.effective_holdings.by_risk
+          : "n/a";
+      var cvar95 =
+        pr.risk && pr.risk.shortfall_95_1d_pct != null
+          ? pr.risk.shortfall_95_1d_pct + "%"
+          : "n/a";
       sources.push({
         n: sources.length + 1,
         id: "e" + (sources.length + 1),
         tool: "portfolio_risk_xray",
         label:
-          "N_eff weight=" +
-          effW +
-          " vs risk=" +
-          effR +
-          ", 95% CVaR=" +
-          cvar95,
+          "N_eff weight=" + effW + " vs risk=" + effR + ", 95% CVaR=" + cvar95,
         source: "computed (Ledoit-Wolf)",
         asOf: asOfDate,
       });
@@ -7349,7 +7558,11 @@
 
     var polyCitation = polySpxBear || polyRecession || polyFed ? "[3]" : "[2]";
     var volRegimeDesc =
-      vixRef < 18 ? "low implied vol" : vixRef < 25 ? "moderate implied vol" : "elevated implied vol";
+      vixRef < 18
+        ? "low implied vol"
+        : vixRef < 25
+          ? "moderate implied vol"
+          : "elevated implied vol";
     var volBaselineDesc =
       vixRef < 18
         ? "pricing a calm baseline"
@@ -7361,7 +7574,9 @@
       polySpxBear.oneWeekShiftPct != null &&
       String(polySpxBear.oneWeekShiftPct).trim() !== "" &&
       Number.isFinite(Number(polySpxBear.oneWeekShiftPct));
-    var polyShiftNum = hasPolyShift ? Number(polySpxBear.oneWeekShiftPct) : null;
+    var polyShiftNum = hasPolyShift
+      ? Number(polySpxBear.oneWeekShiftPct)
+      : null;
 
     var variantPerception =
       "Market benchmark sits at SPX " +
@@ -7378,9 +7593,9 @@
       bearProb.toFixed(1) +
       "% >=20% bear odds [2]." +
       (polySpxBear
-        ? " Open prediction markets price \"" +
+        ? ' Open prediction markets price "' +
           sanitizePlainText(polySpxBear.question, 90) +
-          "\" at " +
+          '" at ' +
           Number(polySpxBear.yesProbPct).toFixed(1) +
           "%" +
           (hasPolyShift
@@ -7431,9 +7646,9 @@
 
     var open = [
       polyFed
-        ? "Central bank timing remains unsettled: Polymarket prices \"" +
+        ? 'Central bank timing remains unsettled: Polymarket prices "' +
           sanitizePlainText(polyFed.question, 80) +
-          "\" at " +
+          '" at ' +
           Number(polyFed.yesProbPct).toFixed(1) +
           "% " +
           polyCitation +
@@ -7457,7 +7672,19 @@
       "]; (2) hedges monetized too early on a dead-cat bounce or allowed to expire unrolled into a Q4 liquidity air-pocket; (3) illiquid private-credit sleeves gated right when rebalancing cash was needed.";
 
     var sourceLines = sources.map(function (s) {
-      return "[" + s.n + "] " + s.tool + " " + s.label + " (" + s.source + ", as of " + s.asOf + ")";
+      return (
+        "[" +
+        s.n +
+        "] " +
+        s.tool +
+        " " +
+        s.label +
+        " (" +
+        s.source +
+        ", as of " +
+        s.asOf +
+        ")"
+      );
     });
 
     var briefLines = [
@@ -7479,10 +7706,15 @@
           Math.round(portfolioUsd).toLocaleString("en-US") +
           ") allocation & Mark-to-Swap hedge posture using four independent specialist lenses:",
         "1. **Macro Strategy:** Weigh current rates/spreads [1]" +
-          (polyFed || polyRecession ? " and Polymarket implied odds " + polyCitation : "") +
+          (polyFed || polyRecession
+            ? " and Polymarket implied odds " + polyCitation
+            : "") +
           " (framed as prices, not forecasts) against Fed liquidity and credit supply.",
         "2. **Equity Research:** Check hyperscaler CapEx vs. FCF durability, lease backlogs, and margin sensitivity" +
-          (hasAiCredit ? " against live AI/neocloud & BDC stress " + aiCreditCitation : "") +
+          (hasAiCredit
+            ? " against live AI/neocloud, BDC, and token-deflation (SMH vs. IGV) stress " +
+              aiCreditCitation
+            : "") +
           ".",
         "3. **Quant Research:** Audit variance concentration" +
           (hasXray ? " " + xrayCitation : "") +
@@ -7512,11 +7744,13 @@
    * so decisions respond to verified primary data rather than either complacency or alarmist "collapse" headlines.
    */
   function evaluateAiCreditWatch(watchSnapshot, activeParams) {
-    var snap = watchSnapshot && typeof watchSnapshot === "object" ? watchSnapshot : null;
+    var snap =
+      watchSnapshot && typeof watchSnapshot === "object" ? watchSnapshot : null;
     if (!snap || !snap.available) {
       return {
         available: false,
-        asOfDate: snap && snap.asOfDate ? sanitizePlainText(snap.asOfDate, 20) : null,
+        asOfDate:
+          snap && snap.asOfDate ? sanitizePlainText(snap.asOfDate, 20) : null,
         regimeId: "DATA_UNAVAILABLE",
         regimeLabel: "UNAVAILABLE (FAIL-CLOSED)",
         regimeBadgeCls: "badge amber",
@@ -7537,18 +7771,29 @@
     }
 
     var fred = snap.fred && typeof snap.fred === "object" ? snap.fred : {};
-    var px = snap.proxies && typeof snap.proxies === "object" ? snap.proxies : {};
-    var bm = snap.benchmarks && typeof snap.benchmarks === "object" ? snap.benchmarks : {};
-    var act = activeParams && typeof activeParams === "object" ? activeParams : {};
+    var px =
+      snap.proxies && typeof snap.proxies === "object" ? snap.proxies : {};
+    var bm =
+      snap.benchmarks && typeof snap.benchmarks === "object"
+        ? snap.benchmarks
+        : {};
+    var act =
+      activeParams && typeof activeParams === "object" ? activeParams : {};
 
     function fredVal(k) {
-      return fred[k] && Number.isFinite(Number(fred[k].value)) ? Number(fred[k].value) : null;
+      return fred[k] && Number.isFinite(Number(fred[k].value))
+        ? Number(fred[k].value)
+        : null;
     }
     function fredDate(k) {
-      return fred[k] && fred[k].date ? sanitizePlainText(fred[k].date, 16) : null;
+      return fred[k] && fred[k].date
+        ? sanitizePlainText(fred[k].date, 16)
+        : null;
     }
     function proxyObj(sym) {
-      return px[sym] && Number.isFinite(Number(px[sym].drawdownFrom52wPct)) ? px[sym] : null;
+      return px[sym] && Number.isFinite(Number(px[sym].drawdownFrom52wPct))
+        ? px[sym]
+        : null;
     }
 
     var cccBps = fredVal("cccOasBps");
@@ -7577,15 +7822,20 @@
     var crwv = proxyObj("CRWV");
     var orcl = proxyObj("ORCL");
     var nvda = proxyObj("NVDA");
+    var smh = proxyObj("SMH");
+    var igv = proxyObj("IGV");
     var spy = proxyObj("SPY");
     var rsp = proxyObj("RSP");
 
     // 1. Lower-Tier Credit Dispersion (CCC vs Broad HY)
-    var cccWedge = cccBps !== null && hyBps !== null ? roundTo(cccBps - hyBps, 0) : null;
+    var cccWedge =
+      cccBps !== null && hyBps !== null ? roundTo(cccBps - hyBps, 0) : null;
     var stCcc = "UNAVAILABLE";
     if (cccBps !== null) {
-      if (cccBps >= 1100 || (cccWedge !== null && cccWedge >= 750)) stCcc = "STRESSED";
-      else if (cccBps >= 850 || (cccWedge !== null && cccWedge >= 550)) stCcc = "ELEVATED";
+      if (cccBps >= 1100 || (cccWedge !== null && cccWedge >= 750))
+        stCcc = "STRESSED";
+      else if (cccBps >= 850 || (cccWedge !== null && cccWedge >= 550))
+        stCcc = "ELEVATED";
       else stCcc = "CONTAINED";
     }
     var wpCcc = {
@@ -7603,7 +7853,8 @@
             (hyBps !== null ? hyBps + " bps" : "n/a") +
             (cccWedge !== null ? " (Wedge +" + cccWedge + " bps)" : "")
           : "Unavailable",
-      triggerRule: "ELEVATED >=850 bps · STRESSED >=1,100 bps or CCC-HY wedge >=750 bps",
+      triggerRule:
+        "ELEVATED >=850 bps · STRESSED >=1,100 bps or CCC-HY wedge >=750 bps",
       decisionAction:
         stCcc === "STRESSED"
           ? "Avoid CCC/lower-middle-market leveraged credit; bottom-tier refinancing strain is live even while broad HY stays calm."
@@ -7628,8 +7879,10 @@
     var stBdc = "UNAVAILABLE";
     if (bizd || bdcAvgDd !== null) {
       var refDd = bizd ? bizd.drawdownFrom52wPct : bdcAvgDd;
-      if (refDd <= -18 || (bdcAvgDd !== null && bdcAvgDd <= -20)) stBdc = "STRESSED";
-      else if (refDd <= -10 || (owl && owl.drawdownFrom52wPct <= -30)) stBdc = "ELEVATED";
+      if (refDd <= -18 || (bdcAvgDd !== null && bdcAvgDd <= -20))
+        stBdc = "STRESSED";
+      else if (refDd <= -10 || (owl && owl.drawdownFrom52wPct <= -30))
+        stBdc = "ELEVATED";
       else stBdc = "CONTAINED";
     }
     var wpBdc = {
@@ -7640,14 +7893,21 @@
       asOf: (bizd && bizd.asOfDate) || snap.asOfDate,
       status: stBdc,
       reading:
-        (bizd ? "BIZD " + bizd.drawdownFrom52wPct + "% off 52w hi" : "BIZD n/a") +
+        (bizd
+          ? "BIZD " + bizd.drawdownFrom52wPct + "% off 52w hi"
+          : "BIZD n/a") +
         (owl ? " · OWL " + owl.drawdownFrom52wPct + "%" : "") +
         (arcc ? " · ARCC " + arcc.drawdownFrom52wPct + "%" : "") +
         (bkln ? " · BKLN " + bkln.drawdownFrom52wPct + "%" : "") +
         (bm.fitchPrivateCreditDefaultPct != null
-          ? " · Fitch PCDR " + bm.fitchPrivateCreditDefaultPct + "% (dated " + sanitizePlainText(bm.fitchDefaultAsOf || "Q4 2026", 30) + ")"
+          ? " · Fitch PCDR " +
+            bm.fitchPrivateCreditDefaultPct +
+            "% (dated " +
+            sanitizePlainText(bm.fitchDefaultAsOf || "Q4 2026", 30) +
+            ")"
           : ""),
-      triggerRule: "ELEVATED BIZD <=-10% · STRESSED BIZD <=-18% (public equities price stress quarters before non-traded BDC NAVs)",
+      triggerRule:
+        "ELEVATED BIZD <=-10% · STRESSED BIZD <=-18% (public equities price stress quarters before non-traded BDC NAVs)",
       decisionAction:
         stBdc === "STRESSED"
           ? "Keep 0% illiquid/gated non-traded BDCs in liquidity fortress; hold 4-13 wk T-Bills for dry powder if redemption gates widen."
@@ -7671,7 +7931,9 @@
         : null;
     var stAi = "UNAVAILABLE";
     if (aiAvgDd !== null) {
-      var severeSingle = (crwv && crwv.drawdownFrom52wPct <= -45) || (orcl && orcl.drawdownFrom52wPct <= -45);
+      var severeSingle =
+        (crwv && crwv.drawdownFrom52wPct <= -45) ||
+        (orcl && orcl.drawdownFrom52wPct <= -45);
       if (aiAvgDd <= -35 || severeSingle) stAi = "STRESSED";
       else if (aiAvgDd <= -20) stAi = "ELEVATED";
       else stAi = "CONTAINED";
@@ -7688,13 +7950,32 @@
           crwv ? "CRWV " + crwv.drawdownFrom52wPct + "%" : null,
           orcl ? "ORCL " + orcl.drawdownFrom52wPct + "%" : null,
           nvda ? "NVDA " + nvda.drawdownFrom52wPct + "%" : null,
+          smh && igv
+            ? "SMH " +
+              smh.drawdownFrom52wPct +
+              "% vs IGV " +
+              igv.drawdownFrom52wPct +
+              "% (" +
+              (igv.drawdownFrom52wPct - smh.drawdownFrom52wPct >= 0
+                ? "+"
+                : "") +
+              roundTo(igv.drawdownFrom52wPct - smh.drawdownFrom52wPct, 1) +
+              "pp SW lead)"
+            : null,
         ]
           .filter(Boolean)
           .join(" · ") +
         (bm.hyperscalerCapexToOcfRange
-          ? " · Big-5 CapEx/OCF " + sanitizePlainText(bm.hyperscalerCapexToOcfRange, 20) + " (debt share " + bm.hyperscalerDebtShare2024Pct + "%->" + bm.hyperscalerDebtShare2026Pct + "%)"
+          ? " · Big-5 CapEx/OCF " +
+            sanitizePlainText(bm.hyperscalerCapexToOcfRange, 20) +
+            " (debt share " +
+            bm.hyperscalerDebtShare2024Pct +
+            "%->" +
+            bm.hyperscalerDebtShare2026Pct +
+            "%)"
           : ""),
-      triggerRule: "ELEVATED avg <=-20% · STRESSED avg <=-35% or CRWV/ORCL <=-45% off 52w high",
+      triggerRule:
+        "ELEVATED avg <=-20% · STRESSED avg <=-35% or CRWV/ORCL <=-45% off 52w high",
       decisionAction:
         stAi === "STRESSED"
           ? "Use defined-risk collars/options-only on AI/semi concentration (avoid naked shorts into funding-lifeline squeezes); favor positive-FCF balance sheets."
@@ -7707,7 +7988,11 @@
     var stNbfi = "UNAVAILABLE";
     if (nbfiB !== null || sloosPct !== null) {
       if (sloosPct !== null && sloosPct >= 20) stNbfi = "STRESSED";
-      else if ((sloosPct !== null && sloosPct >= 10) || (nbfiYoy !== null && nbfiYoy >= 12)) stNbfi = "ELEVATED";
+      else if (
+        (sloosPct !== null && sloosPct >= 10) ||
+        (nbfiYoy !== null && nbfiYoy >= 12)
+      )
+        stNbfi = "ELEVATED";
       else stNbfi = "CONTAINED";
     }
     var wpNbfi = {
@@ -7715,15 +8000,26 @@
       pillar: "SYSTEMIC_PLUMBING",
       pillarLabel: "Systemic Contagion Gate",
       name: "Fed H.8 Bank-to-NBFI Credit Lines & SLOOS Standards",
-      asOf: fredDate("bankNbfiLoansB") || fredDate("sloosTighteningPct") || snap.asOfDate,
+      asOf:
+        fredDate("bankNbfiLoansB") ||
+        fredDate("sloosTighteningPct") ||
+        snap.asOfDate,
       status: stNbfi,
       reading:
         (nbfiB !== null
-          ? "Bank-to-NBFI $" + nbfiB.toFixed(1) + "B" + (nbfiYoy !== null ? " (" + (nbfiYoy >= 0 ? "+" : "") + nbfiYoy + "% YoY)" : "")
+          ? "Bank-to-NBFI $" +
+            nbfiB.toFixed(1) +
+            "B" +
+            (nbfiYoy !== null
+              ? " (" + (nbfiYoy >= 0 ? "+" : "") + nbfiYoy + "% YoY)"
+              : "")
           : "NBFI n/a") +
         " · SLOOS C&I " +
-        (sloosPct !== null ? (sloosPct >= 0 ? "+" : "") + sloosPct + "% net tightening" : "n/a"),
-      triggerRule: "ELEVATED NBFI YoY >=+12% or SLOOS >=+10% · STRESSED SLOOS >=+20% (active bank credit contraction)",
+        (sloosPct !== null
+          ? (sloosPct >= 0 ? "+" : "") + sloosPct + "% net tightening"
+          : "n/a"),
+      triggerRule:
+        "ELEVATED NBFI YoY >=+12% or SLOOS >=+10% · STRESSED SLOOS >=+20% (active bank credit contraction)",
       decisionAction:
         stNbfi === "STRESSED"
           ? "Banks are actively pulling credit lines — raise cash/T-Bills and keep full tail-put budget armed."
@@ -7737,9 +8033,17 @@
     // 5. Systemic Financial Stress & Broad Investment-Grade Contagion Gate
     var stPlumb = "UNAVAILABLE";
     if (stlFsi !== null || nfci !== null || igBps !== null) {
-      if ((stlFsi !== null && stlFsi >= 0.5) || (nfci !== null && nfci >= 0.25) || (igBps !== null && igBps >= 150)) {
+      if (
+        (stlFsi !== null && stlFsi >= 0.5) ||
+        (nfci !== null && nfci >= 0.25) ||
+        (igBps !== null && igBps >= 150)
+      ) {
         stPlumb = "STRESSED";
-      } else if ((stlFsi !== null && stlFsi >= 0.0) || (nfci !== null && nfci >= 0.0) || (igBps !== null && igBps >= 120)) {
+      } else if (
+        (stlFsi !== null && stlFsi >= 0.0) ||
+        (nfci !== null && nfci >= 0.0) ||
+        (igBps !== null && igBps >= 120)
+      ) {
         stPlumb = "ELEVATED";
       } else {
         stPlumb = "CONTAINED";
@@ -7754,12 +8058,15 @@
       status: stPlumb,
       reading:
         "STLFSI4 " +
-        (stlFsi !== null ? (stlFsi > 0 ? "+" : "") + stlFsi.toFixed(2) : "n/a") +
+        (stlFsi !== null
+          ? (stlFsi > 0 ? "+" : "") + stlFsi.toFixed(2)
+          : "n/a") +
         " · NFCI " +
         (nfci !== null ? (nfci > 0 ? "+" : "") + nfci.toFixed(2) : "n/a") +
         " · IG OAS " +
         (igBps !== null ? igBps + " bps" : "n/a"),
-      triggerRule: "ELEVATED STLFSI4 >=0.00 or IG >=120 bps · STRESSED STLFSI4 >=+0.50, NFCI >=+0.25, or IG >=150 bps",
+      triggerRule:
+        "ELEVATED STLFSI4 >=0.00 or IG >=120 bps · STRESSED STLFSI4 >=+0.50, NFCI >=+0.25, or IG >=150 bps",
       decisionAction:
         stPlumb === "STRESSED"
           ? "Core market plumbing is tightening — shift from selective AI hedges to broad index convexity and maximum custody liquidity."
@@ -7771,9 +8078,15 @@
     // 6. Real Economy & Equal-Weight Breadth Circuit Breaker
     var stMacro = "UNAVAILABLE";
     if (unrate !== null || rsp !== null) {
-      if ((unrate !== null && unrate >= 4.7) || (rsp && rsp.drawdownFrom52wPct <= -15)) {
+      if (
+        (unrate !== null && unrate >= 4.7) ||
+        (rsp && rsp.drawdownFrom52wPct <= -15)
+      ) {
         stMacro = "STRESSED";
-      } else if ((unrate !== null && unrate >= 4.4) || (rsp && rsp.drawdownFrom52wPct <= -10)) {
+      } else if (
+        (unrate !== null && unrate >= 4.4) ||
+        (rsp && rsp.drawdownFrom52wPct <= -10)
+      ) {
         stMacro = "ELEVATED";
       } else {
         stMacro = "CONTAINED";
@@ -7784,7 +8097,8 @@
       pillar: "SYSTEMIC_PLUMBING",
       pillarLabel: "Systemic Contagion Gate",
       name: "Real Economy & Equal-Weight Breadth Reality Check",
-      asOf: (rsp && rsp.asOfDate) || fredDate("unemploymentPct") || snap.asOfDate,
+      asOf:
+        (rsp && rsp.asOfDate) || fredDate("unemploymentPct") || snap.asOfDate,
       status: stMacro,
       reading:
         "UNRATE " +
@@ -7792,9 +8106,18 @@
         (rsp ? " · RSP " + rsp.drawdownFrom52wPct + "%" : "") +
         (spy ? " vs SPY " + spy.drawdownFrom52wPct + "%" : "") +
         (walclT !== null
-          ? " · Fed WALCL $" + walclT.toFixed(2) + "T" + (walclWowB !== null ? " (" + (walclWowB >= 0 ? "+" : "") + walclWowB.toFixed(1) + "B WoW)" : "")
+          ? " · Fed WALCL $" +
+            walclT.toFixed(2) +
+            "T" +
+            (walclWowB !== null
+              ? " (" +
+                (walclWowB >= 0 ? "+" : "") +
+                walclWowB.toFixed(1) +
+                "B WoW)"
+              : "")
           : ""),
-      triggerRule: "ELEVATED UNRATE >=4.4% or RSP <=-10% · STRESSED UNRATE >=4.7% or RSP <=-15% off 52w high",
+      triggerRule:
+        "ELEVATED UNRATE >=4.4% or RSP <=-10% · STRESSED UNRATE >=4.7% or RSP <=-15% off 52w high",
       decisionAction:
         stMacro === "STRESSED"
           ? "Broad recessionary contraction confirmed — maintain defensive duration/T-Bill tilt and harvest puts per ladder."
@@ -7909,9 +8232,15 @@
         claim: "Private credit is a 2008-style subprime CDO bank-run detonator",
         primaryData:
           "Global private credit is " +
-          sanitizePlainText(bm.privateCreditGlobalSizeRangeT || "$1.5T-$2.5T", 24) +
+          sanitizePlainText(
+            bm.privateCreditGlobalSizeRangeT || "$1.5T-$2.5T",
+            24,
+          ) +
           " at " +
-          sanitizePlainText(bm.privateCreditFundLeverageRange || "0.2x-0.8x", 36) +
+          sanitizePlainText(
+            bm.privateCreditFundLeverageRange || "0.2x-0.8x",
+            36,
+          ) +
           " mostly in locked-up closed-end LP funds (vs. 2008 $10T-$12T mortgages at " +
           sanitizePlainText(bm.gfc2008BankLeverageRange || "30x-40x", 36) +
           "). IMF/BIS/Fed classify it as a downturn amplifier, not an overnight interbank freeze.",
@@ -7925,14 +8254,19 @@
           ").",
       },
       {
-        claim: "AI CapEx circular financing is a pure 'Ponzi' collapsing all Big Tech",
+        claim:
+          "AI CapEx circular financing is a pure 'Ponzi' collapsing all Big Tech",
         primaryData:
           "Big-5 CapEx/OCF hit " +
           sanitizePlainText(bm.hyperscalerCapexToOcfRange || "90%-100%+", 20) +
           " with debt funding rising from " +
-          (bm.hyperscalerDebtShare2024Pct != null ? bm.hyperscalerDebtShare2024Pct : 9) +
+          (bm.hyperscalerDebtShare2024Pct != null
+            ? bm.hyperscalerDebtShare2024Pct
+            : 9) +
           "% to " +
-          (bm.hyperscalerDebtShare2026Pct != null ? bm.hyperscalerDebtShare2026Pct : 32) +
+          (bm.hyperscalerDebtShare2026Pct != null
+            ? bm.hyperscalerDebtShare2026Pct
+            : 32) +
           "% — creating real 1999-2000 telecom-style capex/GPU-residual risk in leveraged neoclouds (" +
           (crwv ? "CRWV " + crwv.drawdownFrom52wPct + "%" : "CRWV") +
           ", " +
@@ -7951,9 +8285,13 @@
           ", Fed WALCL is flat at $" +
           (walclT !== null ? walclT.toFixed(2) + "T" : "n/a") +
           ", and Fitch private credit liquidations remain ~" +
-          (bm.fitchLiquidationSharePct != null ? bm.fitchLiquidationSharePct : 0.5) +
+          (bm.fitchLiquidationSharePct != null
+            ? bm.fitchLiquidationSharePct
+            : 0.5) +
           "% (most of the " +
-          (bm.fitchPrivateCreditDefaultPct != null ? bm.fitchPrivateCreditDefaultPct : 5.8) +
+          (bm.fitchPrivateCreditDefaultPct != null
+            ? bm.fitchPrivateCreditDefaultPct
+            : 5.8) +
           "% PCDR is PIK " +
           (bm.fitchPikSharePct != null ? bm.fitchPikSharePct : 44) +
           "% + extensions " +
@@ -7963,6 +8301,128 @@
           "Escalate to full defensive recession posture if UNRATE >= 4.7% alongside CCC OAS >= 1,400 bps and positive STLFSI4.",
       },
     ];
+
+    // Token Deflation ("Barrel of Intelligence") & Hardware-vs-Software Unit Economics Evaluator
+    var swVsHwSpreadPp =
+      igv && smh
+        ? roundTo(igv.drawdownFrom52wPct - smh.drawdownFrom52wPct, 1)
+        : null;
+    var tokenRegime = "MONITORING";
+    var tokenBadgeCls = "badge cyan";
+    if (
+      swVsHwSpreadPp !== null &&
+      swVsHwSpreadPp >= 15 &&
+      smh &&
+      smh.drawdownFrom52wPct <= -25
+    ) {
+      tokenRegime = "INFRA_DEFLATION_SQUEEZE";
+      tokenBadgeCls = "badge amber";
+    } else if (
+      smh &&
+      igv &&
+      smh.drawdownFrom52wPct <= -25 &&
+      igv.drawdownFrom52wPct <= -20
+    ) {
+      tokenRegime = "BROAD_TECH_COMPRESSION";
+      tokenBadgeCls = "badge bad";
+    } else if (
+      smh &&
+      igv &&
+      smh.drawdownFrom52wPct > -15 &&
+      igv.drawdownFrom52wPct > -15
+    ) {
+      tokenRegime = "BALANCED_EXPANSION";
+      tokenBadgeCls = "badge ok";
+    }
+    var tokenEconomics = {
+      available: Boolean(smh || igv || bm.tokenDeflationAnnualRate),
+      asOfDate: (smh && smh.asOfDate) || (igv && igv.asOfDate) || snap.asOfDate,
+      regimeId: tokenRegime,
+      regimeLabel:
+        tokenRegime === "INFRA_DEFLATION_SQUEEZE"
+          ? "INFRA MARGIN SQUEEZE · BUYERS RESILIENT"
+          : tokenRegime === "BROAD_TECH_COMPRESSION"
+            ? "BROAD TECH & SOFTWARE COMPRESSION"
+            : tokenRegime === "BALANCED_EXPANSION"
+              ? "BALANCED AI EXPANSION"
+              : "UNIT-ECONOMICS WATCH",
+      badgeCls: tokenBadgeCls,
+      smhDrawdownPct: smh ? smh.drawdownFrom52wPct : null,
+      igvDrawdownPct: igv ? igv.drawdownFrom52wPct : null,
+      softwareOverHardwarePp: swVsHwSpreadPp,
+      summary:
+        swVsHwSpreadPp !== null
+          ? "Inference deflation (" +
+            sanitizePlainText(bm.tokenDeflationAnnualRate || "10x-13x/yr", 24) +
+            ", elasticity ~1.0 'Fading Jevons') is hitting capital-heavy AI hardware/neoclouds (SMH " +
+            smh.drawdownFrom52wPct +
+            "%, AI/SPV avg " +
+            (aiAvgDd !== null ? aiAvgDd + "%" : "n/a") +
+            ") far harder than software token buyers (IGV " +
+            igv.drawdownFrom52wPct +
+            "%, " +
+            (swVsHwSpreadPp >= 0 ? "+" : "") +
+            swVsHwSpreadPp +
+            "pp spread)."
+          : "Track frontier-vs-open-weight token deflation (" +
+            sanitizePlainText(bm.tokenDeflationAnnualRate || "10x-13x/yr", 24) +
+            ") against hardware CapEx ROI and software gross margins.",
+      rows: [
+        {
+          lens: "Claim vs. Rate-Card Reality ('Barrel of Intelligence')",
+          signal:
+            "CNBC clip cited $56/M (Anthropic) vs $0.50-$1.50/M (Meta/xAI/Google/China). Verified Jan 2027 pricing: top uncached output is " +
+            sanitizePlainText(
+              bm.frontierUncachedOutputRangeUsd || "$40-$50/M",
+              40,
+            ) +
+            " vs " +
+            sanitizePlainText(
+              bm.openWeightBudgetRangeUsd || "$0.15-$1.50/M",
+              48,
+            ) +
+            " budget/open-weight — a real 30x-100x uncached gap, BUT prompt caching cuts frontier input 95%-97.5% (" +
+            sanitizePlainText(
+              bm.frontierCachedInputRangeUsd || "$0.10-$0.25/M",
+              44,
+            ) +
+            ") and Batch cuts 50%.",
+          portfolioAction:
+            "Discount raw $56/M soundbites that omit caching and task-success retries, while taking the underlying 10x-13x/yr inference deflation trend seriously.",
+        },
+        {
+          lens: "AI Infrastructure Sellers (SMH / NVDA / ORCL / CRWV)",
+          signal:
+            (smh ? "SMH " + smh.drawdownFrom52wPct + "%" : "SMH n/a") +
+            " · " +
+            (aiAvgDd !== null
+              ? "CRWV/ORCL/NVDA avg " + aiAvgDd + "%"
+              : "AI basket n/a") +
+            " · " +
+            sanitizePlainText(
+              bm.tokenPriceElasticityNote ||
+                "~1.0 elasticity (Fading Jevons)",
+              96,
+            ),
+          portfolioAction:
+            "Commoditizing token prices directly squeeze CapEx payback and GPU-SPV residual values — keep defined-risk collars/Mark-to-Swap hedges focused on capital-heavy AI hardware & leveraged cloud debt.",
+        },
+        {
+          lens: "Enterprise Software & Token Buyers (IGV / RSP)",
+          signal:
+            (igv ? "IGV " + igv.drawdownFrom52wPct + "%" : "IGV n/a") +
+            (swVsHwSpreadPp !== null
+              ? " (" +
+                (swVsHwSpreadPp >= 0 ? "+" : "") +
+                swVsHwSpreadPp +
+                "pp vs SMH)"
+              : "") +
+            " · 'Tokenmaxxing' risk hits single-vendor uncached $40-$50/M buyers, whereas multi-model routers + cachers capture falling compute costs as a margin tailwind.",
+          portfolioAction:
+            "Do NOT blanket-short software on 'tokenmaxxing' headlines; favor software/enterprise adopters with model-agnostic routing and usage-based pricing over locked-in fixed-fee AI wrappers.",
+        },
+      ],
+    };
 
     var citationSummary =
       regimeLabel +
@@ -7974,6 +8434,9 @@
       (bizd ? bizd.drawdownFrom52wPct + "%" : "n/a") +
       ", CRWV/ORCL/NVDA avg " +
       (aiAvgDd !== null ? aiAvgDd + "%" : "n/a") +
+      (swVsHwSpreadPp !== null
+        ? ", IGV-SMH " + (swVsHwSpreadPp >= 0 ? "+" : "") + swVsHwSpreadPp + "pp"
+        : "") +
       ") vs Systemic " +
       systemicStressCount +
       "/3 (H.8 NBFI $" +
@@ -7988,7 +8451,7 @@
 
     return {
       available: true,
-      asOfDate: sanitizePlainText(snap.asOfDate || (act.asOfDate || ""), 20),
+      asOfDate: sanitizePlainText(snap.asOfDate || act.asOfDate || "", 20),
       regimeId: regimeId,
       regimeLabel: regimeLabel,
       regimeBadgeCls: regimeBadgeCls,
@@ -8001,6 +8464,7 @@
       dontList: dontList,
       watchpoints: watchpoints,
       calibrationRows: calibrationRows,
+      tokenEconomics: tokenEconomics,
       suggestedScenarioId: suggestedScenarioId,
       suggestedMtsWeightPct: suggestedMtsWeightPct,
       citationSummary: citationSummary,
@@ -8020,6 +8484,9 @@
         bizdDrawdownPct: bizd ? bizd.drawdownFrom52wPct : null,
         owlDrawdownPct: owl ? owl.drawdownFrom52wPct : null,
         aiBasketAvgDrawdownPct: aiAvgDd,
+        smhDrawdownPct: smh ? smh.drawdownFrom52wPct : null,
+        igvDrawdownPct: igv ? igv.drawdownFrom52wPct : null,
+        softwareOverHardwarePp: swVsHwSpreadPp,
         rspDrawdownPct: rsp ? rsp.drawdownFrom52wPct : null,
         spyDrawdownPct: spy ? spy.drawdownFrom52wPct : null,
       },
@@ -8062,7 +8529,13 @@
   if (rootScope) {
     rootScope.MarketsTaCompute = api;
   }
-})(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : this);
+})(
+  typeof globalThis !== "undefined"
+    ? globalThis
+    : typeof window !== "undefined"
+      ? window
+      : this,
+);
         /* TA_COMPUTE_END */
         var MarketsTaCompute =
           (typeof globalThis !== "undefined" && globalThis.MarketsTaCompute) ||
@@ -8767,8 +9240,7 @@
           var ta = eng && eng.taCompute;
           if (!ta || typeof ta.computeRegimePortfolioXRay !== "function")
             return null;
-          var p =
-            typeof currentParams === "function" ? currentParams() : {};
+          var p = typeof currentParams === "function" ? currentParams() : {};
           var sim =
             eng && typeof eng.simulateTierHedgePortfolio === "function"
               ? eng.simulateTierHedgePortfolio(p)
@@ -8920,18 +9392,16 @@
                   (rk.sortino != null ? rk.sortino.toFixed(2) : "--") +
                     " / " +
                     (rk.calmar != null ? rk.calmar.toFixed(2) : "--"),
-                  "Sharpe: " + (rk.sharpe != null ? rk.sharpe.toFixed(2) : "--"),
+                  "Sharpe: " +
+                    (rk.sharpe != null ? rk.sharpe.toFixed(2) : "--"),
                   "var(--cyan)",
                 ],
-                [
-                  "Max Drawdown (260d)",
-                  ddDepthTxt,
-                  ddSubTxt,
-                  "var(--warn)",
-                ],
+                ["Max Drawdown (260d)", ddDepthTxt, ddSubTxt, "var(--warn)"],
                 [
                   "Ledoit-Wolf Shrinkage δ",
-                  opt.shrinkage != null ? String(opt.shrinkage.toFixed(3)) : "--",
+                  opt.shrinkage != null
+                    ? String(opt.shrinkage.toFixed(3))
+                    : "--",
                   "Stabilizes sample covariance matrix",
                   "var(--amber)",
                 ],
@@ -9034,12 +9504,20 @@
           var cod = $("v93-dcf-cod") ? Number($("v93-dcf-cod").value) : 6.2;
           var tax = $("v93-dcf-tax") ? Number($("v93-dcf-tax").value) : 21;
           var eqv = $("v93-dcf-eqv") ? Number($("v93-dcf-eqv").value) : 800;
-          var debtv = $("v93-dcf-debtv") ? Number($("v93-dcf-debtv").value) : 200;
-          var baseFcf = $("v93-dcf-base") ? Number($("v93-dcf-base").value) : 100;
+          var debtv = $("v93-dcf-debtv")
+            ? Number($("v93-dcf-debtv").value)
+            : 200;
+          var baseFcf = $("v93-dcf-base")
+            ? Number($("v93-dcf-base").value)
+            : 100;
           var g5 = $("v93-dcf-g5") ? Number($("v93-dcf-g5").value) : 8.0;
           var gt = $("v93-dcf-gt") ? Number($("v93-dcf-gt").value) : 3.0;
-          var netDebt = $("v93-dcf-netdebt") ? Number($("v93-dcf-netdebt").value) : 150;
-          var shares = $("v93-dcf-shares") ? Number($("v93-dcf-shares").value) : 100;
+          var netDebt = $("v93-dcf-netdebt")
+            ? Number($("v93-dcf-netdebt").value)
+            : 150;
+          var shares = $("v93-dcf-shares")
+            ? Number($("v93-dcf-shares").value)
+            : 100;
 
           var waccRes = ta.waccOf({
             risk_free_pct: rf,
@@ -9069,7 +9547,9 @@
           if (midWacc <= lowWacc) {
             midWacc = Number((lowWacc + 0.5).toFixed(2));
           }
-          var highWacc = Number(Math.max(midWacc + 0.5, baseWacc + 1).toFixed(2));
+          var highWacc = Number(
+            Math.max(midWacc + 0.5, baseWacc + 1).toFixed(2),
+          );
           var lowG = Number(Math.max(0, gt - 0.5).toFixed(2));
           var midG = Number(Math.max(0, gt).toFixed(2));
           if (midG <= lowG) {
@@ -9180,7 +9660,9 @@
             var gTb = el("tbody");
             dcfRes.grid.discount_pcts.forEach(function (rVal, rIdx) {
               var tr = el("tr");
-              tr.append(makeLabeledTd(gCols[0], "WACC " + rVal.toFixed(2) + "%"));
+              tr.append(
+                makeLabeledTd(gCols[0], "WACC " + rVal.toFixed(2) + "%"),
+              );
               dcfRes.grid.equity_values[rIdx].forEach(function (val, cIdx) {
                 var tdCell = makeLabeledTd(
                   gCols[cIdx + 1],
@@ -9689,6 +10171,32 @@
             crossCheck:
               "Calibrates telecom-style CapEx/credit shakeout risk vs. core hyperscaler balance-sheet durability.",
           },
+          {
+            id: "SRC-35",
+            category: "Mark-to-Swap & Macro",
+            title:
+              "LLM Inference Price Deflation (10x-13x/yr), Fading Jevons Paradox & Jan 2027 Frontier vs. Open-Weight Rate Cards",
+            publisher: "Epoch AI / Provider Rate Cards (Anthropic, OpenAI, Google, xAI, DeepSeek)",
+            date: "Late 2026 - Jan 2027",
+            url: "https://epoch.ai/data-insights/llm-inference-price-trends",
+            verifiedFact:
+              "Equivalent-intelligence inference prices fell ~10x-13x/yr with token price elasticity near ~1.0 (Fading Jevons: volume surges barely offset price cuts, flattening infra dollar revenue). Jan 2027 top uncached frontier output runs $40-$50/M vs $0.15-$1.50/M budget/open-weight, while prompt caching cuts frontier input 95%-97.5% ($0.10-$0.25/M) and Batch cuts 50%.",
+            crossCheck:
+              "Cross-checked against live SMH (-35.6%) vs IGV (-7.1%) drawdown spread (+28.5pp software lead), showing token deflation squeezes capital-heavy hardware/SPVs more than routing-capable software buyers.",
+          },
+          {
+            id: "SRC-36",
+            category: "Mark-to-Swap & Macro",
+            title:
+              "CNBC Squawk Box — 'Barrel of Intelligence' & Corporate 'Tokenmaxxing' Warning (Fact-Checked)",
+            publisher: "CNBC Squawk Box (Chamath Palihapitiya) / Public Rate-Card Audit",
+            date: "Jan 1, 2027",
+            url: "https://www.cnbc.com/squawk-box-us/",
+            verifiedFact:
+              "Warned that unchecked enterprise 'tokenmaxxing' locked into single-vendor uncached ~$50+/M frontier output risks OpEx/EPS surprises versus ~$0.50-$1.50/M competing tiers; rate-card audit confirms the uncached spread while noting caching/batch discounts and task-success quality matter.",
+            crossCheck:
+              "Wired into the Token Economics panel to split AI infrastructure CapEx sellers (hedged via collars/Mark-to-Swap) from enterprise adopters (screened for multi-model routing & caching rather than blanket-shorted).",
+          },
         ];
 
         var ALLOWED_SOURCE_CATS = [
@@ -10058,6 +10566,7 @@
           fedTripwireState: "FLAT_NO_PRINT",
           thesisReviewOpen: false,
           aiCreditCalibrationOpen: false,
+          tokenEconOpen: false,
           payoffCurveTableOpen: false,
         };
 
@@ -10960,7 +11469,13 @@
             });
             wrapP.append(pKpis);
 
-            var mkRespTbl = function (ariaLbl, headers, rowsData, onRowClick, tableId) {
+            var mkRespTbl = function (
+              ariaLbl,
+              headers,
+              rowsData,
+              onRowClick,
+              tableId,
+            ) {
               var tw = el("div", null, "tbl-wrap");
               tw.tabIndex = 0;
               tw.setAttribute("role", "region");
@@ -11154,12 +11669,11 @@
                 }),
               ),
             );
-            var macroOdds =
-              (eng && eng.MACRO_ODDS_SNAPSHOT) || {
-                available: false,
-                asOfDate: sim.config.asOfDate || "2026-12-30",
-                markets: [],
-              };
+            var macroOdds = (eng && eng.MACRO_ODDS_SNAPSHOT) || {
+              available: false,
+              asOfDate: sim.config.asOfDate || "2026-12-30",
+              markets: [],
+            };
             var macroCard = el("div", null, "v87-card");
             macroCard.id = "v93-macro-odds-card";
             macroCard.append(
@@ -11201,10 +11715,14 @@
                     cells: [
                       mk.bucket,
                       mk.question,
-                      Number(mk.yesProbPct).toFixed(1) + "% " + (mk.outcomeLabel || "Yes"),
+                      Number(mk.yesProbPct).toFixed(1) +
+                        "% " +
+                        (mk.outcomeLabel || "Yes"),
                       shiftTxt,
                       "$" +
-                        Math.round(Number(mk.volumeUsd) || 0).toLocaleString("en-US") +
+                        Math.round(Number(mk.volumeUsd) || 0).toLocaleString(
+                          "en-US",
+                        ) +
                         " · " +
                         (mk.endDate || "--"),
                     ],
@@ -11235,7 +11753,9 @@
             var aiWatchSnap = (eng && eng.AI_CREDIT_WATCH_SNAPSHOT) || null;
             var aiCreditEval =
               ta && typeof ta.evaluateAiCreditWatch === "function"
-                ? ta.evaluateAiCreditWatch(aiWatchSnap, { asOfDate: activeAsOfDate })
+                ? ta.evaluateAiCreditWatch(aiWatchSnap, {
+                    asOfDate: activeAsOfDate,
+                  })
                 : null;
 
             var aiWatchCard = el("div", null, "v87-card");
@@ -11277,8 +11797,14 @@
                   "CCC " +
                     (m.cccOasBps != null ? m.cccOasBps + " bps" : "n/a") +
                     " · BIZD " +
-                    (m.bizdDrawdownPct != null ? m.bizdDrawdownPct + "%" : "n/a"),
-                  aiCreditEval.sectorStressCount >= 2 ? "var(--bad)" : aiCreditEval.sectorElevatedCount >= 1 ? "var(--amber)" : "var(--ok)",
+                    (m.bizdDrawdownPct != null
+                      ? m.bizdDrawdownPct + "%"
+                      : "n/a"),
+                  aiCreditEval.sectorStressCount >= 2
+                    ? "var(--bad)"
+                    : aiCreditEval.sectorElevatedCount >= 1
+                      ? "var(--amber)"
+                      : "var(--ok)",
                 ],
                 [
                   "Systemic Contagion Gates",
@@ -11288,25 +11814,67 @@
                     " · IG " +
                     (m.igOasBps != null ? m.igOasBps + " bps" : "n/a") +
                     " · SLOOS " +
-                    (m.sloosTighteningPct != null ? "+" + m.sloosTighteningPct + "%" : "n/a"),
-                  aiCreditEval.systemicStressCount >= 1 ? "var(--bad)" : aiCreditEval.systemicElevatedCount >= 1 ? "var(--amber)" : "var(--ok)",
+                    (m.sloosTighteningPct != null
+                      ? "+" + m.sloosTighteningPct + "%"
+                      : "n/a"),
+                  aiCreditEval.systemicStressCount >= 1
+                    ? "var(--bad)"
+                    : aiCreditEval.systemicElevatedCount >= 1
+                      ? "var(--amber)"
+                      : "var(--ok)",
                 ],
                 [
                   "Fed H.8 Bank-to-NBFI",
-                  m.bankNbfiLoansB != null ? "$" + m.bankNbfiLoansB.toFixed(0) + "B" : "n/a",
-                  (m.bankNbfiYoyPct != null ? (m.bankNbfiYoyPct >= 0 ? "+" : "") + m.bankNbfiYoyPct + "% YoY" : "YoY n/a") +
+                  m.bankNbfiLoansB != null
+                    ? "$" + m.bankNbfiLoansB.toFixed(0) + "B"
+                    : "n/a",
+                  (m.bankNbfiYoyPct != null
+                    ? (m.bankNbfiYoyPct >= 0 ? "+" : "") +
+                      m.bankNbfiYoyPct +
+                      "% YoY"
+                    : "YoY n/a") +
                     " · WALCL $" +
-                    (m.fedWalclT != null ? m.fedWalclT.toFixed(2) + "T" : "n/a"),
-                  m.bankNbfiYoyPct != null && m.bankNbfiYoyPct >= 12 ? "var(--amber)" : "var(--cyan)",
+                    (m.fedWalclT != null
+                      ? m.fedWalclT.toFixed(2) + "T"
+                      : "n/a"),
+                  m.bankNbfiYoyPct != null && m.bankNbfiYoyPct >= 12
+                    ? "var(--amber)"
+                    : "var(--cyan)",
                 ],
                 [
                   "AI/SPV vs Equal-Weight",
-                  m.aiBasketAvgDrawdownPct != null ? m.aiBasketAvgDrawdownPct + "%" : "n/a",
+                  m.aiBasketAvgDrawdownPct != null
+                    ? m.aiBasketAvgDrawdownPct + "%"
+                    : "n/a",
                   "CRWV/ORCL/NVDA avg vs RSP " +
-                    (m.rspDrawdownPct != null ? m.rspDrawdownPct + "%" : "n/a") +
+                    (m.rspDrawdownPct != null
+                      ? m.rspDrawdownPct + "%"
+                      : "n/a") +
                     " · UNRATE " +
-                    (m.unemploymentPct != null ? m.unemploymentPct.toFixed(1) + "%" : "n/a"),
-                  m.aiBasketAvgDrawdownPct != null && m.aiBasketAvgDrawdownPct <= -35 ? "var(--bad)" : "var(--amber)",
+                    (m.unemploymentPct != null
+                      ? m.unemploymentPct.toFixed(1) + "%"
+                      : "n/a"),
+                  m.aiBasketAvgDrawdownPct != null &&
+                  m.aiBasketAvgDrawdownPct <= -35
+                    ? "var(--bad)"
+                    : "var(--amber)",
+                ],
+                [
+                  "Token Deflation (IGV vs SMH)",
+                  m.softwareOverHardwarePp != null
+                    ? (m.softwareOverHardwarePp >= 0 ? "+" : "") +
+                      m.softwareOverHardwarePp +
+                      "pp SW"
+                    : "n/a",
+                  "SMH " +
+                    (m.smhDrawdownPct != null ? m.smhDrawdownPct + "%" : "n/a") +
+                    " vs IGV " +
+                    (m.igvDrawdownPct != null ? m.igvDrawdownPct + "%" : "n/a") +
+                    " · 10x-13x/yr",
+                  m.softwareOverHardwarePp != null &&
+                  m.softwareOverHardwarePp >= 15
+                    ? "var(--amber)"
+                    : "var(--cyan)",
                 ],
               ].forEach(function (item) {
                 var kb = el("div", null, "kpi-box");
@@ -11325,7 +11893,11 @@
               postureBox.style.background = "var(--surface-inset)";
               postureBox.style.borderLeft =
                 "3px solid " +
-                (aiCreditEval.systemicStressCount >= 1 ? "var(--bad)" : aiCreditEval.sectorStressCount >= 2 ? "var(--amber)" : "var(--ok)");
+                (aiCreditEval.systemicStressCount >= 1
+                  ? "var(--bad)"
+                  : aiCreditEval.sectorStressCount >= 2
+                    ? "var(--amber)"
+                    : "var(--ok)");
               var postureTxt = el("p", aiCreditEval.decisionSummary);
               postureTxt.id = "v94-decision-summary";
               postureTxt.style.cssText =
@@ -11366,7 +11938,10 @@
               );
               applyPostureBtn.type = "button";
               applyPostureBtn.id = "btn-v94-apply-posture";
-              applyPostureBtn.setAttribute("data-v87-focus", "v94-apply-posture");
+              applyPostureBtn.setAttribute(
+                "data-v87-focus",
+                "v94-apply-posture",
+              );
               var applyStatus = el("span", "", "v87-note");
               applyStatus.id = "v94-apply-status";
               applyStatus.setAttribute("role", "status");
@@ -11462,6 +12037,56 @@
               );
               calDetails.append(calInner);
               aiWatchCard.append(calDetails);
+
+              var tokEcon = aiCreditEval.tokenEconomics;
+              if (tokEcon && tokEcon.available) {
+                var tokDetails = el("details", null, "controls-drawer");
+                tokDetails.id = "v94-token-econ-details";
+                tokDetails.open = Boolean(state.tokenEconOpen);
+                tokDetails.addEventListener("toggle", function () {
+                  state.tokenEconOpen = Boolean(tokDetails.open);
+                });
+                tokDetails.append(
+                  el(
+                    "summary",
+                    "Token Economics — 'Barrel of Intelligence' Deflation, Fading Jevons & Tokenmaxxing (SMH vs IGV)",
+                  ),
+                );
+                var tokInner = el("div", null, "v87-stack");
+                tokInner.style.marginTop = "8px";
+                var tokHead = el("div", null, "controls");
+                tokHead.style.justifyContent = "space-between";
+                tokHead.style.alignItems = "center";
+                var tokSumTxt = el("p", tokEcon.summary, "v87-note");
+                tokSumTxt.id = "v94-token-econ-summary";
+                tokSumTxt.style.margin = "0";
+                tokSumTxt.style.color = "var(--fg)";
+                var tokBadge = el(
+                  "span",
+                  tokEcon.regimeLabel,
+                  tokEcon.badgeCls || "badge cyan",
+                );
+                tokBadge.id = "v94-token-econ-badge";
+                tokHead.append(tokBadge, tokSumTxt);
+                tokInner.append(
+                  tokHead,
+                  mkRespTbl(
+                    "Token deflation and hardware vs software unit economics",
+                    [
+                      "Unit-Economics Lens",
+                      "Live Market & Verified Rate-Card Evidence",
+                      "Portfolio Decision Implication",
+                    ],
+                    tokEcon.rows.map(function (r) {
+                      return { cells: [r.lens, r.signal, r.portfolioAction] };
+                    }),
+                    null,
+                    "v94-token-econ-table",
+                  ),
+                );
+                tokDetails.append(tokInner);
+                aiWatchCard.append(tokDetails);
+              }
             } else {
               aiWatchCard.append(
                 el(
@@ -11506,7 +12131,10 @@
               var vpLbl = el("div", "Variant Perception", "kpi-lbl");
               vpLbl.style.color = "var(--cyan)";
               vpLbl.style.fontWeight = "800";
-              var vpNote = el("p", "Variant Perception: " + rev.variantPerception);
+              var vpNote = el(
+                "p",
+                "Variant Perception: " + rev.variantPerception,
+              );
               vpNote.id = "v93-thesis-variant";
               vpNote.style.cssText =
                 "margin:0;color:var(--fg);font-size:calc(12.5px * var(--ui-scale));line-height:1.5;overflow-wrap:anywhere";
@@ -11528,7 +12156,10 @@
               rev.conceded.forEach(function (t) {
                 ledgerRows.push({
                   cells: [
-                    { text: "Conceded (Bear Counter-Point)", badgeCls: "badge amber" },
+                    {
+                      text: "Conceded (Bear Counter-Point)",
+                      badgeCls: "badge amber",
+                    },
                     t,
                   ],
                 });
@@ -11536,7 +12167,10 @@
               rev.answered.forEach(function (t) {
                 ledgerRows.push({
                   cells: [
-                    { text: "Answered (Design Mitigation)", badgeCls: "badge ok" },
+                    {
+                      text: "Answered (Design Mitigation)",
+                      badgeCls: "badge ok",
+                    },
                     t,
                   ],
                 });
@@ -11544,7 +12178,10 @@
               rev.open.forEach(function (t) {
                 ledgerRows.push({
                   cells: [
-                    { text: "Open (Unsettled Tripwire)", badgeCls: "badge cyan" },
+                    {
+                      text: "Open (Unsettled Tripwire)",
+                      badgeCls: "badge cyan",
+                    },
                     t,
                   ],
                 });
@@ -11558,7 +12195,14 @@
               );
 
               var srcListBox = el("div", null, "v87-card");
-              srcListBox.append(el("strong", "Numbered Evidence Sources ([1]..[" + rev.sources.length + "])"));
+              srcListBox.append(
+                el(
+                  "strong",
+                  "Numbered Evidence Sources ([1]..[" +
+                    rev.sources.length +
+                    "])",
+                ),
+              );
               rev.sourceLines.forEach(function (line) {
                 srcListBox.append(el("div", line, "v87-note"));
               });
@@ -11588,11 +12232,24 @@
                 }
               });
               copyRow.append(copyBtn, copyStatus);
-              thesisInner.append(vpBox, pmBox, thesisTblWrap, srcListBox, copyRow);
+              thesisInner.append(
+                vpBox,
+                pmBox,
+                thesisTblWrap,
+                srcListBox,
+                copyRow,
+              );
               thesisCard.append(thesisInner);
             }
 
-            wrapP.append(pCard, hCard, twCard, aiWatchCard, macroCard, thesisCard);
+            wrapP.append(
+              pCard,
+              hCard,
+              twCard,
+              aiWatchCard,
+              macroCard,
+              thesisCard,
+            );
             host.append(wrapP);
           } else if (state.activeTab === "tab-ranked") {
             var wrap1 = el("div", null, "v87-stack");
