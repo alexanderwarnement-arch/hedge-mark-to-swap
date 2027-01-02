@@ -13,7 +13,7 @@
       "outcomeLabel": "Yes",
       "yesProbPct": 90.5,
       "oneWeekShiftPct": 2,
-      "volumeUsd": 9975131,
+      "volumeUsd": 9982550,
       "endDate": "2027-01-28"
     },
     {
@@ -24,7 +24,7 @@
       "outcomeLabel": "Yes",
       "yesProbPct": 8.5,
       "oneWeekShiftPct": -2,
-      "volumeUsd": 7570129,
+      "volumeUsd": 7571490,
       "endDate": "2027-01-28"
     },
     {
@@ -33,9 +33,9 @@
       "slug": "how-many-fed-rate-cuts-in-2027",
       "question": "Will no Fed rate cuts happen in 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 39.5,
-      "oneWeekShiftPct": -8,
-      "volumeUsd": 178165,
+      "yesProbPct": 43.5,
+      "oneWeekShiftPct": -7,
+      "volumeUsd": 183012,
       "endDate": "2028-01-01"
     },
     {
@@ -46,7 +46,7 @@
       "outcomeLabel": "Yes",
       "yesProbPct": 26.5,
       "oneWeekShiftPct": -1,
-      "volumeUsd": 82981,
+      "volumeUsd": 83014,
       "endDate": "2027-12-31"
     },
     {
@@ -55,9 +55,9 @@
       "slug": "sp-500-bear-market-by",
       "question": "Will the S&P 500 close in a bear market by March 31, 2027?",
       "outcomeLabel": "Yes",
-      "yesProbPct": 18.5,
-      "oneWeekShiftPct": -2,
-      "volumeUsd": 34037,
+      "yesProbPct": 19,
+      "oneWeekShiftPct": -1.5,
+      "volumeUsd": 34887,
       "endDate": "2027-04-01"
     },
     {
@@ -68,7 +68,7 @@
       "outcomeLabel": "Yes",
       "yesProbPct": 39.5,
       "oneWeekShiftPct": -11,
-      "volumeUsd": 4530,
+      "volumeUsd": 4532,
       "endDate": "2027-07-01"
     }
   ],

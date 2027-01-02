@@ -5,7 +5,7 @@
   "source": "Federal Reserve FRED CSV + Yahoo Finance v8 Public Charts (zero-key, baked at build time)",
   "framing": "Primary macro/credit telemetry and market prices paired with dated institutional benchmarks — examples for learning, not forecasts or investment advice.",
   "fredCount": 9,
-  "proxyCount": 10,
+  "proxyCount": 12,
   "fred": {
     "cccOasBps": {
       "id": "BAMLH0A3HYC",
@@ -171,6 +171,28 @@
       "ret20dPct": -11.1,
       "sessions": 251
     },
+    "SMH": {
+      "symbol": "SMH",
+      "group": "ai_infra",
+      "label": "VanEck Semiconductor ETF (AI Hardware Sellers)",
+      "asOfDate": "2026-12-31",
+      "close": 431.04,
+      "high52w": 668.91,
+      "drawdownFrom52wPct": -35.6,
+      "ret20dPct": -5.4,
+      "sessions": 251
+    },
+    "IGV": {
+      "symbol": "IGV",
+      "group": "ai_buyers",
+      "label": "iShares Expanded Tech-Software ETF (Token Buyers)",
+      "asOfDate": "2026-12-31",
+      "close": 104.72,
+      "high52w": 112.67,
+      "drawdownFrom52wPct": -7.1,
+      "ret20dPct": 4.3,
+      "sessions": 251
+    },
     "SPY": {
       "symbol": "SPY",
       "group": "breadth",
@@ -209,7 +231,13 @@
     "privateCreditGlobalSizeRangeT": "$1.5T-$2.5T",
     "privateCreditFundLeverageRange": "0.2x-0.8x (<=1.5x portfolio)",
     "gfc2008BankLeverageRange": "30x-40x overnight wholesale",
-    "structuralSource": "IMF GFSR / BIS NBFI & AI Financing / Federal Reserve FSR (2026)"
+    "structuralSource": "IMF GFSR / BIS NBFI & AI Financing / Federal Reserve FSR (2026)",
+    "tokenDeflationAnnualRate": "10x-13x/yr",
+    "frontierUncachedOutputRangeUsd": "$40-$50/M (Chamath cited $56)",
+    "frontierCachedInputRangeUsd": "$0.10-$0.25/M (95%-97.5% cache discount)",
+    "openWeightBudgetRangeUsd": "$0.15-$1.50/M (DeepSeek/Qwen/Flash/Luna)",
+    "tokenPriceElasticityNote": "~1.0 (Fading Jevons: volume surge offsets price drops, flattening infra dollar revenue)",
+    "tokenEconSource": "Epoch AI / Jan 2027 Provider Rate Cards / CNBC Squawk Box (fact-checked)"
   },
   "errors": []
 }
