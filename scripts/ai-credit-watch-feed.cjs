@@ -22,26 +22,122 @@ const MAX_RESPONSE_BYTES = 3 * 1024 * 1024;
 const TIMEOUT_MS = 9500;
 
 const FRED_WATCH_SERIES = Object.freeze([
-  { key: "cccOasBps", id: "BAMLH0A3HYC", label: "US CCC & Lower HY OAS (bps)", scale: 100, min: 200, max: 4500, decimals: 0 },
-  { key: "hyOasBps", id: "BAMLH0A0HYM2", label: "US High-Yield OAS (bps)", scale: 100, min: 150, max: 2500, decimals: 0 },
-  { key: "igOasBps", id: "BAMLC0A0CM", label: "US Investment-Grade OAS (bps)", scale: 100, min: 30, max: 800, decimals: 0 },
-  { key: "bankNbfiLoansB", id: "LNFACBW027SBOG", label: "Fed H.8 Bank Loans to NBFIs ($B)", scale: 1, min: 200, max: 10000, decimals: 1, computeYoy: true },
-  { key: "sloosTighteningPct", id: "DRTSCILM", label: "Fed SLOOS C&I Net Tightening (%)", scale: 1, min: -60, max: 100, decimals: 1 },
-  { key: "stlFsi", id: "STLFSI4", label: "St. Louis Fed Financial Stress Index", scale: 1, min: -5, max: 15, decimals: 2 },
-  { key: "chicagoNfci", id: "NFCI", label: "Chicago Fed Financial Conditions Index", scale: 1, min: -3, max: 10, decimals: 2 },
-  { key: "unemploymentPct", id: "UNRATE", label: "BLS US Unemployment Rate (%)", scale: 1, min: 1, max: 25, decimals: 1 },
-  { key: "fedWalclT", id: "WALCL", label: "Fed H.4.1 Total Assets ($T)", scale: 1e-6, min: 2, max: 20, decimals: 2, computeWowB: true },
+  {
+    key: "cccOasBps",
+    id: "BAMLH0A3HYC",
+    label: "US CCC & Lower HY OAS (bps)",
+    scale: 100,
+    min: 200,
+    max: 4500,
+    decimals: 0,
+  },
+  {
+    key: "hyOasBps",
+    id: "BAMLH0A0HYM2",
+    label: "US High-Yield OAS (bps)",
+    scale: 100,
+    min: 150,
+    max: 2500,
+    decimals: 0,
+  },
+  {
+    key: "igOasBps",
+    id: "BAMLC0A0CM",
+    label: "US Investment-Grade OAS (bps)",
+    scale: 100,
+    min: 30,
+    max: 800,
+    decimals: 0,
+  },
+  {
+    key: "bankNbfiLoansB",
+    id: "LNFACBW027SBOG",
+    label: "Fed H.8 Bank Loans to NBFIs ($B)",
+    scale: 1,
+    min: 200,
+    max: 10000,
+    decimals: 1,
+    computeYoy: true,
+  },
+  {
+    key: "sloosTighteningPct",
+    id: "DRTSCILM",
+    label: "Fed SLOOS C&I Net Tightening (%)",
+    scale: 1,
+    min: -60,
+    max: 100,
+    decimals: 1,
+  },
+  {
+    key: "stlFsi",
+    id: "STLFSI4",
+    label: "St. Louis Fed Financial Stress Index",
+    scale: 1,
+    min: -5,
+    max: 15,
+    decimals: 2,
+  },
+  {
+    key: "chicagoNfci",
+    id: "NFCI",
+    label: "Chicago Fed Financial Conditions Index",
+    scale: 1,
+    min: -3,
+    max: 10,
+    decimals: 2,
+  },
+  {
+    key: "unemploymentPct",
+    id: "UNRATE",
+    label: "BLS US Unemployment Rate (%)",
+    scale: 1,
+    min: 1,
+    max: 25,
+    decimals: 1,
+  },
+  {
+    key: "fedWalclT",
+    id: "WALCL",
+    label: "Fed H.4.1 Total Assets ($T)",
+    scale: 1e-6,
+    min: 2,
+    max: 20,
+    decimals: 2,
+    computeWowB: true,
+  },
 ]);
 
 const YAHOO_WATCH_PROXIES = Object.freeze([
   { symbol: "BIZD", group: "bdc", label: "VanEck BDC Income ETF" },
   { symbol: "ARCC", group: "bdc", label: "Ares Capital (Flagship Public BDC)" },
   { symbol: "OBDC", group: "bdc", label: "Blue Owl Capital Corp (Public BDC)" },
-  { symbol: "OWL", group: "bdc", label: "Blue Owl Capital (Private Credit Manager)" },
+  {
+    symbol: "OWL",
+    group: "bdc",
+    label: "Blue Owl Capital (Private Credit Manager)",
+  },
   { symbol: "BKLN", group: "credit", label: "Invesco Senior Loan ETF" },
   { symbol: "CRWV", group: "ai_capex", label: "CoreWeave (GPU-SPV Neocloud)" },
-  { symbol: "ORCL", group: "ai_capex", label: "Oracle (High-CapEx Cloud Hyperscaler)" },
-  { symbol: "NVDA", group: "ai_capex", label: "Nvidia (AI Silicon & Vendor-Backstop Hub)" },
+  {
+    symbol: "ORCL",
+    group: "ai_capex",
+    label: "Oracle (High-CapEx Cloud Hyperscaler)",
+  },
+  {
+    symbol: "NVDA",
+    group: "ai_capex",
+    label: "Nvidia (AI Silicon & Vendor-Backstop Hub)",
+  },
+  {
+    symbol: "SMH",
+    group: "ai_infra",
+    label: "VanEck Semiconductor ETF (AI Hardware Sellers)",
+  },
+  {
+    symbol: "IGV",
+    group: "ai_buyers",
+    label: "iShares Expanded Tech-Software ETF (Token Buyers)",
+  },
   { symbol: "SPY", group: "breadth", label: "S&P 500 Cap-Weighted ETF" },
   { symbol: "RSP", group: "breadth", label: "S&P 500 Equal-Weight ETF" },
 ]);
@@ -62,14 +158,29 @@ const INSTITUTIONAL_BENCHMARKS = Object.freeze({
   privateCreditGlobalSizeRangeT: "$1.5T-$2.5T",
   privateCreditFundLeverageRange: "0.2x-0.8x (<=1.5x portfolio)",
   gfc2008BankLeverageRange: "30x-40x overnight wholesale",
-  structuralSource: "IMF GFSR / BIS NBFI & AI Financing / Federal Reserve FSR (2026)",
+  structuralSource:
+    "IMF GFSR / BIS NBFI & AI Financing / Federal Reserve FSR (2026)",
+  tokenDeflationAnnualRate: "10x-13x/yr",
+  frontierUncachedOutputRangeUsd: "$40-$50/M (Chamath cited $56)",
+  frontierCachedInputRangeUsd: "$0.10-$0.25/M (95%-97.5% cache discount)",
+  openWeightBudgetRangeUsd: "$0.15-$1.50/M (DeepSeek/Qwen/Flash/Luna)",
+  tokenPriceElasticityNote:
+    "~1.0 (Fading Jevons: volume surge offsets price drops, flattening infra dollar revenue)",
+  tokenEconSource:
+    "Epoch AI / Jan 2027 Provider Rate Cards / CNBC Squawk Box (fact-checked)",
 });
 
 function sanitizeWatchStr(raw, maxLen) {
-  const lim = Number.isFinite(Number(maxLen)) && Number(maxLen) > 0 ? Math.floor(Number(maxLen)) : 200;
+  const lim =
+    Number.isFinite(Number(maxLen)) && Number(maxLen) > 0
+      ? Math.floor(Number(maxLen))
+      : 200;
   const cleaned = String(raw == null ? "" : raw)
     .replace(/<[^>]*>/g, "")
-    .replace(/[<>`\u0000-\u001F\u007F\u200B-\u200F\u2028\u2029\u202A-\u202E\u2066-\u2069\uFEFF]/g, "")
+    .replace(
+      /[<>`\u0000-\u001F\u007F\u200B-\u200F\u2028\u2029\u202A-\u202E\u2066-\u2069\uFEFF]/g,
+      "",
+    )
     .replace(/\s+/g, " ")
     .trim();
   return cleaned.length > lim ? cleaned.slice(0, lim) : cleaned;
@@ -122,19 +233,33 @@ function parseFredSeriesHistory(csvText) {
 }
 
 function parseYahooProxyChart(payload, metaSpec) {
-  const r = payload && payload.chart && Array.isArray(payload.chart.result) ? payload.chart.result[0] : null;
-  if (!r || !Array.isArray(r.timestamp) || !r.indicators || !Array.isArray(r.indicators.quote) || !r.indicators.quote[0]) {
+  const r =
+    payload && payload.chart && Array.isArray(payload.chart.result)
+      ? payload.chart.result[0]
+      : null;
+  if (
+    !r ||
+    !Array.isArray(r.timestamp) ||
+    !r.indicators ||
+    !Array.isArray(r.indicators.quote) ||
+    !r.indicators.quote[0]
+  ) {
     return null;
   }
   const ts = r.timestamp;
-  const rawCloses = Array.isArray(r.indicators.quote[0].close) ? r.indicators.quote[0].close : [];
+  const rawCloses = Array.isArray(r.indicators.quote[0].close)
+    ? r.indicators.quote[0].close
+    : [];
   const valid = [];
   const n = Math.min(ts.length, rawCloses.length);
   for (let i = 0; i < n; i++) {
     const c = Number(rawCloses[i]);
     const t = Number(ts[i]);
     if (Number.isFinite(c) && c > 0 && Number.isFinite(t) && t > 0) {
-      valid.push({ date: new Date(t * 1000).toISOString().slice(0, 10), close: c });
+      valid.push({
+        date: new Date(t * 1000).toISOString().slice(0, 10),
+        close: c,
+      });
     }
   }
   if (valid.length < 5) return null;
@@ -143,9 +268,10 @@ function parseYahooProxyChart(payload, metaSpec) {
   for (let k = 0; k < valid.length; k++) {
     if (valid[k].close > high52w) high52w = valid[k].close;
   }
-  const ddPct = ((last.close / high52w) - 1) * 100;
-  const base20 = valid.length > 20 ? valid[valid.length - 21].close : valid[0].close;
-  const ret20Pct = ((last.close / base20) - 1) * 100;
+  const ddPct = (last.close / high52w - 1) * 100;
+  const base20 =
+    valid.length > 20 ? valid[valid.length - 21].close : valid[0].close;
+  const ret20Pct = (last.close / base20 - 1) * 100;
 
   return {
     symbol: sanitizeWatchStr(metaSpec.symbol, 16),
@@ -178,10 +304,18 @@ function sanitizeFredEntry(entry, spec) {
   if (entry.prevDate && isIsoDate(entry.prevDate)) {
     out.prevDate = entry.prevDate.trim();
   }
-  if (entry.yoyPct != null && Number.isFinite(Number(entry.yoyPct)) && Math.abs(Number(entry.yoyPct)) <= 500) {
+  if (
+    entry.yoyPct != null &&
+    Number.isFinite(Number(entry.yoyPct)) &&
+    Math.abs(Number(entry.yoyPct)) <= 500
+  ) {
     out.yoyPct = roundTo(Number(entry.yoyPct), 1);
   }
-  if (entry.wowDeltaB != null && Number.isFinite(Number(entry.wowDeltaB)) && Math.abs(Number(entry.wowDeltaB)) <= 5000) {
+  if (
+    entry.wowDeltaB != null &&
+    Number.isFinite(Number(entry.wowDeltaB)) &&
+    Math.abs(Number(entry.wowDeltaB)) <= 5000
+  ) {
     out.wowDeltaB = roundTo(Number(entry.wowDeltaB), 1);
   }
   return out;
@@ -192,12 +326,24 @@ function sanitizeProxyEntry(entry, spec) {
   const close = Number(entry.close);
   const high52w = Number(entry.high52w);
   const dd = Number(entry.drawdownFrom52wPct);
-  if (!Number.isFinite(close) || close <= 0 || !Number.isFinite(high52w) || high52w <= 0) return null;
+  if (
+    !Number.isFinite(close) ||
+    close <= 0 ||
+    !Number.isFinite(high52w) ||
+    high52w <= 0
+  )
+    return null;
   if (!Number.isFinite(dd) || dd < -100 || dd > 5) return null;
   const dt = isIsoDate(entry.asOfDate) ? entry.asOfDate.trim() : "";
   if (!dt) return null;
-  const ret20 = entry.ret20dPct != null && Number.isFinite(Number(entry.ret20dPct)) ? roundTo(Number(entry.ret20dPct), 1) : null;
-  const sessions = Number.isFinite(Number(entry.sessions)) && Number(entry.sessions) > 0 ? Math.round(Number(entry.sessions)) : null;
+  const ret20 =
+    entry.ret20dPct != null && Number.isFinite(Number(entry.ret20dPct))
+      ? roundTo(Number(entry.ret20dPct), 1)
+      : null;
+  const sessions =
+    Number.isFinite(Number(entry.sessions)) && Number(entry.sessions) > 0
+      ? Math.round(Number(entry.sessions))
+      : null;
   return {
     symbol: spec.symbol,
     group: spec.group,
@@ -211,7 +357,12 @@ function sanitizeProxyEntry(entry, spec) {
   };
 }
 
-function buildAiCreditWatchSnapshot(rawFredMap, rawProxyMap, asOfDateIso, errors) {
+function buildAiCreditWatchSnapshot(
+  rawFredMap,
+  rawProxyMap,
+  asOfDateIso,
+  errors,
+) {
   const fred = {};
   let fredCount = 0;
   let newestDate = "";
@@ -227,7 +378,10 @@ function buildAiCreditWatchSnapshot(rawFredMap, rawProxyMap, asOfDateIso, errors
   const proxies = {};
   let proxyCount = 0;
   for (const spec of YAHOO_WATCH_PROXIES) {
-    const clean = sanitizeProxyEntry(rawProxyMap && rawProxyMap[spec.symbol], spec);
+    const clean = sanitizeProxyEntry(
+      rawProxyMap && rawProxyMap[spec.symbol],
+      spec,
+    );
     if (clean) {
       proxies[spec.symbol] = clean;
       proxyCount += 1;
@@ -245,14 +399,18 @@ function buildAiCreditWatchSnapshot(rawFredMap, rawProxyMap, asOfDateIso, errors
     available: fredCount >= 3 || proxyCount >= 4,
     isForecast: false,
     asOfDate: iso,
-    source: "Federal Reserve FRED CSV + Yahoo Finance v8 Public Charts (zero-key, baked at build time)",
-    framing: "Primary macro/credit telemetry and market prices paired with dated institutional benchmarks — examples for learning, not forecasts or investment advice.",
+    source:
+      "Federal Reserve FRED CSV + Yahoo Finance v8 Public Charts (zero-key, baked at build time)",
+    framing:
+      "Primary macro/credit telemetry and market prices paired with dated institutional benchmarks — examples for learning, not forecasts or investment advice.",
     fredCount,
     proxyCount,
     fred,
     proxies,
     benchmarks: Object.assign({}, INSTITUTIONAL_BENCHMARKS),
-    errors: Array.isArray(errors) ? errors.slice(0, 10).map((e) => sanitizeWatchStr(e, 140)) : [],
+    errors: Array.isArray(errors)
+      ? errors.slice(0, 10).map((e) => sanitizeWatchStr(e, 140))
+      : [],
   };
 }
 
@@ -267,11 +425,14 @@ async function fetchTextWithGuard(url, allowedPrefix, fetchImpl) {
   try {
     const res = await fn(url, {
       signal: ac.signal,
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; HedgeAiCreditWatchBot/1.0)" },
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; HedgeAiCreditWatchBot/1.0)",
+      },
     });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const txt = await res.text();
-    if (txt.length > MAX_RESPONSE_BYTES) throw new Error("Response exceeded 3MB cap");
+    if (txt.length > MAX_RESPONSE_BYTES)
+      throw new Error("Response exceeded 3MB cap");
     return txt;
   } finally {
     clearTimeout(timer);
@@ -288,7 +449,11 @@ async function fetchLiveAiCreditWatch(opts) {
   for (const spec of FRED_WATCH_SERIES) {
     const url = FRED_CSV_BASE + encodeURIComponent(spec.id);
     try {
-      const csv = await fetchTextWithGuard(url, FRED_CSV_BASE, options.fetchImpl);
+      const csv = await fetchTextWithGuard(
+        url,
+        FRED_CSV_BASE,
+        options.fetchImpl,
+      );
       const parsed = parseFredSeriesHistory(csv);
       if (!parsed) {
         errors.push("FRED " + spec.id + ": empty CSV");
@@ -302,7 +467,7 @@ async function fetchLiveAiCreditWatch(opts) {
         prevValue: parsed.prev ? parsed.prev.value * spec.scale : null,
       };
       if (spec.computeYoy && parsed.yearAgo && parsed.yearAgo.value > 0) {
-        entry.yoyPct = ((parsed.latest.value / parsed.yearAgo.value) - 1) * 100;
+        entry.yoyPct = (parsed.latest.value / parsed.yearAgo.value - 1) * 100;
       }
       if (spec.computeWowB && parsed.prev) {
         // WALCL raw values are in $Millions -> divide by 1000 for $Billions delta
@@ -310,14 +475,26 @@ async function fetchLiveAiCreditWatch(opts) {
       }
       rawFred[spec.key] = entry;
     } catch (err) {
-      errors.push("FRED " + spec.id + ": " + sanitizeWatchStr(err && err.message ? err.message : String(err), 90));
+      errors.push(
+        "FRED " +
+          spec.id +
+          ": " +
+          sanitizeWatchStr(err && err.message ? err.message : String(err), 90),
+      );
     }
   }
 
   for (const spec of YAHOO_WATCH_PROXIES) {
-    const url = YAHOO_CHART_BASE + encodeURIComponent(spec.symbol) + "?range=1y&interval=1d";
+    const url =
+      YAHOO_CHART_BASE +
+      encodeURIComponent(spec.symbol) +
+      "?range=1y&interval=1d";
     try {
-      const txt = await fetchTextWithGuard(url, YAHOO_CHART_BASE, options.fetchImpl);
+      const txt = await fetchTextWithGuard(
+        url,
+        YAHOO_CHART_BASE,
+        options.fetchImpl,
+      );
       const parsed = parseYahooProxyChart(JSON.parse(txt), spec);
       if (!parsed) {
         errors.push("Yahoo " + spec.symbol + ": insufficient chart bars");
@@ -325,11 +502,21 @@ async function fetchLiveAiCreditWatch(opts) {
       }
       rawProxies[spec.symbol] = parsed;
     } catch (err) {
-      errors.push("Yahoo " + spec.symbol + ": " + sanitizeWatchStr(err && err.message ? err.message : String(err), 90));
+      errors.push(
+        "Yahoo " +
+          spec.symbol +
+          ": " +
+          sanitizeWatchStr(err && err.message ? err.message : String(err), 90),
+      );
     }
   }
 
-  const snap = buildAiCreditWatchSnapshot(rawFred, rawProxies, now.toISOString().slice(0, 10), errors);
+  const snap = buildAiCreditWatchSnapshot(
+    rawFred,
+    rawProxies,
+    now.toISOString().slice(0, 10),
+    errors,
+  );
   return Object.assign({ ok: snap.available }, snap);
 }
 
@@ -337,7 +524,9 @@ function injectAiCreditWatchIntoHtml(htmlText, snapshotObj) {
   const sIdx = htmlText.indexOf(AI_CREDIT_WATCH_START);
   const eIdx = htmlText.indexOf(AI_CREDIT_WATCH_END);
   if (sIdx < 0 || eIdx < 0 || eIdx <= sIdx) {
-    throw new Error("Missing AI_CREDIT_WATCH_START / AI_CREDIT_WATCH_END markers in HTML");
+    throw new Error(
+      "Missing AI_CREDIT_WATCH_START / AI_CREDIT_WATCH_END markers in HTML",
+    );
   }
   const safeSnap = buildAiCreditWatchSnapshot(
     snapshotObj && snapshotObj.fred,
@@ -349,25 +538,48 @@ function injectAiCreditWatchIntoHtml(htmlText, snapshotObj) {
     .replace(/</g, "\\u003c")
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
-  const nextBlock = AI_CREDIT_WATCH_START + "\n" + payloadJson + "\n          " + AI_CREDIT_WATCH_END;
+  const nextBlock =
+    AI_CREDIT_WATCH_START +
+    "\n" +
+    payloadJson +
+    "\n          " +
+    AI_CREDIT_WATCH_END;
   const existing = htmlText.slice(sIdx, eIdx + AI_CREDIT_WATCH_END.length);
   if (existing === nextBlock) {
     return { changed: false, updatedText: htmlText, snapshot: safeSnap };
   }
-  const updatedText = htmlText.slice(0, sIdx) + nextBlock + htmlText.slice(eIdx + AI_CREDIT_WATCH_END.length);
+  const updatedText =
+    htmlText.slice(0, sIdx) +
+    nextBlock +
+    htmlText.slice(eIdx + AI_CREDIT_WATCH_END.length);
   return { changed: true, updatedText, snapshot: safeSnap };
 }
 
 function verifyHtmlSafety(htmlText) {
-  if (/<script[^>]+src=/i.test(htmlText)) throw new Error("Safety gate failed: external script src forbidden");
-  if (/\.innerHTML\b|\.outerHTML\b|\binsertAdjacentHTML\b|\bdocument\.write\b/i.test(htmlText)) {
+  if (/<script[^>]+src=/i.test(htmlText))
+    throw new Error("Safety gate failed: external script src forbidden");
+  if (
+    /\.innerHTML\b|\.outerHTML\b|\binsertAdjacentHTML\b|\bdocument\.write\b/i.test(
+      htmlText,
+    )
+  ) {
     throw new Error("Safety gate failed: HTML injection sink detected");
   }
-  if (/\/api\//i.test(htmlText)) throw new Error("Safety gate failed: backend /api/ reference forbidden");
-  if (!/Content-Security-Policy/i.test(htmlText) || !/default-src 'none'/i.test(htmlText)) {
-    throw new Error("Safety gate failed: strict default-src 'none' CSP required");
+  if (/\/api\//i.test(htmlText))
+    throw new Error("Safety gate failed: backend /api/ reference forbidden");
+  if (
+    !/Content-Security-Policy/i.test(htmlText) ||
+    !/default-src 'none'/i.test(htmlText)
+  ) {
+    throw new Error(
+      "Safety gate failed: strict default-src 'none' CSP required",
+    );
   }
-  if (!/examples for learning and not investment,\s*legal,\s*or tax advice/i.test(htmlText)) {
+  if (
+    !/examples for learning and not investment,\s*legal,\s*or tax advice/i.test(
+      htmlText,
+    )
+  ) {
     throw new Error("Safety gate failed: non-advisory disclaimer missing");
   }
   const re = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
@@ -377,7 +589,8 @@ function verifyHtmlSafety(htmlText) {
     count += 1;
     new vm.Script(m[1], { filename: "inline-script-" + count + ".js" });
   }
-  if (count === 0) throw new Error("Safety gate failed: no inline script blocks found");
+  if (count === 0)
+    throw new Error("Safety gate failed: no inline script blocks found");
   return true;
 }
 
@@ -386,7 +599,10 @@ async function runWriteHtml(htmlPath, jsonOutPath, opts) {
   const src = fs.readFileSync(absHtml, "utf8");
   const live = await fetchLiveAiCreditWatch(opts);
   if (!live.ok) {
-    return Object.assign({ mode: "write-html", changed: false, target: absHtml }, live);
+    return Object.assign(
+      { mode: "write-html", changed: false, target: absHtml },
+      live,
+    );
   }
   const inj = injectAiCreditWatchIntoHtml(src, live);
   verifyHtmlSafety(inj.updatedText);
@@ -396,11 +612,17 @@ async function runWriteHtml(htmlPath, jsonOutPath, opts) {
   if (jsonOutPath) {
     const absJson = path.resolve(jsonOutPath);
     const payload = JSON.stringify(inj.snapshot, null, 2) + "\n";
-    if (!fs.existsSync(absJson) || fs.readFileSync(absJson, "utf8") !== payload) {
+    if (
+      !fs.existsSync(absJson) ||
+      fs.readFileSync(absJson, "utf8") !== payload
+    ) {
       fs.writeFileSync(absJson, payload, "utf8");
     }
   }
-  return Object.assign({ mode: "write-html", changed: inj.changed, target: absHtml }, live);
+  return Object.assign(
+    { mode: "write-html", changed: inj.changed, target: absHtml },
+    live,
+  );
 }
 
 if (require.main === module) {
